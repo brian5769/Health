@@ -64,6 +64,7 @@ h1, h2, h3 { line-height: 1.25; }
 }
 .stat-chip b { display: block; font-size: 1.25rem; color: var(--accent); }
 .stat-chip span { font-size: 0.72rem; color: var(--muted); }
+.stat-chip.mood-chip b { font-size: 0.98rem; line-height: 1.25; }
 .tabs {
   display: flex; gap: 8px; overflow-x: auto;
   padding: 10px 16px 8px; -webkit-overflow-scrolling: touch;
@@ -128,11 +129,15 @@ textarea { min-height: 88px; resize: vertical; }
 .btn.row-btn { width: auto; min-width: 44px; margin: 0; padding: 8px 12px; min-height: 44px; font-size: 0.9rem; }
 .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .home-btn {
-  min-height: 88px; border-radius: 16px; border: 1px solid var(--line);
-  background: var(--card); box-shadow: var(--shadow); cursor: pointer;
+  min-height: 88px; border-radius: 16px; border: 1px solid #e8c4be;
+  background: #f8e6e3; color: #3a2a28; box-shadow: var(--shadow); cursor: pointer;
   font-weight: 700; font-size: 1.05rem; padding: 12px;
 }
-.home-btn small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px; }
+.home-btn small { display: block; font-weight: 400; color: #7a5e59; margin-top: 4px; }
+.home-btn.has-today {
+  background: #e6f5ea; border-color: #c5dfcc; color: #24362a;
+}
+.home-btn.has-today small { color: #4d6b56; }
 .list { display: flex; flex-direction: column; gap: 10px; }
 .item {
   background: var(--card); border: 1px solid var(--line);
@@ -803,6 +808,24 @@ textarea { min-height: 88px; resize: vertical; }
     }
     var m = findMood(entry && entry.mood);
     return m.zh || (entry && entry.mood) || "";
+  }
+
+  function moodTextsForDay(dayKey, moods) {
+    var list = moods || (state.data && state.data.moods) || [];
+    var items = list.filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    }).sort(sortByTime);
+    var labels = [];
+    for (var i = 0; i < items.length; i++) {
+      var t = moodTypeText(items[i]);
+      if (t && labels.indexOf(t) === -1) labels.push(t);
+    }
+    return labels;
+  }
+
+  function moodDisplayForDay(dayKey, moods) {
+    var labels = moodTextsForDay(dayKey, moods);
+    return labels.length ? labels.join("、") : "今日尚未記錄";
   }
 
 
@@ -1752,18 +1775,20 @@ textarea { min-height: 88px; resize: vertical; }
     var c = todayCounts();
     $("todayBar").innerHTML =
       chip("飲食 Food", c.foods) + chip("排便 Bowel", c.bowels) +
-      chip("心情 Mood", c.moods) + chip("問題 FAQ", c.faqs);
+      moodChip(moodDisplayForDay(todayKey())) + chip("問題 FAQ", c.faqs);
   }
   function chip(label, n) {
     return "<div class=\"stat-chip\"><b>" + n + "</b><span>" + escapeHtml(label) + "</span></div>";
+  }
+  function moodChip(text) {
+    return "<div class=\"stat-chip mood-chip\"><b>" + escapeHtml(text) + "</b><span>心情 Mood</span></div>";
   }
 
   function entryTitle(kind, e) {
     if (kind === "foods") return mealLabel(e.meal_type) + "：" + (e.items || "—");
     if (kind === "bowels") return "排便 " + bowelLabel(e);
     if (kind === "moods") {
-      var sl = (e.stress_level != null && e.stress_level !== "") ? " · 壓力 " + e.stress_level + "/5" : "";
-      return "心情 " + moodLabel(e) + sl;
+      return "心情 " + moodTypeText(e);
     }
     return (e.text || "（空白問題）") + (e.tag ? " 〔" + e.tag + "〕" : "");
   }
@@ -1829,11 +1854,31 @@ textarea { min-height: 88px; resize: vertical; }
     }).join("");
   }
 
+  var lastSeenTodayKey = "";
+
+  function updateHomeButtons() {
+    var c = todayCounts();
+    var counts = { food: c.foods, bowel: c.bowels, mood: c.moods, faq: c.faqs };
+    var buttons = document.querySelectorAll(".home-btn[data-go]");
+    for (var i = 0; i < buttons.length; i++) {
+      var go = buttons[i].getAttribute("data-go");
+      var n = counts.hasOwnProperty(go) ? counts[go] : 0;
+      if (n > 0) buttons[i].classList.add("has-today");
+      else buttons[i].classList.remove("has-today");
+    }
+  }
+
+  function checkTodayRollover() {
+    if (todayKey() !== lastSeenTodayKey) renderAll();
+  }
+
   function renderAll() {
+    lastSeenTodayKey = todayKey();
     renderTodayBar();
     renderTodayList();
     renderHistory();
     renderFaqPatterns();
+    updateHomeButtons();
   }
 
   function confirmDelete(kind, id) {
@@ -2082,6 +2127,11 @@ textarea { min-height: 88px; resize: vertical; }
     renderAll();
     var hash = (location.hash || "").replace("#", "");
     if (hash && $("panel-" + hash)) showTab(hash);
+    setInterval(checkTodayRollover, 30000);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkTodayRollover();
+    });
+    window.addEventListener("focus", checkTodayRollover);
 
     window.HealthTracker = {
       getData: function () { return normalizeData(state.data); },
