@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="健康追蹤">
 <meta name="description" content="本機個人健康追蹤：飲食、排便、心情與常見問題。資料存在瀏覽器，可匯出 Excel、CSV 與 JSON。">
-<title>健康追蹤 (Health Tracker)</title>
+<title>健康追蹤</title>
 <style>
 :root {
   --bg: #f3efe6;
@@ -43,7 +43,6 @@ body {
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3 { line-height: 1.25; }
-.en { font-size: 0.78em; color: var(--muted); font-weight: 400; }
 .app-header {
   position: sticky; top: 0; z-index: 20;
   padding: calc(12px + var(--safe-t)) 16px 10px;
@@ -54,17 +53,30 @@ h1, h2, h3 { line-height: 1.25; }
 .app-header h1 { margin: 0; font-size: 1.28rem; }
 .app-header p { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
 .today-bar {
-  display: flex; gap: 8px; overflow-x: auto; margin-top: 10px;
-  padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+  display: flex; align-items: stretch; gap: 8px; margin-top: 10px;
+  padding-bottom: 2px;
 }
 .stat-chip {
-  flex: 1 0 auto; min-width: 64px; background: var(--card);
+  flex: 1 1 0; min-width: 0; background: var(--card);
   border: 1px solid var(--line); border-radius: 12px;
   padding: 8px 10px; text-align: center; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
-.stat-chip b { display: block; font-size: 1.25rem; color: var(--accent); }
-.stat-chip span { font-size: 0.72rem; color: var(--muted); }
-.stat-chip.mood-chip b { font-size: 0.98rem; line-height: 1.25; }
+.stat-chip b {
+  display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; width: 100%;
+  font-size: 1.25rem; font-weight: 700; color: var(--accent);
+  line-height: 1.6rem; min-height: 1.6rem; height: 1.6rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.stat-chip span {
+  display: block; font-size: 0.72rem; line-height: 1.15;
+  min-height: 0.83rem; color: var(--muted);
+}
+.stat-chip.mood-chip b {
+  font-size: clamp(0.72rem, 3.6vw, 0.98rem);
+  line-height: 1.6rem;
+}
 .tabs {
   display: flex; gap: 8px; overflow-x: auto;
   padding: 10px 16px 8px; -webkit-overflow-scrolling: touch;
@@ -90,6 +102,30 @@ main { padding: 8px 16px 24px; max-width: 640px; margin: 0 auto; }
 }
 .card h2 { margin: 0 0 6px; font-size: 1.12rem; }
 .card .lead { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
+.tip-card { padding: 10px 12px; }
+.tip-card .tip-title {
+  margin: 0 0 6px; font-size: 1rem; font-weight: 700; line-height: 1.35;
+}
+#fodmapTips {
+  background: #fdecea; border-color: #f0c2bc;
+}
+.tip-card.tip-low {
+  border-color: #b7d8c0; background: #e6f4ea;
+}
+.tip-card.tip-low .tip-title { color: #1e4d32; }
+.tip-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 3px;
+  font-size: 0.8rem; line-height: 1.4; color: var(--ink);
+}
+.tip-list li {
+  display: grid; grid-template-columns: 1.35em 1fr; gap: 2px 6px;
+  align-items: start;
+}
+.tip-list .tip-icon { text-align: center; line-height: 1.4; }
+.tip-list .tip-text { min-width: 0; overflow-wrap: anywhere; }
+.tip-list .tip-text b { font-size: 0.9rem; font-weight: 700; }
+.fodmap-hit { color: #c0392b; font-weight: 700; }
 label { display: block; font-weight: 600; margin: 12px 0 6px; }
 input[type="text"], input[type="date"], input[type="datetime-local"],
 input[type="number"], textarea, select {
@@ -98,6 +134,41 @@ input[type="number"], textarea, select {
   font-size: 16px;
 }
 textarea { min-height: 88px; resize: vertical; }
+.when-row {
+  display: flex; gap: 8px; align-items: stretch;
+  container-type: inline-size; container-name: whenrow;
+}
+.when-field {
+  flex: 1 1 0; min-width: 0;
+  display: flex; align-items: center;
+  border: 1px solid var(--line); border-radius: 12px; background: #fff;
+  min-height: var(--tap); padding: 0 8px 0 12px;
+}
+.when-field input[type="datetime-local"] {
+  width: 100%; min-width: 0; min-height: calc(var(--tap) - 2px);
+  margin: 0; padding: 8px 0; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+.when-field input[type="datetime-local"]::-webkit-datetime-edit {
+  padding: 0;
+}
+.when-field input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  cursor: pointer; opacity: 0.65; margin: 0 0 0 4px;
+  width: 1.15em; height: 1.15em; padding: 0;
+}
+.btn.reset-now {
+  flex: 0 0 auto; width: auto; margin-top: 0;
+  min-height: var(--tap); padding: 8px 12px;
+  border-radius: 12px; font-size: 0.86rem; line-height: 1.25;
+  white-space: nowrap;
+}
+@container whenrow (max-width: 400px) {
+  .when-row { gap: 6px; }
+  .btn.reset-now { padding: 8px 10px; font-size: 0.82rem; }
+}
+@media (max-width: 479px) {
+  .btn.reset-now { padding: 8px 10px; font-size: 0.82rem; }
+}
 .row { display: grid; gap: 10px; }
 .row.two { grid-template-columns: 1fr 1fr; }
 .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -127,17 +198,160 @@ textarea { min-height: 88px; resize: vertical; }
 .btn.ghost { background: transparent; color: var(--accent-2); border: 1px solid var(--line); }
 .btn.danger { background: var(--danger); }
 .btn.row-btn { width: auto; min-width: 44px; margin: 0; padding: 8px 12px; min-height: 44px; font-size: 0.9rem; }
-.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.home-btn {
-  min-height: 88px; border-radius: 16px; border: 1px solid #e8c4be;
-  background: #f8e6e3; color: #3a2a28; box-shadow: var(--shadow); cursor: pointer;
-  font-weight: 700; font-size: 1.05rem; padding: 12px;
+.quick-log {
+  display: grid; grid-template-columns: 4fr 6fr; gap: 10px;
+  align-items: stretch;
 }
-.home-btn small { display: block; font-weight: 400; color: #7a5e59; margin-top: 4px; }
+.score-block {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; border-radius: 16px; border: 1px solid var(--line);
+  padding: 10px 8px; min-height: 0; min-width: 0;
+  box-shadow: var(--shadow);
+}
+.score-kicker {
+  font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em; margin: 0;
+}
+.score-value {
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 8vw, 3.1rem);
+  line-height: 1.05; margin: 4px 0 6px;
+}
+.score-value.is-empty {
+  font-size: clamp(0.92rem, 3.4vw, 1.15rem);
+  font-weight: 700; line-height: 1.3; margin: 8px 0;
+}
+.score-sub {
+  font-size: 0.72rem; line-height: 1.35; color: inherit;
+  opacity: 0.9; overflow-wrap: anywhere; max-width: 100%;
+}
+.score-block.score-high {
+  background: #e6f5ea; border-color: #b7d8c0; color: #1e4d32;
+}
+.score-block.score-mid {
+  background: #f8efd0; border-color: #e0cc86; color: #6b5310;
+}
+.score-block.score-low {
+  background: #f8e0dc; border-color: #e5b3ab; color: #8f2f22;
+}
+.score-block.score-none {
+  background: #f4f0e8; border-color: var(--line); color: var(--muted);
+}
+.home-actions {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.home-btn {
+  flex: 1 1 0; width: 100%; min-height: 48px;
+  border-radius: 14px; border: 1px solid #e8c4be;
+  background: #f8e6e3; color: #3a2a28; box-shadow: var(--shadow); cursor: pointer;
+  font-weight: 700; font-size: 1rem; padding: 8px 12px;
+}
 .home-btn.has-today {
   background: #e6f5ea; border-color: #c5dfcc; color: #24362a;
 }
-.home-btn.has-today small { color: #4d6b56; }
+.home-btn[data-go="faq"],
+.home-btn[data-go="faq"].has-today {
+  background: var(--card); border-color: var(--line); color: var(--ink);
+}
+.history-day { display: flex; flex-direction: column; gap: 8px; }
+.history-day + .history-day { margin-top: 14px; }
+.history-day-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 0 2px;
+}
+.history-day-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.score-badge {
+  flex: 0 0 auto; display: inline-flex; align-items: baseline; gap: 6px;
+  min-width: 2.4em; justify-content: center;
+  border-radius: 999px; border: 1px solid transparent;
+  padding: 3px 10px; font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: 0.95rem; line-height: 1.3;
+}
+.score-badge small { font-weight: 600; font-size: 0.72rem; }
+.score-badge.score-high { background: #e6f5ea; border-color: #b7d8c0; color: #1e4d32; }
+.score-badge.score-mid { background: #f8efd0; border-color: #e0cc86; color: #6b5310; }
+.score-badge.score-low { background: #f8e0dc; border-color: #e5b3ab; color: #8f2f22; }
+.score-badge.score-none { background: #f4f0e8; border-color: var(--line); color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+.history-score-day {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.history-score-day > summary {
+  display: grid; grid-template-columns: 1fr auto auto; gap: 6px 10px;
+  align-items: center; padding: 12px 12px 12px 14px;
+  cursor: pointer; list-style: none;
+}
+.history-score-day > summary::-webkit-details-marker { display: none; }
+.history-score-day > summary::after {
+  content: "▾"; grid-column: 3; grid-row: 1 / span 2; align-self: center;
+  color: var(--muted); font-size: 0.85rem; line-height: 1;
+  transform: rotate(-90deg); transition: transform 0.15s ease;
+}
+.history-score-day[open] > summary::after { transform: rotate(0deg); }
+.history-score-day .history-day-date { grid-column: 1; grid-row: 1; }
+.history-score-day .score-badge { grid-column: 2; grid-row: 1; }
+.history-score-sub {
+  grid-column: 1 / 3; grid-row: 2;
+  font-size: 0.78rem; line-height: 1.35; color: var(--muted);
+}
+.history-score-body {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 0 10px 12px; border-top: 1px solid var(--line);
+  margin-top: -2px; padding-top: 10px;
+}
+.score-hero { width: 100%; min-height: 140px; padding: 16px 12px; margin: 12px 0 0; }
+.score-day-pick { margin: 0 0 0; }
+.score-day-pick > label { margin-top: 0; }
+.rules-body { font-size: 0.86rem; line-height: 1.55; }
+.rules-body p { margin: 0 0 10px; }
+.rules-tier { margin: 0 0 8px; }
+.rules-tier b { display: block; font-size: 0.92rem; margin: 0 0 2px; }
+.rules-keys { overflow-wrap: anywhere; }
+.rules-note { color: var(--muted); margin: 0; }
+.breakdown-section { margin-top: 18px; }
+.breakdown-section:first-child { margin-top: 0; }
+.breakdown-section h3 { margin: 0 0 10px; font-size: 1rem; }
+.deduct-box {
+  width: 230px; max-width: 100%;
+  aspect-ratio: 230 / 140;
+  background: #e8e6e1; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 0 12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.deduct-num {
+  font-weight: 800; font-variant-numeric: tabular-nums;
+  font-size: clamp(2.3rem, 9vw, 3.5rem);
+  line-height: 1; color: var(--ink);
+}
+.deduct-heading { font-weight: 700; margin: 0 0 4px; }
+.deduct-items { margin: 0; padding: 0; list-style: none; }
+.deduct-items li, .deduct-sum {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px;
+  align-items: baseline; padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+.deduct-items .d-name { min-width: 0; overflow-wrap: anywhere; }
+.deduct-items .d-pen { white-space: nowrap; color: var(--ink); }
+.deduct-sum {
+  font-weight: 700; margin-top: 4px;
+  border-top: 1px solid var(--line); padding-top: 6px;
+}
+.deduct-note { margin: 6px 0 0; font-size: 0.82rem; color: var(--muted); }
+.breakdown-muted { color: var(--muted); margin: 0; }
+.overall-line {
+  margin-top: 20px; padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 1.02rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.overall-line .overall-n { font-weight: 800; font-size: 1.15em; }
+.overall-line .overall-n.score-high { color: #1e4d32; }
+.overall-line .overall-n.score-mid { color: #6b5310; }
+.overall-line .overall-n.score-low { color: #8f2f22; }
+.overall-line .overall-note { display: block; font-weight: 600; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+@media (max-width: 479px) {
+  .deduct-box { width: min(200px, 72vw); }
+}
 .list { display: flex; flex-direction: column; gap: 10px; }
 .item {
   background: var(--card); border: 1px solid var(--line);
@@ -147,6 +361,38 @@ textarea { min-height: 88px; resize: vertical; }
 .item .when { color: var(--muted); font-size: 0.82rem; margin: 0 0 2px; }
 .item .title { font-weight: 700; margin: 0; }
 .item .meta { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+.today-cats { display: flex; flex-direction: column; gap: 8px; }
+.today-cat {
+  display: grid; grid-template-columns: 3.2em 1fr; gap: 8px 10px;
+  align-items: start;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 10px 10px 10px 12px;
+  box-shadow: var(--shadow);
+}
+.today-cat-label {
+  font-weight: 700; color: var(--accent-2); padding-top: 2px;
+  letter-spacing: 0.02em;
+}
+.today-cat-body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.today-cat-empty { color: var(--muted); font-size: 0.92rem; padding-top: 2px; }
+.today-entry {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 8px;
+  align-items: start; min-width: 0;
+}
+.today-entry-main {
+  display: grid; grid-template-columns: 4.75em 1fr; column-gap: 14px;
+  align-items: start; min-width: 0; font-size: 0.92rem; line-height: 1.4;
+}
+.today-entry-time {
+  font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted);
+}
+.today-entry-label {
+  min-width: 0; overflow-wrap: anywhere; word-break: break-word;
+}
+.today-entry .del-btn {
+  min-width: 40px; min-height: 36px; margin: 0; padding: 4px 8px;
+  font-size: 0.78rem; line-height: 1.2; flex: 0 0 auto;
+}
 .empty { color: var(--muted); text-align: center; padding: 24px 8px; }
 .banner {
   display: none; margin: 0 16px 10px; padding: 10px 12px;
@@ -187,121 +433,179 @@ textarea { min-height: 88px; resize: vertical; }
   border-radius: 12px; padding: 10px 12px; margin-top: 8px;
 }
 @media (max-width: 360px) {
-  .choice-grid, .home-grid, .row.two { grid-template-columns: 1fr; }
+  .choice-grid, .row.two { grid-template-columns: 1fr; }
 }
 </style>
 </head>
 <body>
   <header class="app-header">
-    <h1>健康追蹤 <span class="en">(Health Tracker)</span></h1>
+    <h1>健康追蹤</h1>
     <p>資料只存在這支手機的瀏覽器裡，不會上傳。</p>
-    <div class="today-bar" id="todayBar" aria-label="今日摘要 Today's summary"></div>
+    <div class="today-bar" id="todayBar" aria-label="今日摘要"></div>
   </header>
   <div id="storageBanner" class="banner" role="status"></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="功能選單">
-    <button class="tab" role="tab" aria-selected="true" data-tab="home">今日 <span class="en">(Today)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="food">飲食 <span class="en">(Food)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="bowel">排便 <span class="en">(Bowel)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="mood">心情 <span class="en">(Mood)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="faq">問題 <span class="en">(FAQ)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="history">紀錄 <span class="en">(History)</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="export">匯出 <span class="en">(Export)</span></button>
+    <button class="tab" role="tab" aria-selected="true" data-tab="home">今日</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="food">飲食</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="bowel">排便</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="mood">心情</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="score">分數</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="history">紀錄</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="export">匯出</button>
   </nav>
   <main>
     <section id="panel-home" class="panel active" role="tabpanel">
       <div class="card">
-        <h2>快速記錄 <span class="en">(Quick log)</span></h2>
-        <p class="lead">點下面的大按鈕開始記今天的飲食、排便或心情。</p>
-        <div class="home-grid">
-          <button type="button" class="home-btn" data-go="food">飲食<small>Food</small></button>
-          <button type="button" class="home-btn" data-go="bowel">排便<small>Bowel movement</small></button>
-          <button type="button" class="home-btn" data-go="mood">心情 / 壓力<small>Mood and stress</small></button>
-          <button type="button" class="home-btn" data-go="faq">常問問題<small>FAQ log</small></button>
+        <h2>快速記錄</h2>
+        <p class="lead">點右側按鈕開始記今天的飲食、排便或心情。</p>
+        <div class="quick-log">
+          <div class="score-block score-none" id="todayScore" aria-label="今日整體分">
+            <div class="score-kicker">整體分</div>
+            <div class="score-value is-empty">尚未記錄</div>
+            <div class="score-sub">飲食 尚未記錄 · 心情 尚未記錄</div>
+          </div>
+          <div class="home-actions">
+            <button type="button" class="home-btn" data-go="food">飲食</button>
+            <button type="button" class="home-btn" data-go="bowel">排便</button>
+            <button type="button" class="home-btn" data-go="mood">心情</button>
+            <button type="button" class="home-btn" data-go="faq">QA</button>
+          </div>
         </div>
       </div>
+      <div class="card tip-card" id="fodmapTips">
+        <h3 class="tip-title">❌ 避免高FODMAP食物</h3>
+        <ul class="tip-list" id="fodmapTipList"></ul>
+      </div>
+      <div class="card tip-card tip-low" id="fodmapLowTips">
+        <h3 class="tip-title">⭕ 多吃低FODMAP食物</h3>
+        <ul class="tip-list" id="fodmapLowTipList"></ul>
+      </div>
       <div class="card">
-        <h2>今天的紀錄 <span class="en">(Today's entries)</span></h2>
+        <h2>今天的紀錄</h2>
         <div id="todayList" class="list"></div>
       </div>
     </section>
 
     <section id="panel-food" class="panel" role="tabpanel">
       <div class="card">
-        <h2>記錄飲食 <span class="en">(Log food)</span></h2>
+        <h2>記錄飲食</h2>
         <p class="lead">選餐別，再填吃了什麼。時間會自動帶入，補登可以改日期與時間。</p>
-        <label>餐別 <span class="en">(Meal)</span></label>
+        <label>餐別</label>
         <div class="choice-grid" id="mealChoices"></div>
-        <label for="foodItems">吃了什麼 <span class="en">(What you ate)</span></label>
+        <label for="foodItems">吃了什麼</label>
         <textarea id="foodItems" placeholder="例如：白粥、蛋、青菜"></textarea>
-        <label for="foodNote">備註（選填） <span class="en">(Optional note)</span></label>
+        <label for="foodNote">備註（選填）</label>
         <input type="text" id="foodNote" placeholder="例如：有點油、補登">
-        <label for="foodWhen">日期與時間 <span class="en">(Date and time, editable)</span></label>
-        <input type="datetime-local" id="foodWhen">
-        <button type="button" class="btn" id="saveFood">儲存飲食紀錄 <span class="en">(Save food)</span></button>
+        <label for="foodWhen">日期與時間</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="datetime-local" id="foodWhen">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="resetFoodTime">重設為現在</button>
+        </div>
+        <button type="button" class="btn" id="saveFood">儲存飲食紀錄</button>
       </div>
     </section>
 
     <section id="panel-bowel" class="panel" role="tabpanel">
       <div class="card">
-        <h2>記錄排便 <span class="en">(Log bowel movement)</span></h2>
-        <p class="lead">點一個類別就會立刻存檔，並自動記下時間。若要補登，先改時間再點類別。</p>
-        <label>類別（點一下即儲存） <span class="en">(Tap to save)</span></label>
+        <h2>記錄排便</h2>
+        <p class="lead">先選一個類別，再按儲存紀錄。時間會自動帶入，也可先改時間再儲存。若要補登，先改時間再按儲存。</p>
+        <label>類別</label>
         <div class="choice-grid" id="bowelChoices"></div>
         <div id="bowelOtherWrap" class="hidden">
-          <label for="bowelOther">其他說明 <span class="en">(Describe other)</span></label>
+          <label for="bowelOther">其他說明</label>
           <input type="text" id="bowelOther" placeholder="例如：顏色偏深">
-          <button type="button" class="btn" id="saveBowelOther">儲存「其他」 <span class="en">(Save other)</span></button>
         </div>
-        <label for="bowelNote">備註（選填，會一併存下） <span class="en">(Optional note)</span></label>
+        <label for="bowelNote">備註（選填，會一併存下）</label>
         <input type="text" id="bowelNote" placeholder="例如：有點費力">
-        <label for="bowelWhen">時間（預設現在，可改後再點類別） <span class="en">(Timestamp)</span></label>
-        <input type="datetime-local" id="bowelWhen">
-        <button type="button" class="btn ghost" id="resetBowelTime">重設為現在 <span class="en">(Reset to now)</span></button>
+        <label for="bowelWhen">時間（預設現在，可改後再按儲存）</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="datetime-local" id="bowelWhen">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="resetBowelTime">重設為現在</button>
+        </div>
+        <button type="button" class="btn" id="saveBowel">儲存紀錄</button>
       </div>
     </section>
 
     <section id="panel-mood" class="panel" role="tabpanel">
       <div class="card">
-        <h2>記錄心情與壓力 <span class="en">(Log mood and stress)</span></h2>
+        <h2>記錄心情與壓力</h2>
         <p class="lead">選一個心情，再選壓力程度 1 到 5（1 最低、5 最高），時間會自動帶入。同一天只會保留一筆心情；若該日已有紀錄，再儲存會更新它。</p>
-        <label>心情 <span class="en">(Mood)</span></label>
+        <label>心情</label>
         <div class="choice-grid" id="moodChoices"></div>
         <div id="moodOtherWrap" class="hidden">
-          <label for="moodOther">其他說明 <span class="en">(Describe other)</span></label>
+          <label for="moodOther">其他說明</label>
           <input type="text" id="moodOther" placeholder="例如：坐立不安">
         </div>
-        <label>壓力程度 1-5 <span class="en">(Stress level)</span></label>
+        <label>壓力程度 1-5</label>
         <div class="stress-row" id="stressRow"></div>
-        <label for="moodNote">備註（選填） <span class="en">(Optional note)</span></label>
+        <label for="moodNote">備註（選填）</label>
         <input type="text" id="moodNote" placeholder="例如：開會前">
-        <label for="moodWhen">日期與時間 <span class="en">(Date and time)</span></label>
-        <input type="datetime-local" id="moodWhen">
-        <button type="button" class="btn" id="saveMood">儲存心情紀錄 <span class="en">(Save mood)</span></button>
+        <label for="moodWhen">日期與時間</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="datetime-local" id="moodWhen">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="resetMoodTime">重設為現在</button>
+        </div>
+        <button type="button" class="btn" id="saveMood">儲存心情紀錄</button>
       </div>
     </section>
 
     <section id="panel-faq" class="panel" role="tabpanel">
       <div class="card">
-        <h2>常問問題 <span class="en">(FAQ log)</span></h2>
+        <h2>常問問題</h2>
         <p class="lead">把你常想問的健康問題記下來。完全相同或用詞相近的問題會合併計次，方便看出長期模式。</p>
-        <label for="faqText">問題 <span class="en">(Question)</span></label>
+        <label for="faqText">問題</label>
         <textarea id="faqText" placeholder="例如：最近排便正常嗎？"></textarea>
-        <label for="faqTag">標籤（選填） <span class="en">(Optional tag)</span></label>
+        <label for="faqTag">標籤（選填）</label>
         <input type="text" id="faqTag" placeholder="例如：排便、飲食">
-        <label for="faqWhen">日期與時間 <span class="en">(Date and time)</span></label>
-        <input type="datetime-local" id="faqWhen">
-        <button type="button" class="btn" id="saveFaq">儲存問題 <span class="en">(Save question)</span></button>
+        <label for="faqWhen">日期與時間</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="datetime-local" id="faqWhen">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="resetFaqTime">重設為現在</button>
+        </div>
+        <button type="button" class="btn" id="saveFaq">儲存問題</button>
       </div>
       <div class="card">
-        <h2>問題模式 <span class="en">(Patterns)</span></h2>
+        <h2>問題模式</h2>
         <div id="faqPatterns"></div>
+      </div>
+    </section>
+
+    <section id="panel-score" class="panel" role="tabpanel">
+      <div class="card">
+        <h2 id="scoreDayHeading">今日整體分</h2>
+        <div class="score-day-pick">
+          <label for="scoreDay">查看日期</label>
+          <div class="when-row">
+            <div class="when-field">
+              <input type="date" id="scoreDay">
+            </div>
+            <button type="button" class="btn ghost reset-now" id="scoreDayToday">今天</button>
+          </div>
+        </div>
+        <div class="score-block score-hero score-none" id="scoreHero" aria-label="當日整體分"></div>
+      </div>
+      <div class="card">
+        <h2>計分明細</h2>
+        <div id="scoreBreakdown"></div>
+      </div>
+      <div class="card">
+        <h2>計分規則</h2>
+        <div class="rules-body" id="scoreRules"></div>
       </div>
     </section>
 
     <section id="panel-history" class="panel" role="tabpanel">
       <div class="card">
-        <h2>歷史紀錄 <span class="en">(History)</span></h2>
-        <p class="lead">可依類別查看，並刪除單筆紀錄。刪除後無法復原，除非你有 JSON 備份。</p>
+        <h2>歷史紀錄</h2>
+        <p class="lead">總分以每日一列顯示整體分數，點一天可展開當日紀錄。也可依類別查看並刪除單筆紀錄。刪除後無法復原，除非你有 JSON 備份。</p>
         <div class="filter-row" id="historyFilters"></div>
         <div id="historyList" class="list"></div>
       </div>
@@ -309,56 +613,56 @@ textarea { min-height: 88px; resize: vertical; }
 
     <section id="panel-export" class="panel" role="tabpanel">
       <div class="card">
-        <h2>匯出 Excel <span class="en">(Excel export)</span></h2>
+        <h2>匯出 Excel</h2>
         <p class="lead">會產出一份依日期分組的 Excel 檔（.xlsx），含合併儲存格與顏色，版面接近手寫表格：日期合併在左側，類型標籤合併。同一天的順序是排便、心情，再來飲食（早餐→午餐→晚餐→點心）。可用 Excel 或 Numbers 開啟，或交給 AI。也可另外下載 CSV（純文字，不含合併與顏色）。可選擇日期範圍；留空代表全部。</p>
         <div class="row two">
           <div>
-            <label for="csvFrom">開始日期 <span class="en">(From)</span></label>
+            <label for="csvFrom">開始日期</label>
             <input type="date" id="csvFrom">
           </div>
           <div>
-            <label for="csvTo">結束日期 <span class="en">(To)</span></label>
+            <label for="csvTo">結束日期</label>
             <input type="date" id="csvTo">
           </div>
         </div>
-        <button type="button" class="btn" id="exportXlsxBtn">下載 Excel <span class="en">(Download Excel)</span></button>
-        <button type="button" class="btn secondary" id="exportCsvBtn">下載 CSV <span class="en">(Download CSV)</span></button>
-        <button type="button" class="btn secondary hidden" id="shareXlsxBtn">分享 Excel <span class="en">(Share Excel)</span></button>
-        <button type="button" class="btn secondary hidden" id="shareCsvBtn">分享 CSV <span class="en">(Share CSV)</span></button>
+        <button type="button" class="btn" id="exportXlsxBtn">下載 Excel</button>
+        <button type="button" class="btn secondary" id="exportCsvBtn">下載 CSV</button>
+        <button type="button" class="btn secondary hidden" id="shareXlsxBtn">分享 Excel</button>
+        <button type="button" class="btn secondary hidden" id="shareCsvBtn">分享 CSV</button>
         <div id="xlsxFallback" class="fallback card" style="box-shadow:none;margin-top:12px;padding:12px;">
           <p class="note-box"><strong>若沒有開始下載（iPhone 常見）</strong>：請按「分享 Excel」把檔案傳到檔案 App、訊息或電腦。Excel 是二進位檔，無法用複製文字。</p>
         </div>
         <div id="csvFallback" class="fallback card" style="box-shadow:none;margin-top:12px;padding:12px;">
           <p class="note-box"><strong>CSV 若沒有開始下載</strong>：請用「複製」把內容貼到備忘錄、試算表或傳給 AI，或按「分享 CSV」。</p>
-          <textarea id="csvText" readonly aria-label="CSV export text"></textarea>
-          <button type="button" class="btn secondary" id="copyCsvBtn">複製 CSV <span class="en">(Copy)</span></button>
+          <textarea id="csvText" readonly aria-label="CSV 內容"></textarea>
+          <button type="button" class="btn secondary" id="copyCsvBtn">複製 CSV</button>
         </div>
       </div>
       <div class="card">
-        <h2>JSON 備份與還原 <span class="en">(Backup and restore)</span></h2>
+        <h2>JSON 備份與還原</h2>
         <p class="lead">完整備份所有紀錄。換手機、清瀏覽器資料或想匯入桌面版 Python 程式時使用。建議定期下載一份備份。</p>
-        <button type="button" class="btn" id="exportJsonBtn">下載 JSON 備份 <span class="en">(Download backup)</span></button>
-        <button type="button" class="btn secondary hidden" id="shareJsonBtn">分享 JSON <span class="en">(Share JSON)</span></button>
+        <button type="button" class="btn" id="exportJsonBtn">下載 JSON 備份</button>
+        <button type="button" class="btn secondary hidden" id="shareJsonBtn">分享 JSON</button>
         <div id="jsonFallback" class="fallback">
-          <textarea id="jsonText" readonly aria-label="JSON backup text"></textarea>
-          <button type="button" class="btn secondary" id="copyJsonBtn">複製 JSON <span class="en">(Copy)</span></button>
+          <textarea id="jsonText" readonly aria-label="JSON 備份內容"></textarea>
+          <button type="button" class="btn secondary" id="copyJsonBtn">複製 JSON</button>
         </div>
-        <label for="importFile">還原／匯入 JSON <span class="en">(Import / restore)</span></label>
+        <label for="importFile">還原／匯入 JSON</label>
         <input type="file" id="importFile" accept="application/json,.json">
         <div class="row two">
-          <button type="button" class="btn secondary" id="importMergeBtn">合併匯入 <span class="en">(Merge, skip duplicate IDs)</span></button>
-          <button type="button" class="btn danger" id="importReplaceBtn">完全取代 <span class="en">(Replace all)</span></button>
+          <button type="button" class="btn secondary" id="importMergeBtn">合併匯入</button>
+          <button type="button" class="btn danger" id="importReplaceBtn">完全取代</button>
         </div>
         <p class="note-box">「合併」會加入尚未存在的紀錄；「完全取代」會先清空再開入檔案內容。</p>
       </div>
       <div class="card">
-        <h2>在手機上使用 <span class="en">(Use on a phone)</span></h2>
+        <h2>在手機上使用</h2>
         <div class="note-box">
           <p><strong>Android：</strong>用 Chrome 開啟這個 HTML 檔（在「檔案」或「下載」裡點它，選擇用 Chrome 開啟）。可在 Chrome 選單選「加到主畫面」，之後比較好找。資料存在 Chrome 的本機儲存。</p>
           <p><strong>iPhone：</strong>在「檔案」App 裡直接點開 HTML，常常只是預覽，<strong>JavaScript 可能不會執行</strong>，紀錄也無法儲存。這是 iOS 的限制，不是程式壞掉。較可行的作法：用可執行網頁的 App（例如程式碼編輯器或 HTML 檢視器）開啟；或先在電腦用 Safari／Chrome 開啟本檔。請不要把這個檔案上傳到公開網站。</p>
           <p>請定期匯出 JSON 備份。清除網站資料、換瀏覽器或卸載 App 都可能讓紀錄消失。資料沒有加密，請妥善保管匯出檔。</p>
         </div>
-        <p class="disclaimer">這不是醫療建議，也不能取代專業醫療診斷。若有持續不適、出血、劇烈疼痛或其他警訊，請向合格醫療人員求診。<br><span class="en">This is not medical advice and does not replace a clinician's diagnosis.</span></p>
+        <p class="disclaimer">這不是醫療建議，也不能取代專業醫療診斷。若有持續不適、出血、劇烈疼痛或其他警訊，請向合格醫療人員求診。</p>
       </div>
     </section>
   </main>
@@ -381,6 +685,11 @@ textarea { min-height: 88px; resize: vertical; }
     { code: "other", zh: "其他", en: "Other", cls: "other" }
   ];
   var MOODS = [
+    { code: "busy", zh: "忙碌", en: "Busy" },
+    { code: "leisure", zh: "休閒", en: "Leisure" }
+  ];
+
+  var MOOD_LABELS = MOODS.concat([
     { code: "tense", zh: "緊張", en: "Tense" },
     { code: "relaxed", zh: "放鬆", en: "Relaxed" },
     { code: "happy", zh: "開心", en: "Happy" },
@@ -390,15 +699,308 @@ textarea { min-height: 88px; resize: vertical; }
     { code: "calm", zh: "平靜", en: "Calm" },
     { code: "sad", zh: "難過", en: "Sad" },
     { code: "other", zh: "其他", en: "Other" }
+  ]);
+
+  // Frozen matcher + score-tab rules source. Home tip cards use FODMAP_TIP_* instead.
+  var FODMAP_GROUPS = [
+    { icon: "🥦", category: "蔬菜類", items: ["蘆筍", "蘑菇", "花椰菜", "洋蔥", "大蒜", "芋頭", "豆類", "蔥", "醃製蔬菜"] },
+    { icon: "🌭", category: "加工食品", items: ["小麥", "大麥", "黑麥", "腰果", "開心果", "香腸", "火腿"], display: "小麥/大麥/黑麥 + 腰果/開心果/香腸/火腿" },
+    { icon: "🍎", category: "水果類", items: ["葡萄乾", "蘋果", "酪梨", "櫻桃", "釋迦", "荔枝", "桃子", "芒果", "柿子", "無花果", "葡萄柚", "梨子", "芭樂", "梅子", "西瓜", "李子", "棗子", "黑梅", "罐裝"] },
+    { icon: "🍷", category: "飲料類", items: ["酒", "果糖", "芝麻醬", "果醬", "運動飲料", "烏龍茶", "柑橘茶", "草本茶"] }
   ];
+
+  var FODMAP_EXTRA = [
+    // 豆類
+    "紅豆", "黃豆", "黑豆", "毛豆", "鷹嘴豆", "扁豆", "蠶豆", "豌豆", "豆漿", "豆沙",
+    // 小麥/大麥/黑麥
+    "麵包", "吐司", "麵條", "麵線", "拉麵", "義大利麵", "饅頭", "包子", "水餃", "餅乾", "蛋糕", "麥片", "燕麥麩",
+    // 醃製蔬菜
+    "泡菜", "酸菜", "榨菜", "梅干菜", "醬瓜", "蘿蔔乾", "雪裡紅",
+    // 蘑菇
+    "香菇", "金針菇", "杏鮑菇", "秀珍菇", "木耳", "菇類",
+    // 大蒜
+    "蒜頭", "蒜泥", "蒜苗", "蒜酥", "蒜味",
+    // 洋蔥
+    "紅蔥頭", "油蔥酥", "紫洋蔥",
+    // 花椰菜
+    "白花椰", "綠花椰", "青花菜",
+    // 罐裝
+    "罐頭", "水果罐頭",
+    // 果糖/運動飲料
+    "高果糖糖漿", "蜂蜜", "舒跑", "寶礦力", "汽水", "含糖飲料"
+  ];
+
+  function buildFodmapKeywords(groups, extra) {
+    var seen = {}, keys = [];
+    function add(w) {
+      if (!w || seen[w]) return;
+      seen[w] = true;
+      keys.push(w);
+    }
+    (groups || []).forEach(function (g) {
+      (g.items || []).forEach(add);
+    });
+    (extra || []).forEach(add);
+    keys.sort(function (a, b) {
+      var d = b.length - a.length;
+      return d !== 0 ? d : (a < b ? -1 : a > b ? 1 : 0);
+    });
+    return keys;
+  }
+
+  var FODMAP_KEYWORDS = buildFodmapKeywords(FODMAP_GROUPS, FODMAP_EXTRA);
+
+  var FODMAP_TIER = {
+    // HEAVY −15：大蒜、洋蔥（含蔥）、豆類、高果糖水果、果糖／含糖飲料、蘑菇
+    "大蒜": 15, "蒜頭": 15, "蒜泥": 15, "蒜苗": 15, "蒜酥": 15, "蒜味": 15,
+    "洋蔥": 15, "蔥": 15, "紅蔥頭": 15, "油蔥酥": 15, "紫洋蔥": 15,
+    "豆類": 15, "紅豆": 15, "黃豆": 15, "黑豆": 15, "毛豆": 15,
+    "鷹嘴豆": 15, "扁豆": 15, "蠶豆": 15, "豌豆": 15, "豆漿": 15, "豆沙": 15,
+    "葡萄乾": 15, "蘋果": 15, "酪梨": 15, "櫻桃": 15, "釋迦": 15, "荔枝": 15, "桃子": 15,
+    "芒果": 15, "柿子": 15, "無花果": 15, "葡萄柚": 15, "梨子": 15, "芭樂": 15,
+    "梅子": 15, "西瓜": 15, "李子": 15, "棗子": 15, "黑梅": 15,
+    "果糖": 15, "高果糖糖漿": 15, "蜂蜜": 15, "含糖飲料": 15, "汽水": 15,
+    "運動飲料": 15, "舒跑": 15, "寶礦力": 15,
+    "蘑菇": 15, "香菇": 15, "金針菇": 15, "杏鮑菇": 15, "秀珍菇": 15, "木耳": 15, "菇類": 15,
+    // MEDIUM −10：麥製品、酒、花椰菜與其他高FODMAP蔬菜、罐裝
+    "小麥": 10, "大麥": 10, "黑麥": 10, "麵包": 10, "吐司": 10, "麵條": 10, "麵線": 10,
+    "拉麵": 10, "義大利麵": 10, "饅頭": 10, "包子": 10, "水餃": 10, "餅乾": 10, "蛋糕": 10,
+    "麥片": 10, "燕麥麩": 10,
+    "酒": 10,
+    "花椰菜": 10, "白花椰": 10, "綠花椰": 10, "青花菜": 10, "蘆筍": 10, "芋頭": 10,
+    "罐裝": 10, "罐頭": 10, "水果罐頭": 10,
+    // LIGHT −5：醃製蔬菜、加工肉／堅果、芝麻醬、果醬、茶類
+    "醃製蔬菜": 5, "泡菜": 5, "酸菜": 5, "榨菜": 5, "梅干菜": 5, "醬瓜": 5, "蘿蔔乾": 5, "雪裡紅": 5,
+    "腰果": 5, "開心果": 5, "香腸": 5, "火腿": 5,
+    "芝麻醬": 5, "果醬": 5, "烏龍茶": 5, "柑橘茶": 5, "草本茶": 5
+  };
+
+  var FODMAP_TIP_AVOID = [
+    { icon: "🥦", category: "蔬菜類", display: "蘑菇/花椰菜/洋蔥/大蒜/芋頭/豆類/蔥/醃製蔬菜" },
+    { icon: "🌭", category: "加工食品", display: "麵包/餅乾/蛋糕 + 腰果/開心果/香腸/火腿" },
+    { icon: "🍎", category: "水果類", display: "蘋果/酪梨/荔枝/桃子/芒果/梨子/芭樂/西瓜/棗子/罐裝" },
+    { icon: "🍷", category: "飲料類", display: "酒/果糖/芝麻醬/果醬/運動飲料/烏龍茶/柑橘茶/草本茶" }
+  ];
+
+  var FODMAP_TIP_LOW = [
+    { icon: "🥬", category: "蔬菜類", display: "茄子/青江菜/豆類(綠色)/豆芽菜/白菜/胡蘿蔔/番茄/櫛瓜/竹筍/芹菜" },
+    { icon: "🍚", category: "主食類", display: "白飯/南瓜/玉米/燕麥/馬鈴薯/綠豆" },
+    { icon: "🍊", category: "水果類", display: "橘子/鳳梨/草莓" },
+    { icon: "🥫", category: "其他類", display: "美奶滋/芥末醬/醬油/番茄醬" }
+  ];
+
+  function unassignedFodmapKeywords() {
+
+    var missing = [];
+    for (var i = 0; i < FODMAP_KEYWORDS.length; i++) {
+      if (!FODMAP_TIER[FODMAP_KEYWORDS[i]]) missing.push(FODMAP_KEYWORDS[i]);
+    }
+    return missing;
+  }
+
+  function findFodmapMatches(text) {
+    var s = String(text == null ? "" : text);
+    var marked = [];
+    if (!s) return marked;
+    function overlaps(a, b) { return a.start < b.end && b.start < a.end; }
+    for (var k = 0; k < FODMAP_KEYWORDS.length; k++) {
+      var word = FODMAP_KEYWORDS[k];
+      if (!word) continue;
+      var from = 0, idx;
+      while ((idx = s.indexOf(word, from)) !== -1) {
+        var range = { start: idx, end: idx + word.length, keyword: word };
+        var hit = false;
+        for (var t = 0; t < marked.length; t++) {
+          if (overlaps(range, marked[t])) { hit = true; break; }
+        }
+        if (!hit) marked.push(range);
+        from = idx + word.length;
+      }
+    }
+    marked.sort(function (a, b) { return a.start - b.start; });
+    return marked;
+  }
+
+  function dietPenaltyForText(text) {
+    var matches = findFodmapMatches(text);
+    var penalty = 0;
+    for (var i = 0; i < matches.length; i++) {
+      var p = FODMAP_TIER[matches[i].keyword];
+      if (p) penalty += p;
+    }
+    return penalty;
+  }
+
+  function dietScoreForDay(dayKey, foods) {
+    var list = (foods || (state.data && state.data.foods) || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    });
+    if (!list.length) return null;
+    var penalty = 0;
+    for (var i = 0; i < list.length; i++) penalty += dietPenaltyForText(list[i].items);
+    return Math.max(0, 100 - penalty);
+  }
+
+  var MOOD_STATE_SCORE = { leisure: 50, busy: 30 };
+  var STRESS_SCORE = { 1: 50, 2: 40, 3: 30, 4: 20, 5: 10 };
+
+  function moodScoreForDay(dayKey, moods) {
+    var list = (moods || (state.data && state.data.moods) || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    }).sort(function (a, b) { return (a.timestamp || "").localeCompare(b.timestamp || ""); });
+    if (!list.length) return { score: null, incomplete: false, missing: true };
+    var entry = list[list.length - 1];
+    var statePts = null;
+    if (entry && MOOD_STATE_SCORE.hasOwnProperty(entry.mood)) statePts = MOOD_STATE_SCORE[entry.mood];
+    var stressPts = null;
+    if (entry && entry.stress_level != null && entry.stress_level !== "") {
+      var n = Number(entry.stress_level);
+      if (STRESS_SCORE[n] != null) stressPts = STRESS_SCORE[n];
+    }
+    if (statePts == null && stressPts == null) {
+      return { score: null, incomplete: true, missing: false };
+    }
+    if (statePts == null) return { score: stressPts * 2, incomplete: true, missing: false };
+    if (stressPts == null) return { score: statePts * 2, incomplete: true, missing: false };
+    return { score: statePts + stressPts, incomplete: false, missing: false };
+  }
+
+  function scoreColor(n) {
+    if (n == null || n === "" || isNaN(n)) return "none";
+    if (n <= 40) return "low";
+    if (n < 70) return "mid";
+    return "high";
+  }
+
+  function dayScores(dayKey, data) {
+    data = data || state.data;
+    var diet = dietScoreForDay(dayKey, data && data.foods);
+    var moodInfo = moodScoreForDay(dayKey, data && data.moods);
+    var mood = moodInfo.score;
+    var overall = null, note = null;
+    if (diet != null && mood != null) overall = Math.round((diet + mood) / 2);
+    else if (diet != null) { overall = diet; note = "僅飲食"; }
+    else if (mood != null) { overall = mood; note = "僅心情"; }
+    return {
+      diet: diet,
+      mood: mood,
+      overall: overall,
+      note: note,
+      incomplete: !!moodInfo.incomplete,
+      missingMood: !!moodInfo.missing,
+      color: overall == null ? "none" : scoreColor(overall)
+    };
+  }
+
+  function dietBreakdownForDay(dayKey, foods) {
+    var list = (foods || (state.data && state.data.foods) || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    }).sort(function (a, b) { return (a.timestamp || "").localeCompare(b.timestamp || ""); });
+    var entries = list.map(function (e) {
+      var matches = findFodmapMatches(e.items || "").map(function (m) {
+        return { keyword: m.keyword, penalty: FODMAP_TIER[m.keyword] || 0 };
+      });
+      var deduction = 0;
+      for (var i = 0; i < matches.length; i++) deduction += matches[i].penalty;
+      var found = findMeal(e.meal_type);
+      return {
+        entry: e,
+        meal: (found && found.zh) || e.meal_type || "飲食",
+        time: fmtTime(e.timestamp),
+        items: e.items || "",
+        matches: matches,
+        deduction: deduction
+      };
+    });
+    var total = 0;
+    for (var j = 0; j < entries.length; j++) total += entries[j].deduction;
+    return {
+      entries: entries,
+      totalDeduction: total,
+      score: list.length ? Math.max(0, 100 - total) : null
+    };
+  }
+
+  function moodBreakdownForDay(dayKey, moods) {
+    var list = (moods || (state.data && state.data.moods) || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    }).sort(function (a, b) { return (a.timestamp || "").localeCompare(b.timestamp || ""); });
+    if (!list.length) {
+      return { missing: true, incomplete: false, score: null, statePts: null, stressPts: null, stressLevel: null, moodLabel: "", doubled: false };
+    }
+    var entry = list[list.length - 1];
+    var statePts = null;
+    if (entry && MOOD_STATE_SCORE.hasOwnProperty(entry.mood)) statePts = MOOD_STATE_SCORE[entry.mood];
+    var stressPts = null, stressLevel = null;
+    if (entry && entry.stress_level != null && entry.stress_level !== "") {
+      var n = Number(entry.stress_level);
+      if (STRESS_SCORE[n] != null) { stressPts = STRESS_SCORE[n]; stressLevel = n; }
+    }
+    var incomplete = (statePts == null) || (stressPts == null);
+    var score = null, doubled = false;
+    if (statePts != null && stressPts != null) score = statePts + stressPts;
+    else if (statePts != null) { score = statePts * 2; doubled = "state"; }
+    else if (stressPts != null) { score = stressPts * 2; doubled = "stress"; }
+    return {
+      missing: false,
+      incomplete: incomplete,
+      score: score,
+      statePts: statePts,
+      stressPts: stressPts,
+      stressLevel: stressLevel,
+      moodLabel: moodTypeText(entry),
+      moodCode: entry && entry.mood,
+      doubled: doubled
+    };
+  }
+
+  function visibleKeywordsByTier() {
+    var buckets = { 15: [], 10: [], 5: [] };
+    var seen = {};
+    (FODMAP_GROUPS || []).forEach(function (g) {
+      (g.items || []).forEach(function (w) {
+        if (!w || seen[w]) return;
+        seen[w] = true;
+        var p = FODMAP_TIER[w];
+        if (buckets[p]) buckets[p].push(w);
+      });
+    });
+    return { heavy: buckets[15], medium: buckets[10], light: buckets[5] };
+  }
+
+  function selectedScoreDay() {
+    return state.scoreDay || todayKey();
+  }
+
+  function scoreSubLine(sc) {
+    var dietTxt = sc.diet == null ? "尚未記錄" : String(sc.diet);
+    var moodTxt;
+    if (sc.mood != null) moodTxt = String(sc.mood);
+    else if (sc.incomplete) moodTxt = "資料不完整";
+    else moodTxt = "尚未記錄";
+    var parts = ["飲食 " + dietTxt, "心情 " + moodTxt];
+    if (sc.note) parts.push(sc.note);
+    if (sc.incomplete && sc.mood != null) parts.push("資料不完整");
+    return parts.join(" · ");
+  }
+
+  function scoreBlockInnerHtml(sc, kicker) {
+    var value = sc.overall == null ? "尚未記錄" : String(sc.overall);
+    return "<div class=\"score-kicker\">" + escapeHtml(kicker || "整體分") + "</div>" +
+      "<div class=\"score-value" + (sc.overall == null ? " is-empty" : "") + "\">" + escapeHtml(value) + "</div>" +
+      "<div class=\"score-sub\">" + escapeHtml(scoreSubLine(sc)) + "</div>";
+  }
+
 
   var state = {
     data: emptyData(),
     storageOk: true,
     selectedMeal: "breakfast",
+    selectedBowel: "",
     selectedMood: "",
     selectedStress: 3,
     historyFilter: "all",
+    scoreDay: "",
     lastCsv: "",
     lastJson: "",
     lastCsvName: "",
@@ -493,6 +1095,56 @@ textarea { min-height: 88px; resize: vertical; }
       .replace(/'/g, "&#39;");
   }
 
+  function highlightFodmap(text) {
+    var raw = String(text == null ? "" : text);
+    if (!raw) return "";
+    var marked = findFodmapMatches(raw);
+    var out = "", pos = 0, i;
+    for (i = 0; i < marked.length; i++) {
+      var m = marked[i];
+      if (m.start > pos) out += escapeHtml(raw.slice(pos, m.start));
+      out += "<span class=\"fodmap-hit\">" + escapeHtml(raw.slice(m.start, m.end)) + "</span>";
+      pos = m.end;
+    }
+    if (pos < raw.length) out += escapeHtml(raw.slice(pos));
+    return out;
+  }
+
+  function foodItemsHtml(items) {
+    if (items == null || String(items) === "") return "—";
+    return highlightFodmap(items);
+  }
+
+  function foodTitleHtml(entry, shortMeal) {
+    var meal;
+    if (shortMeal) {
+      var found = findMeal(entry && entry.meal_type);
+      meal = escapeHtml(found.zh || (entry && entry.meal_type) || "飲食");
+    } else {
+      meal = escapeHtml(mealLabel(entry && entry.meal_type));
+    }
+    return meal + "：" + foodItemsHtml(entry && entry.items);
+  }
+
+  function fodmapGroupLine(group) {
+    if (group && group.display) return group.display;
+    return ((group && group.items) || []).join("/");
+  }
+
+  function renderTipList(listId, groups) {
+    var list = $(listId);
+    if (!list) return;
+    list.innerHTML = (groups || []).map(function (g) {
+      return "<li><span class=\"tip-icon\" aria-hidden=\"true\">" + escapeHtml(g.icon) + "</span>" +
+        "<span class=\"tip-text\"><b>" + escapeHtml(g.category) + "：</b>" + escapeHtml(fodmapGroupLine(g)) + "</span></li>";
+    }).join("");
+  }
+
+  function renderFodmapTipCard() {
+    renderTipList("fodmapTipList", FODMAP_TIP_AVOID);
+    renderTipList("fodmapLowTipList", FODMAP_TIP_LOW);
+  }
+
   function escapeXml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -511,23 +1163,24 @@ textarea { min-height: 88px; resize: vertical; }
     return { code: code || "", zh: code || "—", en: "" };
   }
   function findMood(code) {
-    for (var i = 0; i < MOODS.length; i++) if (MOODS[i].code === code) return MOODS[i];
+    var list = typeof MOOD_LABELS !== "undefined" ? MOOD_LABELS : MOODS;
+    for (var i = 0; i < list.length; i++) if (list[i].code === code) return list[i];
     return { code: code || "", zh: code || "—", en: "" };
   }
 
   function mealLabel(code) {
     var m = findMeal(code);
-    return m.zh + (m.en ? " (" + m.en + ")" : "");
+    return m.zh || code || "—";
   }
   function bowelLabel(entry) {
     var b = findBowel(entry && entry.category);
-    var base = b.zh + (b.en ? " (" + b.en + ")" : "");
+    var base = b.zh || (entry && entry.category) || "—";
     if (entry && entry.category === "other" && entry.other_text) return base + "：" + entry.other_text;
     return base;
   }
   function moodLabel(entry) {
     var m = findMood(entry && entry.mood);
-    var base = m.zh + (m.en ? " (" + m.en + ")" : "");
+    var base = m.zh || (entry && entry.mood) || "—";
     if (entry && entry.mood === "other" && entry.other_text) return base + "：" + entry.other_text;
     return base;
   }
@@ -617,7 +1270,7 @@ textarea { min-height: 88px; resize: vertical; }
     });
     if (empty.length) {
       results.push({
-        text: "（空白問題 / empty questions）",
+        text: "（空白問題）",
         count: empty.length,
         first: empty[0] && empty[0].timestamp,
         last: empty[empty.length - 1] && empty[empty.length - 1].timestamp,
@@ -1539,7 +2192,7 @@ textarea { min-height: 88px; resize: vertical; }
       if (!blob) blob = new Blob([text], { type: mime + ";charset=utf-8" });
       var file = new File([blob], name || ("export." + ext), { type: mime });
       if (canShareFiles()) {
-        await navigator.share({ files: [file], title: name, text: "健康追蹤匯出 / Health tracker export" });
+        await navigator.share({ files: [file], title: name, text: "健康追蹤匯出" });
         toast("已打開分享選單");
         return;
       }
@@ -1664,13 +2317,13 @@ textarea { min-height: 88px; resize: vertical; }
   function importJson(text, mode) {
     var parsed;
     try { parsed = JSON.parse(text); }
-    catch (e) { throw new Error("JSON 格式不正確 (Invalid JSON)."); }
+    catch (e) { throw new Error("JSON 格式不正確。"); }
     var incoming = normalizeData(parsed);
     if (
       incoming.faqs.length + incoming.foods.length + incoming.bowels.length + incoming.moods.length === 0 &&
       !(parsed && (Array.isArray(parsed.faqs) || Array.isArray(parsed.foods)))
     ) {
-      throw new Error("檔案裡沒有可匯入的紀錄 (No records found).");
+      throw new Error("檔案裡沒有可匯入的紀錄。");
     }
     var added = { faqs: 0, foods: 0, bowels: 0, moods: 0, skipped: 0 };
     if (mode === "replace") {
@@ -1748,7 +2401,7 @@ textarea { min-height: 88px; resize: vertical; }
       btn.className = "choice" + (item.cls ? " " + item.cls : "") + (extraCls ? " " + extraCls : "");
       btn.setAttribute("data-code", item.code);
       btn.setAttribute("aria-pressed", getSelected() === item.code ? "true" : "false");
-      btn.innerHTML = escapeHtml(item.zh) + "<small>" + escapeHtml(item.en) + "</small>";
+      btn.textContent = item.zh;
       btn.addEventListener("click", function () { onPick(item); });
       container.appendChild(btn);
     });
@@ -1774,14 +2427,14 @@ textarea { min-height: 88px; resize: vertical; }
   function renderTodayBar() {
     var c = todayCounts();
     $("todayBar").innerHTML =
-      chip("飲食 Food", c.foods) + chip("排便 Bowel", c.bowels) +
-      moodChip(moodDisplayForDay(todayKey())) + chip("問題 FAQ", c.faqs);
+      chip("飲食", c.foods) + chip("排便", c.bowels) +
+      moodChip(moodDisplayForDay(todayKey()));
   }
   function chip(label, n) {
     return "<div class=\"stat-chip\"><b>" + n + "</b><span>" + escapeHtml(label) + "</span></div>";
   }
   function moodChip(text) {
-    return "<div class=\"stat-chip mood-chip\"><b>" + escapeHtml(text) + "</b><span>心情 Mood</span></div>";
+    return "<div class=\"stat-chip mood-chip\"><b>" + escapeHtml(text) + "</b><span>心情</span></div>";
   }
 
   function entryTitle(kind, e) {
@@ -1801,42 +2454,378 @@ textarea { min-height: 88px; resize: vertical; }
 
   function renderItem(kind, e, withDelete) {
     var meta = entryMeta(kind, e);
+    var titleHtml = kind === "foods" ? foodTitleHtml(e, false) : escapeHtml(entryTitle(kind, e));
     return "<article class=\"item\" data-kind=\"" + kind + "\" data-id=\"" + escapeHtml(e.id || "") + "\">" +
       "<div><p class=\"when\">" + escapeHtml(fmtDt(e.timestamp)) + "</p>" +
-      "<p class=\"title\">" + escapeHtml(entryTitle(kind, e)) + "</p>" +
+      "<p class=\"title\">" + titleHtml + "</p>" +
       (meta ? "<p class=\"meta\">" + escapeHtml(meta) + "</p>" : "") +
       "</div>" +
       (withDelete ? "<button type=\"button\" class=\"btn row-btn danger del-btn\" data-kind=\"" + kind +
-        "\" data-id=\"" + escapeHtml(e.id || "") + "\">刪除<br><span class=\"en\">Delete</span></button>" : "") +
+        "\" data-id=\"" + escapeHtml(e.id || "") + "\">刪除</button>" : "") +
       "</article>";
+  }
+
+  function fmtTime(ts) {
+    var d = parseIso(ts);
+    if (!d) return ts || "";
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function todayEntriesOf(kind, dayKey) {
+    return (state.data[kind] || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey;
+    }).sort(function (a, b) {
+      return (a.timestamp || "").localeCompare(b.timestamp || "");
+    });
+  }
+
+  function todayEntryShortLabel(kind, e) {
+    if (kind === "foods") {
+      var m = findMeal(e.meal_type);
+      return (m.zh || e.meal_type || "飲食") + "：" + (e.items || "—");
+    }
+    if (kind === "bowels") return bowelTypeText(e);
+    if (kind === "moods") return moodTypeText(e);
+    return entryTitle(kind, e);
+  }
+
+  function renderTodayEntryLine(kind, e) {
+    var labelHtml = kind === "foods" ? foodTitleHtml(e, true) : escapeHtml(todayEntryShortLabel(kind, e));
+    return "<div class=\"today-entry\">" +
+      "<div class=\"today-entry-main\">" +
+        "<span class=\"today-entry-time\">" + escapeHtml(fmtTime(e.timestamp)) + "</span>" +
+        "<span class=\"today-entry-label\">" + labelHtml + "</span>" +
+      "</div>" +
+      "<button type=\"button\" class=\"btn row-btn danger del-btn\" data-kind=\"" + kind +
+        "\" data-id=\"" + escapeHtml(e.id || "") + "\" aria-label=\"刪除\">刪除</button>" +
+      "</div>";
+  }
+
+  function renderTodayCatBlock(label, kind, dayKey) {
+    var items = todayEntriesOf(kind, dayKey);
+    var body = items.length
+      ? items.map(function (e) { return renderTodayEntryLine(kind, e); }).join("")
+      : "<div class=\"today-cat-empty\">尚未記錄</div>";
+    return "<div class=\"today-cat\">" +
+      "<div class=\"today-cat-label\">" + escapeHtml(label) + "</div>" +
+      "<div class=\"today-cat-body\">" + body + "</div>" +
+      "</div>";
   }
 
   function renderTodayList() {
     var key = todayKey();
-    var rows = [];
-    function add(kind) {
-      state.data[kind].forEach(function (e) {
-        if (localDateKey(e.timestamp) === key) rows.push({ kind: kind, e: e, ts: e.timestamp || "" });
-      });
+    var html = "<div class=\"today-cats\">" +
+      renderTodayCatBlock("排便", "bowels", key) +
+      renderTodayCatBlock("飲食", "foods", key) +
+      renderTodayCatBlock("心情", "moods", key) +
+      "</div>";
+    var faqs = todayEntriesOf("faqs", key).slice().sort(function (a, b) {
+      return (b.timestamp || "").localeCompare(a.timestamp || "");
+    });
+    if (faqs.length) {
+      html += faqs.map(function (e) { return renderItem("faqs", e, true); }).join("");
     }
-    add("foods"); add("bowels"); add("moods"); add("faqs");
-    rows.sort(function (a, b) { return (b.ts).localeCompare(a.ts); });
-    $("todayList").innerHTML = rows.length
-      ? rows.map(function (r) { return renderItem(r.kind, r.e, true); }).join("")
-      : "<p class=\"empty\">今天還沒有紀錄。<br><span class=\"en\">No entries yet today.</span></p>";
+    $("todayList").innerHTML = html;
+  }
+
+  function scoreBadgeHtml(sc, opts) {
+    opts = opts || {};
+    if (!sc || sc.overall == null) {
+      return "<span class=\"score-badge score-none\">尚未記錄</span>";
+    }
+    var note = "";
+    if (!opts.numberOnly) {
+      if (sc.note) note += "<small>" + escapeHtml(sc.note) + "</small>";
+      if (sc.incomplete) note += "<small>資料不完整</small>";
+    }
+    return "<span class=\"score-badge score-" + sc.color + "\">" + sc.overall + note + "</span>";
+  }
+
+  function renderTodayScore() {
+    var el = $("todayScore");
+    if (!el) return;
+    var sc = dayScores(todayKey());
+    el.className = "score-block score-" + (sc.color || "none");
+    el.setAttribute("aria-label", "今日整體分");
+    el.innerHTML = scoreBlockInnerHtml(sc, "整體分");
+  }
+
+  function collectDaysWithRecords() {
+    var seen = {}, keys = [];
+    ["foods", "bowels", "moods", "faqs"].forEach(function (kind) {
+      (state.data[kind] || []).forEach(function (e) {
+        var key = localDateKey(e.timestamp) || "—";
+        if (!seen[key]) { seen[key] = true; keys.push(key); }
+      });
+    });
+    keys.sort(function (a, b) { return b.localeCompare(a); });
+    return keys;
+  }
+
+  function renderHistoryScoreList() {
+    var dayKeys = collectDaysWithRecords();
+    if (!dayKeys.length) {
+      $("historyList").innerHTML = "<p class=\"empty\">沒有紀錄。</p>";
+      return;
+    }
+    $("historyList").innerHTML = dayKeys.map(function (key) {
+      var sc = dayScores(key);
+      var rows = [];
+      ["foods", "bowels", "moods", "faqs"].forEach(function (kind) {
+        todayEntriesOf(kind, key).slice().sort(function (a, b) {
+          return (b.timestamp || "").localeCompare(a.timestamp || "");
+        }).forEach(function (e) { rows.push({ kind: kind, e: e, ts: e.timestamp || "" }); });
+      });
+      rows.sort(function (a, b) { return (b.ts).localeCompare(a.ts); });
+      var body = rows.length
+        ? rows.map(function (r) { return renderItem(r.kind, r.e, true); }).join("")
+        : "<p class=\"empty\">沒有紀錄。</p>";
+      return "<details class=\"history-score-day\">" +
+        "<summary>" +
+          "<span class=\"history-day-date\">" + escapeHtml(key) + "</span>" +
+          scoreBadgeHtml(sc, { numberOnly: true }) +
+          "<div class=\"history-score-sub\">" + escapeHtml(scoreSubLine(sc)) + "</div>" +
+        "</summary>" +
+        "<div class=\"history-score-body\">" + body + "</div>" +
+        "</details>";
+    }).join("");
   }
 
   function renderHistory() {
     var filter = state.historyFilter;
-    var kinds = filter === "all" ? ["foods", "bowels", "moods", "faqs"] : [filter];
-    var rows = [];
+    if (filter === "all") {
+      renderHistoryScoreList();
+      return;
+    }
+    var kinds = [filter];
+    var byDay = {}, dayKeys = [];
     kinds.forEach(function (kind) {
-      state.data[kind].forEach(function (e) { rows.push({ kind: kind, e: e, ts: e.timestamp || "" }); });
+      (state.data[kind] || []).forEach(function (e) {
+        var key = localDateKey(e.timestamp) || "—";
+        if (!byDay[key]) { byDay[key] = []; dayKeys.push(key); }
+        byDay[key].push({ kind: kind, e: e, ts: e.timestamp || "" });
+      });
     });
-    rows.sort(function (a, b) { return (b.ts).localeCompare(a.ts); });
-    $("historyList").innerHTML = rows.length
-      ? rows.map(function (r) { return renderItem(r.kind, r.e, true); }).join("")
-      : "<p class=\"empty\">沒有紀錄。<br><span class=\"en\">No records in this category.</span></p>";
+    dayKeys.sort(function (a, b) { return b.localeCompare(a); });
+    if (!dayKeys.length) {
+      $("historyList").innerHTML = "<p class=\"empty\">沒有紀錄。</p>";
+      return;
+    }
+    $("historyList").innerHTML = dayKeys.map(function (key) {
+      var rows = byDay[key].slice().sort(function (a, b) { return (b.ts).localeCompare(a.ts); });
+      var sc = dayScores(key);
+      return "<section class=\"history-day\">" +
+        "<div class=\"history-day-head\">" +
+          "<span class=\"history-day-date\">" + escapeHtml(key) + "</span>" +
+          scoreBadgeHtml(sc) +
+        "</div>" +
+        rows.map(function (r) { return renderItem(r.kind, r.e, true); }).join("") +
+        "</section>";
+    }).join("");
+  }
+
+  function renderScoreRules() {
+    var el = $("scoreRules");
+    if (!el) return;
+    var tiers = visibleKeywordsByTier();
+    function tierBlock(title, keys) {
+      return "<div class=\"rules-tier\"><b>" + escapeHtml(title) + "</b>" +
+        "<div class=\"rules-keys\">" + escapeHtml(keys.join("、")) + "</div></div>";
+    }
+    el.innerHTML =
+      "<p>飲食分數由 100 分起算。當日每筆飲食內容若出現高 FODMAP 關鍵字，依影響程度扣分；同一關鍵字出現兩次就扣兩次，分數最低為 0。沒有飲食紀錄時顯示尚未記錄。</p>" +
+      tierBlock("高影響（各扣 15 分）", tiers.heavy) +
+      tierBlock("中影響（各扣 10 分）", tiers.medium) +
+      tierBlock("低影響（各扣 5 分）", tiers.light) +
+      "<p>心情以扣分呈現：狀態休閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。兩邊都有時，心情扣分為兩項加總的一半。若只有其中一項資料，該項扣分全額計算（不除以 2），並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。沒有心情紀錄時顯示尚未記錄。</p>" +
+      "<p>兩邊都有紀錄時，整體分＝100 − 飲食扣分一半 − 心情扣分一半（四捨五入）。只有飲食時，整體分＝100 − 飲食扣分全額。只有心情時，整體分＝100 − 心情扣分全額。</p>" +
+      "<p>顏色：40 分以下為紅色，41 到 69 分為黃色，70 分以上為綠色。</p>" +
+      "<p class=\"rules-note\">排便紀錄不計分。</p>";
+  }
+
+  function formatScoreNum(n) {
+    if (n == null || isNaN(n)) return "—";
+    if (Math.abs(n - Math.round(n)) < 1e-9) return String(Math.round(n));
+    return String(Math.round(n * 10) / 10);
+  }
+
+  function formatDeductValue(half) {
+    if (half == null || isNaN(half)) return "—";
+    if (half === 0) return "0";
+    return "−" + formatScoreNum(half);
+  }
+
+  function dietDeductionView(diet) {
+    if (!diet || diet.score == null) return { missing: true, half: null, items: [], rawTotal: 0 };
+    var items = [];
+    (diet.entries || []).forEach(function (en) {
+      (en.matches || []).forEach(function (m) {
+        items.push({ name: m.keyword, deduct: m.penalty || 0 });
+      });
+    });
+    var rawTotal = diet.totalDeduction || 0;
+    var capped = 100 - diet.score;
+    return { missing: false, half: capped / 2, items: items, rawTotal: rawTotal, capped: capped, score: diet.score };
+  }
+
+  function moodDeductionView(mood) {
+    if (!mood || mood.missing) {
+      return { missing: true, unscoreable: false, half: null, sd: null, td: null, incomplete: false, label: "", stressLevel: null };
+    }
+    var sd = mood.statePts != null ? 50 - mood.statePts : null;
+    var td = mood.stressPts != null ? 50 - mood.stressPts : null;
+    if (mood.score == null) {
+      return { missing: false, unscoreable: true, half: null, sd: sd, td: td, incomplete: true, label: mood.moodLabel || "", stressLevel: mood.stressLevel };
+    }
+    var half = mood.doubled ? (mood.doubled === "state" ? sd : td) : (sd + td) / 2;
+    return {
+      missing: false,
+      unscoreable: false,
+      half: half,
+      sd: sd,
+      td: td,
+      incomplete: !!mood.incomplete,
+      doubled: mood.doubled || false,
+      label: mood.moodLabel || "",
+      stressLevel: mood.stressLevel,
+      score: mood.score
+    };
+  }
+
+  function deductionViewForDay(dayKey, data) {
+    data = data || state.data;
+    var diet = dietBreakdownForDay(dayKey, data && data.foods);
+    var mood = moodBreakdownForDay(dayKey, data && data.moods);
+    var sc = dayScores(dayKey, data);
+    var dView = dietDeductionView(diet);
+    var mView = moodDeductionView(mood);
+    var formula = null, computed = null;
+    if (sc.diet != null && sc.mood != null) {
+      computed = Math.round(100 - dView.half - mView.half);
+      formula = { type: "both", dietHalf: dView.half, moodHalf: mView.half };
+    } else if (sc.diet != null) {
+      computed = sc.diet;
+      formula = { type: "diet", full: dView.capped };
+    } else if (sc.mood != null) {
+      computed = sc.mood;
+      formula = { type: "mood", full: 100 - sc.mood };
+    }
+    return {
+      diet: dView,
+      mood: mView,
+      overall: sc.overall,
+      color: sc.color,
+      note: sc.note,
+      incomplete: sc.incomplete,
+      formula: formula,
+      computed: computed
+    };
+  }
+
+  function deductBoxHtml(value) {
+    return "<div class=\"deduct-box\"><span class=\"deduct-num\">" + escapeHtml(formatDeductValue(value)) + "</span></div>";
+  }
+
+  function deductItemsHtml(rows, half, opts) {
+    opts = opts || {};
+    var html = "<p class=\"deduct-heading\">扣分項目：</p>";
+    if (!rows.length) {
+      html += "<p class=\"breakdown-muted\">無扣分項目</p>";
+    } else {
+      html += "<ul class=\"deduct-items\">";
+      rows.forEach(function (row) {
+        html += "<li><span class=\"d-name\">" + escapeHtml(row.name) + "</span>" +
+          "<span class=\"d-pen\">扣" + formatScoreNum(row.deduct) + "分</span></li>";
+      });
+      html += "</ul>";
+    }
+    var sumLabel = opts.fullAmount ? "全額（資料不完整）" : "加總/2";
+    html += "<div class=\"deduct-sum\"><span>" + sumLabel + "</span><span>＝ " + escapeHtml(formatDeductValue(half)) + "</span></div>";
+    return html;
+  }
+
+  function renderScoreBreakdown(dayKey) {
+    var el = $("scoreBreakdown");
+    if (!el) return;
+    var view = deductionViewForDay(dayKey);
+    var html = "";
+
+    html += "<div class=\"breakdown-section\"><h3>飲食</h3>";
+    if (view.diet.missing) {
+      html += "<p class=\"breakdown-muted\">尚未記錄</p>";
+    } else {
+      html += deductBoxHtml(view.diet.half);
+      html += deductItemsHtml(view.diet.items, view.diet.half);
+    }
+    html += "</div>";
+
+    html += "<div class=\"breakdown-section\"><h3>心情</h3>";
+    if (view.mood.missing) {
+      html += "<p class=\"breakdown-muted\">尚未記錄</p>";
+    } else if (view.mood.unscoreable) {
+      html += "<p class=\"breakdown-muted\">無法計分</p>";
+      if (view.mood.label) {
+        html += "<p class=\"breakdown-muted\">心情（" + escapeHtml(view.mood.label) + "）不計分</p>";
+      }
+      html += "<p class=\"deduct-note\">資料不完整</p>";
+    } else {
+      html += deductBoxHtml(view.mood.half);
+      var rows = [];
+      if (view.mood.td != null) rows.push({ name: "壓力", deduct: view.mood.td });
+      if (view.mood.sd != null) {
+        var moodName = "心情";
+        if (view.mood.label === "忙碌" || view.mood.label === "休閒") {
+          moodName = "心情（" + view.mood.label + "）";
+        } else if (view.mood.label) {
+          moodName = "心情（" + view.mood.label + "）";
+        }
+        rows.push({ name: moodName, deduct: view.mood.sd });
+      }
+      html += deductItemsHtml(rows, view.mood.half, { fullAmount: !!view.mood.incomplete });
+      if (view.mood.incomplete) html += "<p class=\"deduct-note\">資料不完整</p>";
+    }
+    html += "</div>";
+
+    var line = "<div class=\"overall-line\">";
+    if (view.overall == null) {
+      line += "整體分＝尚未記錄";
+      if (view.incomplete) line += "<span class=\"overall-note\">資料不完整</span>";
+    } else {
+      var nHtml = "<span class=\"overall-n score-" + (view.color || "none") + "\">" + formatScoreNum(view.overall) + "</span>";
+      if (view.formula && view.formula.type === "both") {
+        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.dietHalf) + " − " + formatScoreNum(view.formula.moodHalf) + " ＝ " + nHtml;
+      } else if (view.formula && view.formula.type === "diet") {
+        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.full) + " ＝ " + nHtml;
+      } else if (view.formula && view.formula.type === "mood") {
+        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.full) + " ＝ " + nHtml;
+      } else {
+        line += "整體分 ＝ " + nHtml;
+      }
+      var notes = [];
+      if (view.note) notes.push(view.note);
+      if (view.incomplete) notes.push("資料不完整");
+      if (notes.length) line += "<span class=\"overall-note\">" + escapeHtml(notes.join(" · ")) + "</span>";
+    }
+    line += "</div>";
+    html += line;
+
+    el.innerHTML = html;
+  }
+
+  function renderScorePage() {
+    var dayKey = selectedScoreDay();
+    var input = $("scoreDay");
+    if (input && input.value !== dayKey) input.value = dayKey;
+    var heading = $("scoreDayHeading");
+    if (heading) heading.textContent = dayKey === todayKey() ? "今日整體分" : (dayKey + " 整體分");
+    var hero = $("scoreHero");
+    var sc = dayScores(dayKey);
+    if (hero) {
+      hero.className = "score-block score-hero score-" + (sc.color || "none");
+      hero.setAttribute("aria-label", "當日整體分");
+      hero.innerHTML = scoreBlockInnerHtml(sc, "整體分");
+    }
+    renderScoreBreakdown(dayKey);
   }
 
   function renderFaqPatterns() {
@@ -1850,7 +2839,7 @@ textarea { min-height: 88px; resize: vertical; }
         "<div class=\"meta\">出現 " + g.count + " 次" +
         (g.variants > 1 ? " · " + g.variants + " 種相近寫法" : "") +
         (g.tags.length ? " · 標籤：" + escapeHtml(g.tags.join("、")) : "") +
-        "<br><span class=\"en\">" + escapeHtml(fmtDt(g.first)) + " → " + escapeHtml(fmtDt(g.last)) + "</span></div></div>";
+        "<br></div></div>";
     }).join("");
   }
 
@@ -1858,57 +2847,99 @@ textarea { min-height: 88px; resize: vertical; }
 
   function updateHomeButtons() {
     var c = todayCounts();
-    var counts = { food: c.foods, bowel: c.bowels, mood: c.moods, faq: c.faqs };
+    var counts = { food: c.foods, bowel: c.bowels, mood: c.moods };
     var buttons = document.querySelectorAll(".home-btn[data-go]");
     for (var i = 0; i < buttons.length; i++) {
       var go = buttons[i].getAttribute("data-go");
-      var n = counts.hasOwnProperty(go) ? counts[go] : 0;
-      if (n > 0) buttons[i].classList.add("has-today");
+      if (!counts.hasOwnProperty(go)) {
+        buttons[i].classList.remove("has-today");
+        continue;
+      }
+      if (counts[go] > 0) buttons[i].classList.add("has-today");
       else buttons[i].classList.remove("has-today");
     }
   }
 
   function checkTodayRollover() {
-    if (todayKey() !== lastSeenTodayKey) renderAll();
+    var now = todayKey();
+    if (now !== lastSeenTodayKey) {
+      if (!state.scoreDay || state.scoreDay === lastSeenTodayKey) state.scoreDay = "";
+      renderAll();
+    }
   }
 
   function renderAll() {
     lastSeenTodayKey = todayKey();
     renderTodayBar();
+    renderTodayScore();
     renderTodayList();
     renderHistory();
+    renderScorePage();
     renderFaqPatterns();
     updateHomeButtons();
   }
 
   function confirmDelete(kind, id) {
-    if (!window.confirm("確定刪除這筆紀錄？刪除後無法復原。\nDelete this entry? This cannot be undone.")) return;
+    if (!window.confirm("確定刪除這筆紀錄？刪除後無法復原。")) return;
     if (deleteEntry(kind, id)) toast("已刪除");
   }
 
+  function saveSelectedBowel() {
+    var category = state.selectedBowel;
+    if (!category) {
+      toast("請先選一個類別");
+      return null;
+    }
+    if (category === "other") {
+      var other = ($("bowelOther").value || "").trim();
+      if (!other) {
+        $("bowelOtherWrap").classList.remove("hidden");
+        toast("請填寫其他說明");
+        $("bowelOther").focus();
+        return null;
+      }
+      var otherEntry = addEntry("bowels", {
+        category: "other",
+        other_text: other,
+        notes: ($("bowelNote").value || "").trim(),
+        timestamp: isoFromLocalValue($("bowelWhen").value)
+      });
+      $("bowelOther").value = "";
+      $("bowelNote").value = "";
+      $("bowelOtherWrap").classList.add("hidden");
+      $("bowelWhen").value = nowLocalValue();
+      toast("已記錄：" + bowelLabel(otherEntry));
+      return otherEntry;
+    }
+    var entry = addEntry("bowels", {
+      category: category,
+      other_text: "",
+      notes: ($("bowelNote").value || "").trim(),
+      timestamp: isoFromLocalValue($("bowelWhen").value)
+    });
+    $("bowelNote").value = "";
+    $("bowelWhen").value = nowLocalValue();
+    toast("已記錄：" + bowelLabel(entry) + "　" + fmtDt(entry.timestamp));
+    return entry;
+  }
+
   function setupStaticUI() {
+    renderFodmapTipCard();
+    renderScoreRules();
     buildChoices($("mealChoices"), MEALS, function () { return state.selectedMeal; }, function (item) {
       state.selectedMeal = item.code;
       refreshChoicePressed($("mealChoices"), item.code);
     }, "meal-btn");
 
-    buildChoices($("bowelChoices"), BOWELS, function () { return ""; }, function (item) {
+    buildChoices($("bowelChoices"), BOWELS, function () { return state.selectedBowel; }, function (item) {
+      state.selectedBowel = item.code;
+      refreshChoicePressed($("bowelChoices"), item.code);
       if (item.code === "other") {
         $("bowelOtherWrap").classList.remove("hidden");
         $("bowelOther").focus();
-        toast("請先填「其他」說明，再按儲存");
         return;
       }
       $("bowelOtherWrap").classList.add("hidden");
-      var entry = addEntry("bowels", {
-        category: item.code,
-        other_text: "",
-        notes: ($("bowelNote").value || "").trim(),
-        timestamp: isoFromLocalValue($("bowelWhen").value)
-      });
-      $("bowelNote").value = "";
-      $("bowelWhen").value = nowLocalValue();
-      toast("已記錄：" + bowelLabel(entry) + "　" + fmtDt(entry.timestamp));
     });
 
     buildChoices($("moodChoices"), MOODS, function () { return state.selectedMood; }, function (item) {
@@ -1940,11 +2971,11 @@ textarea { min-height: 88px; resize: vertical; }
     }
 
     var filters = [
-      ["all", "全部 (All)"],
-      ["foods", "飲食 (Food)"],
-      ["bowels", "排便 (Bowel)"],
-      ["moods", "心情 (Mood)"],
-      ["faqs", "問題 (FAQ)"]
+      ["all", "總分"],
+      ["foods", "飲食"],
+      ["bowels", "排便"],
+      ["moods", "心情"],
+      ["faqs", "問題"]
     ];
     var fr = $("historyFilters");
     fr.innerHTML = "";
@@ -1979,6 +3010,19 @@ textarea { min-height: 88px; resize: vertical; }
       var del = e.target.closest(".del-btn");
       if (del) confirmDelete(del.getAttribute("data-kind"), del.getAttribute("data-id"));
     });
+    if ($("scoreDay")) {
+      $("scoreDay").addEventListener("change", function () {
+        var v = ($("scoreDay").value || "").trim();
+        state.scoreDay = v && v !== todayKey() ? v : "";
+        renderScorePage();
+      });
+    }
+    if ($("scoreDayToday")) {
+      $("scoreDayToday").addEventListener("click", function () {
+        state.scoreDay = "";
+        renderScorePage();
+      });
+    }
 
     $("saveFood").addEventListener("click", function () {
       var items = ($("foodItems").value || "").trim();
@@ -1995,25 +3039,19 @@ textarea { min-height: 88px; resize: vertical; }
       toast("已儲存飲食紀錄");
     });
 
-    $("saveBowelOther").addEventListener("click", function () {
-      var other = ($("bowelOther").value || "").trim();
-      if (!other) { toast("請填寫其他說明"); $("bowelOther").focus(); return; }
-      var entry = addEntry("bowels", {
-        category: "other",
-        other_text: other,
-        notes: ($("bowelNote").value || "").trim(),
-        timestamp: isoFromLocalValue($("bowelWhen").value)
-      });
-      $("bowelOther").value = "";
-      $("bowelNote").value = "";
-      $("bowelOtherWrap").classList.add("hidden");
-      $("bowelWhen").value = nowLocalValue();
-      toast("已記錄：" + bowelLabel(entry));
+    $("saveBowel").addEventListener("click", function () {
+      saveSelectedBowel();
     });
 
-    $("resetBowelTime").addEventListener("click", function () {
-      $("bowelWhen").value = nowLocalValue();
-    });
+    function bindResetNow(btnId, inputId) {
+      $(btnId).addEventListener("click", function () {
+        $(inputId).value = nowLocalValue();
+      });
+    }
+    bindResetNow("resetFoodTime", "foodWhen");
+    bindResetNow("resetBowelTime", "bowelWhen");
+    bindResetNow("resetMoodTime", "moodWhen");
+    bindResetNow("resetFaqTime", "faqWhen");
 
     $("saveMood").addEventListener("click", function () {
       if (!state.selectedMood) { toast("請先選一個心情"); return; }
@@ -2088,7 +3126,7 @@ textarea { min-height: 88px; resize: vertical; }
     function runImport(mode) {
       var file = $("importFile").files && $("importFile").files[0];
       if (!file) { toast("請先選擇一個 JSON 檔"); return; }
-      if (mode === "replace" && !window.confirm("確定要用這個檔案完全取代目前所有紀錄？\nReplace all current records with this file?")) return;
+      if (mode === "replace" && !window.confirm("確定要用這個檔案完全取代目前所有紀錄？")) return;
       var reader = new FileReader();
       reader.onload = function () {
         try {
@@ -2160,6 +3198,20 @@ textarea { min-height: 88px; resize: vertical; }
       faqPatterns: function () { return faqPatterns(state.data.faqs); },
       todayCounts: todayCounts,
       showTab: showTab,
+      saveSelectedBowel: saveSelectedBowel,
+      highlightFodmap: highlightFodmap,
+      findFodmapMatches: findFodmapMatches,
+      fodmapKeywords: function () { return FODMAP_KEYWORDS.slice(); },
+      fodmapTier: function () { return Object.assign({}, FODMAP_TIER); },
+      unassignedFodmapKeywords: unassignedFodmapKeywords,
+      dietScoreForDay: dietScoreForDay,
+      moodScoreForDay: moodScoreForDay,
+      dayScores: dayScores,
+      scoreColor: scoreColor,
+      dietBreakdownForDay: dietBreakdownForDay,
+      moodBreakdownForDay: moodBreakdownForDay,
+      deductionViewForDay: deductionViewForDay,
+      selectedScoreDay: selectedScoreDay,
       version: 1
     };
   }
