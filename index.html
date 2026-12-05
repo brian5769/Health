@@ -435,40 +435,301 @@ textarea { min-height: 88px; resize: vertical; }
 @media (max-width: 360px) {
   .choice-grid, .row.two { grid-template-columns: 1fr; }
 }
+
+/* ===== v22 (+v23 below): tabs 4+4, quick info, water/sleep, bloat, backfill, edit ===== */
+.tabs {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  overflow: visible; padding: 10px max(16px, calc((100% - 608px) / 2)) 8px;
+  top: calc(70px + var(--safe-t));
+}
+/* v23: tab icons, stacked home, merged mood+sleep, 0-5 bloating */
+.tab {
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  min-width: 0; padding: 8px 2px; font-size: 0.8rem; letter-spacing: 0; overflow: hidden; white-space: nowrap;
+}
+.tab-ico { font-size: 0.88rem; line-height: 1; flex: 0 0 auto; transform: translateY(0.5px); }
+.tab-lbl { min-width: 0; overflow: hidden; white-space: nowrap; }
+.quick-log { grid-template-columns: 1fr; gap: 10px; }
+.quick-log .score-block {
+  flex-direction: column; flex-wrap: nowrap; justify-content: center; align-items: center;
+  gap: 0; text-align: center; padding: 12px 14px 12px; min-height: 0;
+}
+.quick-log .score-kicker { font-size: 0.9rem; letter-spacing: 0.08em; }
+.quick-log .score-value { font-size: 3.2rem; line-height: 1; margin: 2px 0 8px; text-align: center; width: 100%; }
+.quick-log .score-value.is-empty { font-size: 1.15rem; margin: 6px 0 8px; }
+.quick-log .score-lines {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; width: 100%; margin: 0;
+  font-size: 0.82rem; line-height: 1.35; justify-items: center; text-align: center;
+}
+.quick-log .score-lines span:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.card > h2.tight-h { margin-bottom: 10px; }
+.home-actions { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.home-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; min-height: 54px; min-width: 0; }
+button.home-half {
+  display: flex; align-items: center; gap: 4px; width: 100%; min-width: 0; min-height: 54px; margin: 0;
+  padding: 8px 8px 8px 12px; border-radius: 14px; border: 1px solid #d8d4c8; background: #eeece6; color: #5d594f;
+  box-shadow: var(--shadow); cursor: pointer; font-weight: 700; font-size: 0.95rem; line-height: 1.15; text-align: left;
+}
+button.home-half .lbl { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+button.home-half .hb-info {
+  margin: 0 0 0 auto; min-height: 28px; min-width: 0; padding: 3px 8px; font-size: 0.72rem;
+  flex: 0 1 auto; max-width: calc(100% - 30px); overflow: hidden;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+}
+#hbWaterInfo { padding: 3px 8px 5px; gap: 3px; }
+#hbWaterInfo .hb-amt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.15; }
+.hb-wbar {
+  display: block; width: 100%; height: 4px; border-radius: 99px;
+  background: rgba(90, 40, 36, 0.18); overflow: hidden; pointer-events: none;
+}
+#hbWaterInfo.ok .hb-wbar { background: rgba(36, 86, 47, 0.16); }
+.hb-wbar i { display: block; height: 100%; width: 0; border-radius: 99px; background: #b3ad9c; }
+#moodSection, #sleepSection { scroll-margin-top: 150px; }
+#moodSection.is-focus, #sleepSection.is-focus { border-color: #8bb89a; box-shadow: 0 0 0 3px #d7eadc; }
+.bloat-scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.bloat-scale .stress-btn { min-height: 52px; padding: 8px 2px; font-size: 1rem; }
+.bf-sheet .bloat-scale + .scale-row { margin-bottom: 4px; }
+.bf-sheet .lead { margin: 0 0 10px; }
+.hb-info {
+  margin: 0; min-height: 30px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid #e8c4be; background: #fff; color: #8f2f22;
+  font-size: 0.74rem; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.hb-info.ok { border-color: #c5dfcc; color: #24562f; }
+.score-lines { display: flex; flex-direction: column; gap: 1px; font-size: 0.72rem; line-height: 1.35; margin-top: 2px; }
+.score-lines span { white-space: nowrap; }
+.score-lines .muted { opacity: 0.75; }
+.bf-back { position: fixed; inset: 0; background: rgba(30, 26, 20, 0.45); z-index: 50; }
+.bf-sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-width: 640px; margin: 0 auto;
+  background: var(--bg); border-radius: 20px 20px 0 0;
+  padding: 14px 16px calc(14px + var(--safe-b));
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2); max-height: 92vh; overflow: auto;
+}
+.bf-grab { width: 44px; height: 5px; border-radius: 99px; background: #cfc7b8; margin: 0 auto 10px; }
+.bf-sheet h2 { margin: 0 0 2px; font-size: 1.12rem; }
+.bf-row { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 0 0 10px; }
+.bf-row .hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 700; }
+.bf-row .hd .skip {
+  margin: 0; padding: 4px 6px; border: 0; background: none; font-weight: 600; font-size: 0.82rem;
+  color: var(--muted); text-decoration: underline; cursor: pointer;
+}
+.bf-row.done { background: #f4f0e8; color: var(--muted); }
+.bf-row.done .hd { margin: 0; }
+.bf-row.skipped .bf-body { opacity: 0.35; pointer-events: none; }
+.bf-row .choice, .bf-row .stress-btn { min-height: 46px; padding: 6px 8px; font-size: 0.95rem; }
+.bf-row .sub { font-weight: 600; font-size: 0.88rem; margin: 8px 0 6px; }
+.bf-row .btn { margin-top: 0; }
+.bf-sheet .btn { margin-top: 6px; }
+.hint { font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
+.hint.tight { margin: 6px 0 0; }
+.choice-grid.three { grid-template-columns: repeat(3, 1fr); }
+.scale-row { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-top: 4px; }
+.water-box { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin-top: 12px; }
+.water-num { font-size: 1.5rem; font-weight: 800; color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.water-num small { font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.water-bar { height: 10px; border-radius: 999px; background: #e9e4d9; margin: 8px 0 6px; overflow: hidden; }
+.water-bar i { display: block; height: 100%; width: 0; background: #5b9ab8; border-radius: 999px; }
+.water-step { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.water-step .btn { margin-top: 0; }
+.water-step .btn:disabled { opacity: 0.4; cursor: default; }
+.num-input { width: 100%; min-height: var(--tap); border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 0 12px; }
+.when-field input[type="date"] {
+  width: 100%; min-width: 0; min-height: calc(var(--tap) - 2px);
+  margin: 0; padding: 8px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+}
+.edit-bar {
+  display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 12px;
+  background: #e7f0eb; border: 1px solid #c5dfcc; color: var(--accent-2); font-size: 0.9rem; font-weight: 700;
+}
+.today-entry-main { grid-template-columns: 3.5em 1fr; column-gap: 12px; }
+.today-entry.tap { cursor: pointer; border-radius: 10px; margin: 0 -6px; padding: 4px 6px; }
+.today-entry.tap:active, .today-entry.tap:focus-visible { background: #e7f0eb; outline: none; }
+.today-entry .x-btn {
+  flex: 0 0 auto; width: 28px; height: 28px; min-width: 28px; min-height: 28px; margin: 0; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  font-size: 1.05rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+}
+.today-entry .x-btn::after { content: ""; position: absolute; inset: -8px; }
+.bloat-pill {
+  display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px;
+  background: #f8efd0; border: 1px solid #e0cc86; color: #6b5310;
+  font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.card-head h2 { margin: 0; flex: 1 1 auto; min-width: 0; }
+.more-btn {
+  flex: 0 0 auto; margin: 0; min-height: 36px; min-width: 52px; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--accent-2); font-weight: 700; font-size: 0.88rem; cursor: pointer;
+}
+.more-btn[aria-expanded="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.export-extra { display: none; }
+#panel-history.export-open .export-extra { display: block; }
+#panel-history .row.two > div { min-width: 0; }
+#panel-history input[type="date"], #panel-history input[type="file"] { width: 100%; max-width: 100%; min-width: 0; }
+.score-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.score-tbl th { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-align: right; padding: 0 4px 6px; }
+.score-tbl th:first-child { text-align: left; }
+.score-tbl td { padding: 9px 4px; border-top: 1px solid var(--line); text-align: right; font-size: 0.95rem; vertical-align: top; }
+.score-tbl td:first-child { text-align: left; font-weight: 700; }
+.score-tbl td small { display: block; font-weight: 400; color: var(--muted); font-size: 0.74rem; overflow-wrap: anywhere; }
+.score-tbl tr.na td { color: var(--muted); font-size: 0.85rem; }
+.score-tbl tr.na td:first-child { font-weight: 600; font-size: 0.95rem; }
+.score-tbl col.c1 { width: 46%; } .score-tbl col.c2 { width: 18%; } .score-tbl col.c3 { width: 16%; } .score-tbl col.c4 { width: 20%; }
+.bd-foods { list-style: none; margin: 10px 0 0; padding: 0; font-size: 0.85rem; color: var(--muted); }
+.bd-foods li { padding: 3px 0; overflow-wrap: anywhere; }
+.bd-foods b { color: var(--ink); font-weight: 600; }
+.filter-row { flex-wrap: wrap; overflow-x: visible; }
+.filter-row button { flex: 0 0 auto; }
+/* v25: four-colour quick-record halves (gray not filled, red low, yellow ok, green good) */
+button.home-half.c-gray { background: #eeece6; border-color: #d8d4c8; color: #5d594f; }
+button.home-half.c-gray .hb-info { border-color: #d8d4c8; color: #7a766b; }
+button.home-half.c-red { background: #f8e6e3; border-color: #e8c4be; color: #3a2a28; }
+button.home-half.c-red .hb-info { border-color: #e8c4be; color: #8f2f22; }
+button.home-half.c-yellow { background: #fbf2d4; border-color: #e8d48f; color: #4a3d12; }
+button.home-half.c-yellow .hb-info { border-color: #e8d48f; color: #7a5a0a; }
+button.home-half.c-green { background: #e6f5ea; border-color: #c5dfcc; color: #24362a; }
+button.home-half.c-green .hb-info { border-color: #c5dfcc; color: #24562f; }
+button.home-half .hb-wbar { background: rgba(0, 0, 0, 0.10); }
+button.home-half.c-gray .hb-wbar i { background: #b3ad9c; }
+button.home-half.c-red .hb-wbar i { background: #c0463a; }
+button.home-half.c-yellow .hb-wbar i { background: #d29a12; }
+button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
+/* v25: reminders (mood / water / sleep / 補登) share one slot */
+.rm-panel { margin: 0 0 14px; }
+.rm-panel:empty { display: none; }
+.rm-one {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid;
+}
+.rm-one .t { flex: 1; min-width: 0; font-size: 0.9rem; line-height: 1.35; font-weight: 700; }
+.rm-one .t small { display: block; font-weight: 600; font-size: 0.78rem; opacity: 0.85; }
+.rm-one.k-water { background: #e7f2f6; border-color: #c3d7e0; color: #1e5a72; }
+.rm-one.k-sleep { background: #efeaf6; border-color: #d6cce6; color: #4b3a73; }
+.rm-one.k-mood  { background: #fbf1d6; border-color: #e6d28b; color: #6a5210; }
+.rm-one.k-bf    { background: #f8ece7; border-color: #e5c8bb; color: #9a3b2a; }
+.rm-btn {
+  flex: 0 0 auto; margin: 0; min-height: 38px; padding: 4px 14px; border-radius: 999px; border: 1px solid;
+  font-weight: 700; font-size: 0.88rem; cursor: pointer; background: #fff; line-height: 1.1;
+}
+.k-water .rm-btn { background: #3d7a96; border-color: #3d7a96; color: #fff; }
+.k-sleep .rm-btn { background: #fff; border-color: #b9a8dd; color: #4b3a73; }
+.k-mood  .rm-btn { background: #8a6d1c; border-color: #8a6d1c; color: #fff; }
+.k-bf    .rm-btn { background: #3d6b57; border-color: #3d6b57; color: #fff; }
+.rm-seg { display: flex; gap: 4px; flex: 0 0 auto; }
+.rm-seg .rm-btn { padding: 4px 9px; min-height: 36px; font-size: 0.84rem; }
+.rm-card {
+  background: #fffdf8; border: 1px solid #e3dccb; border-radius: 14px; padding: 6px 10px 4px; box-shadow: var(--shadow);
+}
+.rm-head { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700; color: #6d6757; padding: 2px 2px 4px; letter-spacing: 0.03em; }
+.rm-head b { background: #3a2a28; color: #fff; border-radius: 999px; padding: 0 7px; font-size: 0.72rem; line-height: 1.5; }
+.rm-row { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 4px 0; border-top: 1px solid #eee7d6; }
+.rm-row:first-of-type { border-top: 0; }
+.rm-row .t { flex: 1; min-width: 0; font-size: 0.88rem; line-height: 1.3; font-weight: 700; }
+.rm-row .t small { display: block; font-weight: 600; font-size: 0.74rem; color: #7a7466; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-row .t span.l { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rm-row.k-water { color: #1e5a72; } .rm-row.k-sleep { color: #4b3a73; } .rm-row.k-mood { color: #6a5210; } .rm-row.k-bf { color: #9a3b2a; }
+.rm-row.k-water .rm-btn { background: #3d7a96; border-color: #3d7a96; color: #fff; }
+.rm-row.k-sleep .rm-btn { background: #fff; border-color: #b9a8dd; color: #4b3a73; }
+.rm-row.k-mood .rm-btn { background: #8a6d1c; border-color: #8a6d1c; color: #fff; }
+.rm-row.k-bf .rm-btn { background: #3d6b57; border-color: #3d6b57; color: #fff; }
+.rm-row .rm-btn { min-height: 36px; padding: 4px 12px; }
+
+.rm-row .t b, .rm-one .t b { font-weight: 800; }
+/* v25: bloating sheet with today's entries */
+.bl-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 12px; max-height: 30vh; overflow: auto; }
+.bl-entry {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 8px 4px 12px; border-radius: 12px;
+  border: 1px solid var(--line); border-left-width: 5px; background: #fff; cursor: pointer;
+}
+.bl-entry.lv-g { border-left-color: #8fc7a0; }
+.bl-entry.lv-y { border-left-color: #e0b93a; }
+.bl-entry.lv-r { border-left-color: #cf6a5c; }
+.bl-entry.is-edit { border-color: #8bb89a; border-left-color: #3d6b57; box-shadow: 0 0 0 3px #d7eadc; }
+.bl-entry .bl-t { flex: 0 0 3.4em; font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 700; font-size: 0.9rem; }
+.bl-entry .bl-l { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.bl-entry .x-btn {
+  flex: 0 0 auto; width: 28px; height: 28px; min-width: 28px; min-height: 28px; margin: 0; padding: 0;
+  border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--muted);
+  font-size: 1.05rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; position: relative;
+}
+.bl-entry .x-btn::after { content: ""; position: absolute; inset: -8px; }
+.bl-empty { padding: 10px 12px; border-radius: 12px; background: #f4f0e8; color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+.bl-time { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; }
+.bl-time label { margin: 0; flex: 0 0 auto; font-weight: 700; font-size: 0.9rem; }
+.bl-time input[type="time"] { flex: 1 1 auto; min-width: 0; width: 100%; min-height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--ink); }
+.bl-time .btn { flex: 0 0 auto; width: auto; margin: 0; min-height: 44px; padding: 6px 14px; }
+#blSheet .edit-bar { margin: 0 0 10px; }
+/* v26: meal tag, bloat note, home quick sheets */
+.meal-tag {
+  display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+  background: #ece7dc; color: #5f594f; vertical-align: 1px; white-space: nowrap;
+}
+.bl-entry .meal-tag { margin-left: 8px; }
+.bl-note { margin: -2px 0 10px; font-size: 0.86rem; line-height: 1.45; color: var(--muted); min-height: 1.4em; }
+.bl-note .bl-where { font-weight: 700; color: var(--ink); }
+.bl-note .bl-warn { display: block; margin-top: 2px; padding: 4px 10px; border-radius: 10px; background: #fbf0d2; color: #6b5310; font-weight: 700; }
+.bl-note .bl-warn.bad { background: #f8e0dc; color: #8f2f22; }
+#qsSheet .choice, #qsSheet .stress-btn { min-height: 46px; padding: 8px 4px; }
+#qsSheet .choice-grid { gap: 8px; margin: 0 0 10px; }
+#qsSheet .choice-grid.qs-g4 { grid-template-columns: repeat(4, 1fr); }
+#qsSheet .choice-grid.qs-g3 { grid-template-columns: repeat(3, 1fr); }
+#qsSheet .choice-grid.qs-g2 { grid-template-columns: repeat(2, 1fr); }
+#qsSheet .stress-row { margin: 0 0 4px; }
+#qsSheet textarea { width: 100%; min-height: 72px; margin: 0 0 10px; }
+.qs-lbl { display: block; margin: 0 0 6px; font-weight: 700; font-size: 0.9rem; }
+.qs-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.qs-actions .btn { margin: 0; }
+.qs-full {
+  display: block; width: 100%; margin: 6px 0 0; padding: 8px 4px; border: 0; background: none; cursor: pointer;
+  color: var(--accent-2); font-size: 0.86rem; font-weight: 600; text-decoration: underline; text-align: center;
+}
+#qsSheet .water-box { margin-top: 0; }
 </style>
 </head>
 <body>
   <header class="app-header">
     <h1>健康追蹤</h1>
     <p>資料只存在這支手機的瀏覽器裡，不會上傳。</p>
-    <div class="today-bar" id="todayBar" aria-label="今日摘要"></div>
   </header>
   <div id="storageBanner" class="banner" role="status"></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="功能選單">
-    <button class="tab" role="tab" aria-selected="true" data-tab="home">今日</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="food">飲食</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="bowel">排便</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="mood">心情</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="score">分數</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="history">紀錄</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="export">匯出</button>
+    <button class="tab" role="tab" aria-selected="true" data-tab="home"><span class="tab-ico" aria-hidden="true">☀️</span><span class="tab-lbl">今日</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="food"><span class="tab-ico" aria-hidden="true">🍚</span><span class="tab-lbl">飲食</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="water"><span class="tab-ico" aria-hidden="true">💧</span><span class="tab-lbl">水分</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="bowel"><span class="tab-ico" aria-hidden="true">🚽</span><span class="tab-lbl">排便</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="mood"><span class="tab-ico" aria-hidden="true">🙂</span><span class="tab-lbl">心情</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sleep"><span class="tab-ico" aria-hidden="true">😴</span><span class="tab-lbl">睡眠</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="score"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-lbl">分數</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="history"><span class="tab-ico" aria-hidden="true">📓</span><span class="tab-lbl">紀錄</span></button>
   </nav>
   <main>
     <section id="panel-home" class="panel active" role="tabpanel">
+      <div id="rmPanel" class="rm-panel" aria-live="polite"></div>
       <div class="card">
-        <h2>快速記錄</h2>
-        <p class="lead">點右側按鈕開始記今天的飲食、排便或心情。</p>
+        <h2 class="tight-h">快速記錄</h2>
         <div class="quick-log">
           <div class="score-block score-none" id="todayScore" aria-label="今日整體分">
             <div class="score-kicker">整體分</div>
             <div class="score-value is-empty">尚未記錄</div>
-            <div class="score-sub">飲食 尚未記錄 · 心情 尚未記錄</div>
+            <div class="score-sub">尚未記錄</div>
           </div>
           <div class="home-actions">
-            <button type="button" class="home-btn" data-go="food">飲食</button>
-            <button type="button" class="home-btn" data-go="bowel">排便</button>
-            <button type="button" class="home-btn" data-go="mood">心情</button>
-            <button type="button" class="home-btn" data-go="faq">QA</button>
+            <div class="home-pair">
+              <button type="button" class="home-half" data-qs-open="food" id="hbFood"><span class="lbl">飲食</span><span class="hb-info" id="hbFoodInfo">0 餐</span></button>
+              <button type="button" class="home-half" data-qs-open="water" id="hbWater"><span class="lbl">水分</span><span class="hb-info" id="hbWaterInfo"><span class="hb-amt">💧 0/2000</span><span class="hb-wbar" aria-hidden="true"><i></i></span></span></button>
+            </div>
+            <div class="home-pair">
+              <button type="button" class="home-half" data-qs-open="bowel" id="hbBowel"><span class="lbl">排便</span><span class="hb-info" id="hbBowelInfo">0 次</span></button>
+              <button type="button" class="home-half" data-act="bloat" id="hbBloat"><span class="lbl">脹氣</span><span class="hb-info" id="hbBloatInfo">—</span></button>
+            </div>
+            <div class="home-pair">
+              <button type="button" class="home-half" data-qs-open="mood" id="hbMood"><span class="lbl">心情</span><span class="hb-info" id="hbMoodInfo">—</span></button>
+              <button type="button" class="home-half" data-qs-open="sleep" id="hbSleep"><span class="lbl">睡眠</span><span class="hb-info" id="hbSleepInfo">—</span></button>
+            </div>
           </div>
         </div>
       </div>
@@ -482,14 +743,16 @@ textarea { min-height: 88px; resize: vertical; }
       </div>
       <div class="card">
         <h2>今天的紀錄</h2>
+        <p class="hint">點一下紀錄可修改，右側 × 刪除。</p>
         <div id="todayList" class="list"></div>
       </div>
     </section>
 
     <section id="panel-food" class="panel" role="tabpanel">
       <div class="card">
-        <h2>記錄飲食</h2>
-        <p class="lead">選餐別，再填吃了什麼。時間會自動帶入，補登可以改日期與時間。</p>
+        <h2 id="foodHeading">記錄飲食</h2>
+        <div id="foodEditBar" class="edit-bar hidden"></div>
+        <p class="lead">選餐別、填內容；補登可改日期與時間。</p>
         <label>餐別</label>
         <div class="choice-grid" id="mealChoices"></div>
         <label for="foodItems">吃了什麼</label>
@@ -504,13 +767,15 @@ textarea { min-height: 88px; resize: vertical; }
           <button type="button" class="btn ghost reset-now" id="resetFoodTime">重設為現在</button>
         </div>
         <button type="button" class="btn" id="saveFood">儲存飲食紀錄</button>
+        <button type="button" class="btn ghost hidden" id="cancelFood">取消</button>
       </div>
     </section>
 
     <section id="panel-bowel" class="panel" role="tabpanel">
       <div class="card">
-        <h2>記錄排便</h2>
-        <p class="lead">先選一個類別，再按儲存紀錄。時間會自動帶入，也可先改時間再儲存。若要補登，先改時間再按儲存。</p>
+        <h2 id="bowelHeading">記錄排便</h2>
+        <div id="bowelEditBar" class="edit-bar hidden"></div>
+        <p class="lead">選類別再儲存；補登請先改時間。</p>
         <label>類別</label>
         <div class="choice-grid" id="bowelChoices"></div>
         <div id="bowelOtherWrap" class="hidden">
@@ -527,13 +792,15 @@ textarea { min-height: 88px; resize: vertical; }
           <button type="button" class="btn ghost reset-now" id="resetBowelTime">重設為現在</button>
         </div>
         <button type="button" class="btn" id="saveBowel">儲存紀錄</button>
+        <button type="button" class="btn ghost hidden" id="cancelBowel">取消</button>
       </div>
     </section>
 
     <section id="panel-mood" class="panel" role="tabpanel">
-      <div class="card">
-        <h2>記錄心情與壓力</h2>
-        <p class="lead">選一個心情，再選壓力程度 1 到 5（1 最低、5 最高），時間會自動帶入。同一天只會保留一筆心情；若該日已有紀錄，再儲存會更新它。</p>
+      <div class="card" id="moodSection">
+        <h2 id="moodHeading">記錄心情與壓力</h2>
+        <div id="moodEditBar" class="edit-bar hidden"></div>
+        <p class="lead">選心情和壓力；一天一筆，再存會更新。</p>
         <label>心情</label>
         <div class="choice-grid" id="moodChoices"></div>
         <div id="moodOtherWrap" class="hidden">
@@ -552,6 +819,51 @@ textarea { min-height: 88px; resize: vertical; }
           <button type="button" class="btn ghost reset-now" id="resetMoodTime">重設為現在</button>
         </div>
         <button type="button" class="btn" id="saveMood">儲存心情紀錄</button>
+        <button type="button" class="btn ghost hidden" id="cancelMood">取消</button>
+      </div>
+      <div class="card" id="sleepSection">
+        <h2 id="sleepHeading">記錄睡眠</h2>
+        <div id="sleepEditBar" class="edit-bar hidden"></div>
+        <p class="lead">算在起床那天；一天一筆。</p>
+        <label>睡眠</label>
+        <div class="choice-grid three" id="sleepChoices"></div>
+        <label for="sleepDate">起床日期</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="date" id="sleepDate">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="sleepToday">今天</button>
+        </div>
+        <p class="hint tight" id="sleepHint"></p>
+        <button type="button" class="btn" id="saveSleep">儲存睡眠</button>
+        <button type="button" class="btn ghost hidden" id="cancelSleep">取消</button>
+      </div>
+    </section>
+
+    <section id="panel-water" class="panel" role="tabpanel">
+      <div class="card">
+        <h2 id="waterHeading">記錄水分</h2>
+        <div id="waterEditBar" class="edit-bar hidden"></div>
+        <p class="lead">2000 ml 滿分；按 ± 200 立即儲存。</p>
+        <label for="waterDate">日期</label>
+        <div class="when-row">
+          <div class="when-field">
+            <input type="date" id="waterDate">
+          </div>
+          <button type="button" class="btn ghost reset-now" id="waterToday">今天</button>
+        </div>
+        <div class="water-box">
+          <div class="water-num"><span id="waterNum">0</span> <small>/ 2000 ml</small></div>
+          <div class="water-bar"><i id="waterBarFill"></i></div>
+          <p class="hint" id="waterHint" style="margin:0"></p>
+          <div class="water-step">
+            <button type="button" class="btn ghost" id="waterMinus">－ 200</button>
+            <button type="button" class="btn" id="waterPlus">＋ 200</button>
+          </div>
+        </div>
+        <label for="waterInput">或直接輸入總量（ml）</label>
+        <input type="number" class="num-input" id="waterInput" inputmode="numeric" min="0" max="10000" step="50">
+        <button type="button" class="btn ghost hidden" id="cancelWater">取消</button>
       </div>
     </section>
 
@@ -604,17 +916,14 @@ textarea { min-height: 88px; resize: vertical; }
 
     <section id="panel-history" class="panel" role="tabpanel">
       <div class="card">
-        <h2>歷史紀錄</h2>
-        <p class="lead">總分以每日一列顯示整體分數，點一天可展開當日紀錄。也可依類別查看並刪除單筆紀錄。刪除後無法復原，除非你有 JSON 備份。</p>
+        <div class="card-head"><h2>歷史紀錄</h2><button type="button" class="more-btn hidden" id="historyMore" aria-expanded="false">更多</button></div>
+        <p class="lead">預設顯示今天、昨天和前天；按右上角「更多」看更早的紀錄。總分以每日一列顯示整體分數，點一天可展開當日紀錄。也可依類別查看並刪除單筆紀錄。刪除後無法復原，除非你有 JSON 備份。</p>
         <div class="filter-row" id="historyFilters"></div>
         <div id="historyList" class="list"></div>
       </div>
-    </section>
-
-    <section id="panel-export" class="panel" role="tabpanel">
-      <div class="card">
-        <h2>匯出 Excel</h2>
-        <p class="lead">會產出一份依日期分組的 Excel 檔（.xlsx），含合併儲存格與顏色，版面接近手寫表格：日期合併在左側，類型標籤合併。同一天的順序是排便、心情，再來飲食（早餐→午餐→晚餐→點心）。可用 Excel 或 Numbers 開啟，或交給 AI。也可另外下載 CSV（純文字，不含合併與顏色）。可選擇日期範圍；留空代表全部。</p>
+      <div class="card" id="exportCard">
+        <div class="card-head"><h2>匯出 Excel</h2><button type="button" class="more-btn" id="exportMore" aria-expanded="false">更多</button></div>
+        <p class="lead">會產出一份依日期分組的 Excel 檔（.xlsx），含合併儲存格與顏色，版面接近手寫表格：日期合併在左側，類型標籤合併。同一天的順序是排便、心情、睡眠，再來飲食（早餐→午餐→晚餐→點心）與水分。可用 Excel 或 Numbers 開啟，或交給 AI。也可另外下載 CSV（純文字，不含合併與顏色）。可選擇日期範圍；留空代表全部。</p>
         <div class="row two">
           <div>
             <label for="csvFrom">開始日期</label>
@@ -638,7 +947,7 @@ textarea { min-height: 88px; resize: vertical; }
           <button type="button" class="btn secondary" id="copyCsvBtn">複製 CSV</button>
         </div>
       </div>
-      <div class="card">
+      <div class="card export-extra">
         <h2>JSON 備份與還原</h2>
         <p class="lead">完整備份所有紀錄。換手機、清瀏覽器資料或想匯入桌面版 Python 程式時使用。建議定期下載一份備份。</p>
         <button type="button" class="btn" id="exportJsonBtn">下載 JSON 備份</button>
@@ -655,7 +964,7 @@ textarea { min-height: 88px; resize: vertical; }
         </div>
         <p class="note-box">「合併」會加入尚未存在的紀錄；「完全取代」會先清空再開入檔案內容。</p>
       </div>
-      <div class="card">
+      <div class="card export-extra">
         <h2>在手機上使用</h2>
         <div class="note-box">
           <p><strong>Android：</strong>用 Chrome 開啟這個 HTML 檔（在「檔案」或「下載」裡點它，選擇用 Chrome 開啟）。可在 Chrome 選單選「加到主畫面」，之後比較好找。資料存在 Chrome 的本機儲存。</p>
@@ -665,7 +974,26 @@ textarea { min-height: 88px; resize: vertical; }
         <p class="disclaimer">這不是醫療建議，也不能取代專業醫療診斷。若有持續不適、出血、劇烈疼痛或其他警訊，請向合格醫療人員求診。</p>
       </div>
     </section>
+
   </main>
+  <div id="bfBack" class="bf-back hidden"></div>
+  <div id="bfSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="補登昨天"></div>
+  <div id="blBack" class="bf-back hidden"></div>
+  <div id="blSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="記錄脹氣">
+    <div class="bf-grab"></div>
+    <h2 id="blHeading">記錄脹氣</h2>
+    <p class="lead" id="blLead">會歸到之前最近的一餐，每餐只留最後一筆。</p>
+    <div id="blEditBar" class="edit-bar hidden"></div>
+    <div id="blList" class="bl-list"></div>
+    <div class="bl-time"><label for="blTime">時間</label><input type="time" id="blTime"><button type="button" class="btn ghost" id="blNow">現在</button></div>
+    <div class="bl-note" id="blNote" aria-live="polite"></div>
+    <div class="bloat-scale" id="blRow"></div>
+    <div class="scale-row"><span>1 輕微</span><span>5 很不舒服</span></div>
+    <button type="button" class="btn ghost hidden" id="blEditCancel">取消修改</button>
+    <button type="button" class="btn ghost" id="blCancel">關閉</button>
+  </div>
+  <div id="qsBack" class="bf-back hidden"></div>
+  <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
 (function () {
@@ -680,13 +1008,13 @@ textarea { min-height: 88px; resize: vertical; }
   ];
   var BOWELS = [
     { code: "normal", zh: "正常", en: "Normal", cls: "normal" },
-    { code: "loose_watery", zh: "稀軟／水樣", en: "Loose / Watery", cls: "loose" },
-    { code: "hard", zh: "硬便", en: "Hard", cls: "hard" },
+    { code: "loose_watery", zh: "稀軟水樣", en: "Loose / Watery", cls: "loose" },
+    { code: "hard", zh: "偏硬", en: "Hard", cls: "hard" },
     { code: "other", zh: "其他", en: "Other", cls: "other" }
   ];
   var MOODS = [
     { code: "busy", zh: "忙碌", en: "Busy" },
-    { code: "leisure", zh: "休閒", en: "Leisure" }
+    { code: "leisure", zh: "悠閒", en: "Leisure" }
   ];
 
   var MOOD_LABELS = MOODS.concat([
@@ -831,14 +1159,207 @@ textarea { min-height: 88px; resize: vertical; }
     return penalty;
   }
 
-  function dietScoreForDay(dayKey, foods) {
+  var BLOAT_PER_LEVEL = 8;
+  var WATER_TARGET = 2000;
+  var WATER_STEP = 200;
+  var WATER_MAX = 10000;
+  var SLEEPS = [
+    { code: "poor", zh: "不足", hint: "少於 6 小時", score: 40 },
+    { code: "ok", zh: "普通", hint: "6–7 小時", score: 75 },
+    { code: "good", zh: "良好", hint: "7 小時以上", score: 100 }
+  ];
+  var SCORE_WEIGHTS = { diet: 35, sleep: 25, water: 20, mood: 20 };
+  var BF_ITEMS = ["food", "water", "sleep", "mood"];
+  var BF_LABEL = { food: "飲食", water: "水分", sleep: "睡眠", mood: "心情" };
+
+  function bloatLevelOf(e) {
+    var n = Number(e && e.bloating);
+    if (!isFinite(n)) return 0;
+    n = Math.round(n);
+    return n >= 1 && n <= 5 ? n : 0;
+  }
+
+  function tsMs(ts) {
+    var d = parseIso(ts);
+    return d ? d.getTime() : NaN;
+  }
+
+  function bloatEntriesForDay(dayKey, bloats) {
+    var list = bloats || (state.data && state.data.bloats) || [];
+    return list.filter(function (e) {
+      if (!e || e.date !== dayKey) return false;
+      var n = Number(e.level);
+      return isFinite(n) && n >= 0 && n <= 5;
+    }).sort(function (a, b) { return (a.timestamp || "").localeCompare(b.timestamp || ""); });
+  }
+
+  /* every meal of the day (any 餐別, incl. 點心), oldest first */
+  function mealsOfDay(dayKey, foods) {
+    return (foods || (state.data && state.data.foods) || []).map(function (e, i) {
+      return { e: e, ms: tsMs(e && e.timestamp), i: i };
+    }).filter(function (x) {
+      return x.e && !isNaN(x.ms) && localDateKey(x.e.timestamp) === dayKey;
+    }).sort(function (a, b) { return a.ms - b.ms || a.i - b.i; }).map(function (x) { return x.e; });
+  }
+
+  /* the latest meal whose time is at or before ms (null = bloating came before the first meal) */
+  function mealForTime(meals, ms) {
+    var best = null;
+    if (isNaN(ms)) return null;
+    meals.forEach(function (m) { if (tsMs(m.timestamp) <= ms) best = m; });
+    return best;
+  }
+
+  /* 午餐; when the day has two meals of the same type the time is added: 點心 15:00 */
+  function mealRefLabel(meal, meals) {
+    var same = meals.filter(function (m) { return m.meal_type === meal.meal_type; }).length;
+    return same > 1 ? mealLabel(meal.meal_type) + " " + fmtTime(meal.timestamp) : mealLabel(meal.meal_type);
+  }
+
+  /* assign each timed bloating entry of a day to a meal; one entry per meal, the latest wins.
+     Entries before the first meal are not assigned and are all kept. */
+  function bloatAssign(dayKey, data) {
+    data = data || state.data;
+    var meals = mealsOfDay(dayKey, data && data.foods);
+    var items = bloatEntriesForDay(dayKey, data && data.bloats).map(function (e, i) {
+      return { e: e, ms: tsMs(e.timestamp), i: i };
+    }).sort(function (a, b) {
+      var am = isNaN(a.ms) ? -Infinity : a.ms, bm = isNaN(b.ms) ? -Infinity : b.ms;
+      return am - bm || a.i - b.i;
+    });
+    var lastOf = {};
+    items.forEach(function (it) {
+      it.meal = mealForTime(meals, it.ms);
+      it.label = it.meal ? mealRefLabel(it.meal, meals) : "餐前";
+      it.superseded = false;
+      if (it.meal) lastOf[meals.indexOf(it.meal)] = it;
+    });
+    items.forEach(function (it) {
+      if (it.meal && lastOf[meals.indexOf(it.meal)] !== it) it.superseded = true;
+    });
+    return { meals: meals, items: items };
+  }
+
+  /* delete superseded entries of a day, stamp meal_id on the rest; returns the deleted entries */
+  function reconcileBloatsDay(data, dayKey) {
+    var a = bloatAssign(dayKey, data);
+    var removed = [];
+    a.items.forEach(function (it) {
+      if (it.superseded) removed.push(it.e);
+      else if (it.meal && it.meal.id) it.e.meal_id = it.meal.id;
+      else delete it.e.meal_id;
+    });
+    if (removed.length) data.bloats = data.bloats.filter(function (e) { return removed.indexOf(e) < 0; });
+    return removed;
+  }
+
+  function reconcileAllBloats(data) {
+    var days = {};
+    (data.bloats || []).forEach(function (e) { if (e && e.date) days[e.date] = true; });
+    Object.keys(days).forEach(function (d) { reconcileBloatsDay(data, d); });
+  }
+
+  /* which meal a stored bloating entry belongs to ("餐前" = before the first meal) */
+  function bloatMealLabel(e) {
+    if (!e || !isDateKey(e.date)) return "";
+    var items = bloatAssign(e.date).items;
+    for (var i = 0; i < items.length; i++) if (items[i].e === e || (e.id && items[i].e.id === e.id)) return items[i].label;
+    return "";
+  }
+
+  function mealBloatsForDay(dayKey, foods) {
+    return (foods || (state.data && state.data.foods) || []).filter(function (e) {
+      return localDateKey(e.timestamp) === dayKey && bloatLevelOf(e) > 0;
+    }).sort(function (a, b) { return (a.timestamp || "").localeCompare(b.timestamp || ""); });
+  }
+
+  /* day's bloating = max of every kept timed entry and any old per-meal value; a 0 never lowers a higher one */
+  function bloatInfoForDay(dayKey, data) {
+    data = data || state.data;
+    var items = bloatAssign(dayKey, data).items.filter(function (it) { return !it.superseded; });
+    var entries = items.map(function (it) { return it.e; });
+    var meals = mealBloatsForDay(dayKey, data && data.foods);
+    var entryMax = 0, mealMax = 0;
+    var sources = [];
+    items.forEach(function (it) {
+      var lv = Math.round(Number(it.e.level));
+      entryMax = Math.max(entryMax, lv);
+      sources.push({ label: (fmtTime(it.e.timestamp) || "—") + "（" + it.label + "）", level: lv });
+    });
+    meals.forEach(function (m) {
+      mealMax = Math.max(mealMax, bloatLevelOf(m));
+      sources.push({ label: mealLabel(m.meal_type), level: bloatLevelOf(m) });
+    });
+    return {
+      entries: entries, items: items, count: entries.length, quick: entries.length ? entryMax : null, entryMax: entryMax, mealMax: mealMax,
+      max: Math.max(mealMax, entryMax), logged: entries.length > 0 || mealMax > 0, sources: sources
+    };
+  }
+
+  function dietPartsForDay(dayKey, foods, bloats) {
     var list = (foods || (state.data && state.data.foods) || []).filter(function (e) {
       return localDateKey(e.timestamp) === dayKey;
     });
     if (!list.length) return null;
-    var penalty = 0;
-    for (var i = 0; i < list.length; i++) penalty += dietPenaltyForText(list[i].items);
-    return Math.max(0, 100 - penalty);
+    var fodmap = 0;
+    for (var i = 0; i < list.length; i++) fodmap += dietPenaltyForText(list[i].items);
+    var info = bloatInfoForDay(dayKey, { foods: foods, bloats: bloats });
+    var bloatLevel = info.max;
+    var bloat = bloatLevel * BLOAT_PER_LEVEL;
+    return {
+      fodmap: fodmap, bloatLevel: bloatLevel, bloat: bloat, bloatSources: info.sources,
+      score: Math.max(0, 100 - fodmap - bloat), count: list.length
+    };
+  }
+
+  function dietScoreForDay(dayKey, foods, bloats) {
+    var p = dietPartsForDay(dayKey, foods, bloats);
+    return p ? p.score : null;
+  }
+
+  function findSleep(code) {
+    for (var i = 0; i < SLEEPS.length; i++) if (SLEEPS[i].code === code) return SLEEPS[i];
+    return null;
+  }
+
+  function sleepText(e) {
+    var f = findSleep(e && e.level);
+    return f ? f.zh : ((e && e.level) || "");
+  }
+
+  function waterMl(e) {
+    var n = Number(e && e.ml);
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(n);
+  }
+
+  function entryForDate(kind, dayKey, data) {
+    var list = ((data || state.data) && (data || state.data)[kind]) || [];
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e || e.date !== dayKey) continue;
+      if (!best || (e.timestamp || "") >= (best.timestamp || "")) best = e;
+    }
+    return best;
+  }
+
+  function waterScoreForDay(dayKey, data) {
+    var e = entryForDate("waters", dayKey, data);
+    var pending = dayKey >= todayKey();
+    var ml = e ? waterMl(e) : null;
+    return {
+      ml: ml,
+      logged: !!e,
+      pending: pending,
+      score: e && !pending ? Math.min(100, ml / WATER_TARGET * 100) : null
+    };
+  }
+
+  function sleepScoreForDay(dayKey, data) {
+    var e = entryForDate("sleeps", dayKey, data);
+    var f = e ? findSleep(e.level) : null;
+    return { logged: !!e, level: e ? e.level : null, label: f ? f.zh : "", score: f ? f.score : null };
   }
 
   var MOOD_STATE_SCORE = { leisure: 50, busy: 30 };
@@ -874,16 +1395,41 @@ textarea { min-height: 88px; resize: vertical; }
 
   function dayScores(dayKey, data) {
     data = data || state.data;
-    var diet = dietScoreForDay(dayKey, data && data.foods);
+    var dietP = dietPartsForDay(dayKey, data && data.foods, data && data.bloats);
+    var diet = dietP ? dietP.score : null;
     var moodInfo = moodScoreForDay(dayKey, data && data.moods);
     var mood = moodInfo.score;
-    var overall = null, note = null;
-    if (diet != null && mood != null) overall = Math.round((diet + mood) / 2);
-    else if (diet != null) { overall = diet; note = "僅飲食"; }
-    else if (mood != null) { overall = mood; note = "僅心情"; }
+    var w = waterScoreForDay(dayKey, data);
+    var sl = sleepScoreForDay(dayKey, data);
+    var parts = [
+      { key: "diet", label: "飲食", score: diet, weight: SCORE_WEIGHTS.diet },
+      { key: "sleep", label: "睡眠", score: sl.score, weight: SCORE_WEIGHTS.sleep },
+      { key: "water", label: "水分", score: w.score, weight: SCORE_WEIGHTS.water },
+      { key: "mood", label: "心情", score: mood, weight: SCORE_WEIGHTS.mood }
+    ];
+    var sumW = 0, sumWS = 0, counted = [];
+    parts.forEach(function (p) {
+      if (p.score == null) return;
+      sumW += p.weight;
+      sumWS += p.weight * p.score;
+      counted.push(p.label);
+    });
+    var overall = sumW ? Math.round(sumWS / sumW + 1e-9) : null;
+    var note = counted.length === 1 ? "僅" + counted[0] : null;
     return {
       diet: diet,
       mood: mood,
+      water: w.score,
+      sleep: sl.score,
+      waterMl: w.ml,
+      waterLogged: w.logged,
+      waterPending: w.pending,
+      sleepLabel: sl.label,
+      dietParts: dietP,
+      parts: parts,
+      weightSum: sumW,
+      weightedSum: sumWS,
+      counted: counted,
       overall: overall,
       note: note,
       incomplete: !!moodInfo.incomplete,
@@ -972,13 +1518,15 @@ textarea { min-height: 88px; resize: vertical; }
     return state.scoreDay || todayKey();
   }
 
+  function partValueText(sc, p) {
+    if (p.score != null) return String(Math.round(p.score));
+    if (p.key === "water" && sc.waterPending) return sc.waterLogged ? "今日不計" : "未記";
+    if (p.key === "mood" && sc.incomplete) return "資料不完整";
+    return "未記";
+  }
+
   function scoreSubLine(sc) {
-    var dietTxt = sc.diet == null ? "尚未記錄" : String(sc.diet);
-    var moodTxt;
-    if (sc.mood != null) moodTxt = String(sc.mood);
-    else if (sc.incomplete) moodTxt = "資料不完整";
-    else moodTxt = "尚未記錄";
-    var parts = ["飲食 " + dietTxt, "心情 " + moodTxt];
+    var parts = (sc.parts || []).map(function (p) { return p.label + " " + partValueText(sc, p); });
     if (sc.note) parts.push(sc.note);
     if (sc.incomplete && sc.mood != null) parts.push("資料不完整");
     return parts.join(" · ");
@@ -991,6 +1539,18 @@ textarea { min-height: 88px; resize: vertical; }
       "<div class=\"score-sub\">" + escapeHtml(scoreSubLine(sc)) + "</div>";
   }
 
+  function scoreHomeInnerHtml(sc) {
+    var value = sc.overall == null ? "尚未記錄" : String(sc.overall);
+    var lines = (sc.parts || []).map(function (p) {
+      var cls = p.score == null ? " class=\"muted\"" : "";
+      return "<span" + cls + ">" + escapeHtml(p.label + " " + partValueText(sc, p)) + "</span>";
+    });
+    if (sc.incomplete && sc.mood != null) lines.push("<span class=\"muted\">資料不完整</span>");
+    return "<div class=\"score-kicker\">整體分</div>" +
+      "<div class=\"score-value" + (sc.overall == null ? " is-empty" : "") + "\">" + escapeHtml(value) + "</div>" +
+      "<div class=\"score-lines\">" + lines.join("") + "</div>";
+  }
+
 
   var state = {
     data: emptyData(),
@@ -1000,17 +1560,29 @@ textarea { min-height: 88px; resize: vertical; }
     selectedMood: "",
     selectedStress: 3,
     historyFilter: "all",
+    historyMore: false,
+    exportMore: false,
+    edit: null,
+    blEditId: "",
+    blTimeTouched: false,
+    waterDraft: 0,
+    selectedSleep: "",
+    bf: null,
+    bfOpen: false,
+    bfShownFor: "",
+    backfillFoodDay: "",
     scoreDay: "",
     lastCsv: "",
     lastJson: "",
     lastCsvName: "",
     lastJsonName: "",
     lastXlsxName: "",
-    lastXlsxBlob: null
+    lastXlsxBlob: null,
+    nowOverride: null
   };
 
   function emptyData() {
-    return { version: 1, faqs: [], foods: [], bowels: [], moods: [] };
+    return { version: 1, faqs: [], foods: [], bowels: [], moods: [], waters: [], sleeps: [], bloats: [], skips: [], meta: {} };
   }
 
   function $(id) { return document.getElementById(id); }
@@ -1026,7 +1598,8 @@ textarea { min-height: 88px; resize: vertical; }
       sign + pad(Math.floor(abs / 60)) + ":" + pad(abs % 60);
   }
 
-  function nowIso() { return toIsoWithOffset(new Date()); }
+  function nowDate() { return state.nowOverride != null ? new Date(state.nowOverride) : new Date(); }
+  function nowIso() { return toIsoWithOffset(nowDate()); }
 
   function timezoneName() {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "local"; }
@@ -1038,7 +1611,7 @@ textarea { min-height: 88px; resize: vertical; }
       "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
   }
 
-  function nowLocalValue() { return toDateTimeLocalValue(new Date()); }
+  function nowLocalValue() { return toDateTimeLocalValue(nowDate()); }
 
   function parseLocalDateTime(value) {
     if (!value) return new Date();
@@ -1286,10 +1859,59 @@ textarea { min-height: 88px; resize: vertical; }
     var out = emptyData();
     if (!data || typeof data !== "object") return out;
     if (typeof data.version === "number") out.version = data.version;
-    ["faqs", "foods", "bowels", "moods"].forEach(function (k) {
+    ["faqs", "foods", "bowels", "moods", "waters", "sleeps", "bloats", "skips"].forEach(function (k) {
       out[k] = Array.isArray(data[k]) ? data[k].filter(function (e) { return e && typeof e === "object"; }) : [];
     });
+    ["waters", "sleeps", "bloats", "skips"].forEach(function (k) {
+      out[k] = out[k].filter(function (e) { return isDateKey(e.date); });
+    });
+    out.meta = (data.meta && typeof data.meta === "object" && !Array.isArray(data.meta)) ? Object.assign({}, data.meta) : {};
     return out;
+  }
+
+  function isDateKey(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v); }
+
+  function dedupeByDate(list) {
+    var best = {}, keys = [];
+    (list || []).forEach(function (e) {
+      if (!e || !isDateKey(e.date)) return;
+      if (!best.hasOwnProperty(e.date)) { keys.push(e.date); best[e.date] = e; return; }
+      if ((e.timestamp || "") >= (best[e.date].timestamp || "")) best[e.date] = e;
+    });
+    return keys.map(function (k) { return best[k]; });
+  }
+
+  function dedupeSkips(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (e) {
+      if (!e || !isDateKey(e.date) || BF_ITEMS.indexOf(e.item) < 0) return;
+      var k = e.date + "|" + e.item;
+      if (seen[k]) return;
+      seen[k] = true;
+      out.push(e);
+    });
+    return out;
+  }
+
+  function cleanBloats(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (e) {
+      if (!e || !isDateKey(e.date)) return;
+      var rec = e.id ? e : Object.assign({ id: newId() }, e);
+      if (seen[rec.id]) return;
+      seen[rec.id] = true;
+      out.push(rec);
+    });
+    return out;
+  }
+
+  function cleanDaily(data) {
+    data.waters = dedupeByDate(data.waters);
+    data.sleeps = dedupeByDate(data.sleeps);
+    data.bloats = cleanBloats(data.bloats);
+    reconcileAllBloats(data);
+    data.skips = dedupeSkips(data.skips);
+    return data;
   }
 
   function loadStore() {
@@ -1299,7 +1921,7 @@ textarea { min-height: 88px; resize: vertical; }
       if (!raw) return emptyData();
       var data = normalizeData(JSON.parse(raw));
       data.moods = dedupeMoodsByDay(data.moods).moods;
-      return data;
+      return cleanDaily(data);
     } catch (e) {
       state.storageOk = false;
       return emptyData();
@@ -1349,6 +1971,11 @@ textarea { min-height: 88px; resize: vertical; }
     out.version = state.data.version;
     ["faqs", "foods", "bowels", "moods"].forEach(function (k) {
       out[k] = state.data[k].filter(function (e) { return inDateRange(e.timestamp, from, to); });
+    });
+    ["waters", "sleeps", "bloats", "skips"].forEach(function (k) {
+      out[k] = (state.data[k] || []).filter(function (e) {
+        return isDateKey(e.date) && (!from || e.date >= from) && (!to || e.date <= to);
+      });
     });
     return out;
   }
@@ -1483,6 +2110,13 @@ textarea { min-height: 88px; resize: vertical; }
 
 
 
+  /* v26: fixed legend printed at the top of every export (Excel, CSV, JSON) */
+  var EXPORT_NOTICE = [
+    "心情分類為 悠閒/忙碌  壓力部分1-5 (1壓力最小 5壓力最大)",
+    "脹氣指數 0-5 (0是沒有 5是最不舒服)",
+    "睡眠分三種 不足(體感起床會累) 普通 (起床沒什麼特別感覺) 良好 (自然醒起床 精神飽滿)",
+    "排便分三種 稀軟水樣/正常/偏硬"
+  ];
   var CSV_HEADER = ["日期", "類型", "內容", "時間", "備註"];
 
   var MEAL_TYPE_LABEL = {
@@ -1497,7 +2131,7 @@ textarea { min-height: 88px; resize: vertical; }
   var BOWEL_CSV_LABEL = {
     normal: "正常",
     loose_watery: "稀軟水樣",
-    hard: "硬便"
+    hard: "偏硬"
   };
 
   function csvField(value) {
@@ -1554,7 +2188,9 @@ textarea { min-height: 88px; resize: vertical; }
 
   function buildCsv(opts) {
     var pack = groupEntriesForExport(opts);
-    var rows = [csvRow(CSV_HEADER)];
+    var rows = EXPORT_NOTICE.map(function (line) { return csvRow([line]); });
+    rows.push("");
+    rows.push(csvRow(CSV_HEADER));
 
     pack.dayKeys.forEach(function (date, index) {
       if (index > 0) rows.push("");
@@ -1569,17 +2205,23 @@ textarea { min-height: 88px; resize: vertical; }
           "排便",
           csvBowelContent(b),
           fmtTimeHm(b.timestamp),
-          (b.notes || "").trim()
+          exportNote(b)
         ]));
       });
       g.foods.forEach(function (f) {
         rows.push(csvRow([
           dateLabel,
           MEAL_TYPE_LABEL[mealTag(f.meal_type)] || "點心",
-          (f.items || "").trim(),
+          foodExportContent(f),
           fmtTimeHm(f.timestamp),
-          (f.notes || "").trim()
+          exportNote(f)
         ]));
+      });
+      (g.bloats || []).forEach(function (b) {
+        rows.push(csvRow([dateLabel, "脹氣", bloatExportContent(b), fmtTimeHm(b.timestamp), exportNote(b)]));
+      });
+      (g.waters || []).forEach(function (w) {
+        rows.push(csvRow([dateLabel, "水分", waterMl(w) + " ml", "", exportNote(w)]));
       });
       if (g.moods.length) {
         var m = g.moods[g.moods.length - 1];
@@ -1588,12 +2230,35 @@ textarea { min-height: 88px; resize: vertical; }
           "心情",
           moodShortTag(m),
           fmtTimeHm(m.timestamp),
-          (m.notes || "").trim()
+          exportNote(m)
         ]));
       }
+      (g.sleeps || []).forEach(function (sl) {
+        rows.push(csvRow([dateLabel, "睡眠", sleepText(sl), "", exportNote(sl)]));
+      });
     });
 
     return rows.join("\r\n") + "\r\n";
+  }
+
+  function exportNote(e) {
+    var parts = [];
+    var n = ((e && e.notes) || "").trim();
+    if (n) parts.push(n);
+    if (e && e.backfill) parts.push("補登");
+    return parts.join("；");
+  }
+
+  function foodExportContent(f) {
+    var t = ((f && f.items) || "").trim();
+    var b = bloatLevelOf(f);
+    if (b) t += "（脹氣 " + b + "）";
+    return t;
+  }
+
+  function bloatExportContent(b) {
+    var lab = bloatMealLabel(b);
+    return "指數 " + Math.round(Number(b && b.level) || 0) + (lab ? "（" + lab + "）" : "");
   }
 
   function buildCsvWithBom(opts) {
@@ -1607,23 +2272,27 @@ textarea { min-height: 88px; resize: vertical; }
     var data = (from || to) ? filteredData(from, to) : normalizeData(state.data);
     var groups = {};
     function add(kind, entry) {
-      var key = localDateKey(entry && entry.timestamp);
+      var key = entryDayKey(kind, entry);
       if (!key) return;
-      if (!groups[key]) groups[key] = { foods: [], bowels: [], moods: [] };
+      if (!groups[key]) groups[key] = { foods: [], bowels: [], moods: [], waters: [], sleeps: [], bloats: [] };
       groups[key][kind].push(entry);
     }
     (data.foods || []).forEach(function (e) { add("foods", e); });
     (data.bowels || []).forEach(function (e) { add("bowels", e); });
     (data.moods || []).forEach(function (e) { add("moods", e); });
+    dedupeByDate(data.waters).forEach(function (e) { add("waters", e); });
+    dedupeByDate(data.sleeps).forEach(function (e) { add("sleeps", e); });
+    (data.bloats || []).forEach(function (e) { add("bloats", e); });
     var dayKeys = Object.keys(groups).sort().filter(function (date) {
       var g = groups[date];
-      return g.foods.length || g.bowels.length || g.moods.length;
+      return g.foods.length || g.bowels.length || g.moods.length || g.waters.length || g.sleeps.length || g.bloats.length;
     });
     dayKeys.forEach(function (date) {
       var g = groups[date];
       g.foods.sort(sortMeals);
       g.bowels.sort(sortByTime);
       g.moods.sort(sortByTime);
+      g.bloats.sort(sortByTime);
     });
     return {
       from: from,
@@ -1855,7 +2524,7 @@ textarea { min-height: 88px; resize: vertical; }
         type: "排便",
         content: csvBowelContent(b),
         time: fmtTimeHm(b.timestamp),
-        note: (b.notes || "").trim(),
+        note: exportNote(b),
         dateLabel: dateLabel
       });
     });
@@ -1866,19 +2535,28 @@ textarea { min-height: 88px; resize: vertical; }
         type: "心情",
         content: moodShortTag(m),
         time: fmtTimeHm(m.timestamp),
-        note: (m.notes || "").trim(),
+        note: exportNote(m),
         dateLabel: dateLabel
       });
     }
+    (g.sleeps || []).forEach(function (sl) {
+      rows.push({ role: "sleep", type: "睡眠", content: sleepText(sl), time: "", note: exportNote(sl), dateLabel: dateLabel });
+    });
     (g.foods || []).forEach(function (f) {
       rows.push({
         role: "food",
         type: MEAL_TYPE_LABEL[mealTag(f.meal_type)] || "點心",
-        content: (f.items || "").trim(),
+        content: foodExportContent(f),
         time: fmtTimeHm(f.timestamp),
-        note: (f.notes || "").trim(),
+        note: exportNote(f),
         dateLabel: dateLabel
       });
+    });
+    (g.bloats || []).forEach(function (b) {
+      rows.push({ role: "bloat", type: "脹氣", content: bloatExportContent(b), time: fmtTimeHm(b.timestamp), note: exportNote(b), dateLabel: dateLabel });
+    });
+    (g.waters || []).forEach(function (w) {
+      rows.push({ role: "water", type: "水分", content: waterMl(w) + " ml", time: "", note: exportNote(w), dateLabel: dateLabel });
     });
     return rows;
   }
@@ -1908,7 +2586,8 @@ textarea { min-height: 88px; resize: vertical; }
         { h: "left", v: "top", wrap: true }
       );
     }
-    var fillRgb = role === "bowel" ? "FFFF00" : role === "mood" ? "5B9BD5" : "F8CBAD";
+    var fillRgb = role === "bowel" ? "FFFF00" : role === "mood" ? "5B9BD5" :
+      role === "water" ? "BDD7EE" : role === "sleep" ? "D9D2E9" : role === "bloat" ? "FCE4D6" : "F8CBAD";
     var fontColor = (col === 2 && role === "food") ? "FFFF0000" : "FF000000";
     var font = styles.font({
       bold: col === 2,
@@ -1970,11 +2649,26 @@ textarea { min-height: 88px; resize: vertical; }
       sheetRowsXml.push(xml);
     }
 
-    pushRow(1, 22, header.map(function (label, i) {
+    var noticeXf = styles.xf(
+      styles.font({ size: 10, color: "FF5A4A12", name: "Calibri" }),
+      styles.fill("FFF3D6"),
+      styles.border("thin", "thin", "thin", "thin"),
+      { h: "left", v: "center", wrap: true }
+    );
+    EXPORT_NOTICE.forEach(function (line, i) {
+      var r = i + 1;
+      var lines = Math.max(1, Math.ceil(line.length * 1.9 / 84));
+      var cells = [];
+      for (var c = 1; c <= 5; c++) cells.push({ c: c, s: noticeXf, v: c === 1 ? line : null });
+      pushRow(r, 15 * lines + 7, cells);
+      merges.push("A" + r + ":E" + r);
+    });
+    var headerRow = EXPORT_NOTICE.length + 1;
+    pushRow(headerRow, 22, header.map(function (label, i) {
       return { c: i + 1, s: headerXf, v: label };
     }));
 
-    var rowNum = 2;
+    var rowNum = headerRow + 1;
     pack.dayKeys.forEach(function (date, dayIndex) {
       var dateLabel = formatDateTitle(date, pack.includeYear);
       var dayRows = buildDayExportRows(pack.groups[date], dateLabel);
@@ -2016,7 +2710,7 @@ textarea { min-height: 88px; resize: vertical; }
       rowNum = end + 1;
     });
 
-    var lastRow = Math.max(1, rowNum - 1);
+    var lastRow = Math.max(headerRow, rowNum - 1);
     var mergesXml = "";
     if (merges.length) {
       mergesXml = '<mergeCells count="' + merges.length + '">' +
@@ -2028,7 +2722,7 @@ textarea { min-height: 88px; resize: vertical; }
       '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
       '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>' +
       '<dimension ref="A1:E' + lastRow + '"/>' +
-      "<sheetViews><sheetView workbookViewId=\"0\"><pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/></sheetView></sheetViews>" +
+      "<sheetViews><sheetView workbookViewId=\"0\"/></sheetViews>" +
       '<sheetFormatPr defaultRowHeight="20" defaultColWidth="12"/>' +
       "<cols>" +
       '<col min="1" max="1" width="18" customWidth="1"/>' +
@@ -2092,6 +2786,7 @@ textarea { min-height: 88px; resize: vertical; }
 
   function buildJsonBackup() {
     var payload = {
+      notice: EXPORT_NOTICE.slice(),
       version: state.data.version || 1,
       source: "health-tracker-mobile",
       exportedAt: nowIso(),
@@ -2099,7 +2794,11 @@ textarea { min-height: 88px; resize: vertical; }
       faqs: state.data.faqs,
       foods: state.data.foods,
       bowels: state.data.bowels,
-      moods: state.data.moods
+      moods: state.data.moods,
+      waters: state.data.waters,
+      sleeps: state.data.sleeps,
+      bloats: state.data.bloats || [],
+      skips: state.data.skips
     };
     return JSON.stringify(payload, null, 2) + "\n";
   }
@@ -2282,9 +2981,30 @@ textarea { min-height: 88px; resize: vertical; }
     return { entry: entry, replaced: false, dayKey: dayKey };
   }
 
+  function applyBackfillFromSheet(entry, day) {
+    if (day && state.backfillFoodDay && day === state.backfillFoodDay) {
+      if (!entry.backfill) {
+        entry.backfill = true;
+        entry.backfilled_at = nowIso();
+      }
+    }
+    return entry;
+  }
+
+  function markBackfillIfPast(kind, entry) {
+    var day = entryDayKey(kind, entry);
+    var item = kind === "foods" ? "food" : kind === "moods" ? "mood" : kind === "waters" ? "water" : kind === "sleeps" ? "sleep" : "";
+    if (item && day) removeSkip(day, item);
+    if (kind === "foods") applyBackfillFromSheet(entry, day);
+    return entry;
+  }
+
   function addEntry(kind, entry) {
     if (kind === "moods") {
-      var result = upsertMood(entry);
+      var me = Object.assign({}, entry);
+      if (!me.timestamp) me.timestamp = nowIso();
+      markBackfillIfPast("moods", me);
+      var result = upsertMood(me);
       saveStore();
       renderAll();
       return result.entry;
@@ -2292,23 +3012,101 @@ textarea { min-height: 88px; resize: vertical; }
     entry = Object.assign({}, entry);
     if (!entry.id) entry.id = newId();
     if (!entry.timestamp) entry.timestamp = nowIso();
+    markBackfillIfPast(kind, entry);
     state.data[kind].push(entry);
+    if (kind === "foods") reconcileBloatsDay(state.data, localDateKey(entry.timestamp));
     saveStore();
     renderAll();
     return entry;
   }
 
   function addMood(entry) {
-    var result = upsertMood(entry);
+    var me = Object.assign({}, entry);
+    if (!me.timestamp) me.timestamp = nowIso();
+    markBackfillIfPast("moods", me);
+    var result = upsertMood(me);
     saveStore();
     renderAll();
     return result;
   }
 
+  function upsertDaily(kind, dayKey, fields, opts) {
+    opts = opts || {};
+    var list = state.data[kind];
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].date === dayKey && (idx < 0 || (list[i].timestamp || "") >= (list[idx].timestamp || ""))) idx = i;
+    }
+    var now = nowIso();
+    var rec;
+    if (idx >= 0) {
+      rec = Object.assign({}, list[idx], fields, { date: dayKey, timestamp: now });
+      if (opts.edit) rec.edited_at = now;
+      if (opts.backfill && !rec.backfill) { rec.backfill = true; rec.backfilled_at = now; }
+      list[idx] = rec;
+      state.data[kind] = list.filter(function (e, j) { return j === idx || e.date !== dayKey; });
+    } else {
+      rec = Object.assign({ id: newId(), date: dayKey, timestamp: now }, fields);
+      if (opts.backfill && !rec.backfill) { rec.backfill = true; rec.backfilled_at = now; }
+      list.push(rec);
+    }
+    if (kind === "waters") removeSkip(dayKey, "water");
+    else if (kind === "sleeps") removeSkip(dayKey, "sleep");
+    return rec;
+  }
+
+  function isSkipped(dayKey, item) {
+    return (state.data.skips || []).some(function (e) { return e.date === dayKey && e.item === item; });
+  }
+  function addSkip(dayKey, item) {
+    if (isSkipped(dayKey, item)) return;
+    state.data.skips.push({ id: newId(), date: dayKey, item: item, timestamp: nowIso() });
+  }
+  function removeSkip(dayKey, item) {
+    if (!state.data.skips) return;
+    state.data.skips = state.data.skips.filter(function (e) { return !(e.date === dayKey && e.item === item); });
+  }
+
+  function findEntry(kind, id) {
+    var list = state.data[kind] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function updateEntry(kind, id, fields) {
+    var list = state.data[kind] || [];
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) { idx = i; break; }
+    if (idx < 0) return null;
+    var old = list[idx];
+    var rec = Object.assign({}, old, fields);
+    rec.id = old.id;
+    rec.edited_at = nowIso();
+    Object.keys(rec).forEach(function (k) { if (rec[k] === null || rec[k] === undefined) delete rec[k]; });
+    if (kind === "moods") {
+      state.data.moods = list.filter(function (e) { return e.id !== id; });
+      upsertMood(rec);
+      removeSkip(localDateKey(rec.timestamp), "mood");
+    } else {
+      list[idx] = rec;
+      if (kind === "foods") {
+        removeSkip(localDateKey(rec.timestamp), "food");
+        reconcileBloatsDay(state.data, localDateKey(old.timestamp));
+        reconcileBloatsDay(state.data, localDateKey(rec.timestamp));
+      }
+    }
+    saveStore();
+    renderAll();
+    return rec;
+  }
+
   function deleteEntry(kind, id) {
     var before = state.data[kind].length;
+    var gone = null;
+    state.data[kind].forEach(function (e) { if (e.id === id) gone = e; });
     state.data[kind] = state.data[kind].filter(function (e) { return e.id !== id; });
     if (state.data[kind].length === before) return false;
+    if (kind === "foods" && gone) reconcileBloatsDay(state.data, localDateKey(gone.timestamp));
     saveStore();
     renderAll();
     return true;
@@ -2320,21 +3118,27 @@ textarea { min-height: 88px; resize: vertical; }
     catch (e) { throw new Error("JSON 格式不正確。"); }
     var incoming = normalizeData(parsed);
     if (
-      incoming.faqs.length + incoming.foods.length + incoming.bowels.length + incoming.moods.length === 0 &&
+      incoming.faqs.length + incoming.foods.length + incoming.bowels.length + incoming.moods.length +
+      incoming.waters.length + incoming.sleeps.length + incoming.bloats.length === 0 &&
       !(parsed && (Array.isArray(parsed.faqs) || Array.isArray(parsed.foods)))
     ) {
       throw new Error("檔案裡沒有可匯入的紀錄。");
     }
-    var added = { faqs: 0, foods: 0, bowels: 0, moods: 0, skipped: 0 };
+    var added = { faqs: 0, foods: 0, bowels: 0, moods: 0, waters: 0, sleeps: 0, bloats: 0, skipped: 0 };
     if (mode === "replace") {
       incoming.moods = dedupeMoodsByDay(incoming.moods).moods;
+      cleanDaily(incoming);
+      if (state.data && state.data.meta) incoming.meta = Object.assign({}, state.data.meta, incoming.meta);
       state.data = incoming;
+      added.waters = incoming.waters.length;
+      added.sleeps = incoming.sleeps.length;
+      added.bloats = incoming.bloats.length;
       added.faqs = incoming.faqs.length;
       added.foods = incoming.foods.length;
       added.bowels = incoming.bowels.length;
       added.moods = incoming.moods.length;
     } else {
-      ["faqs", "foods", "bowels"].forEach(function (kind) {
+      ["faqs", "foods", "bowels", "bloats"].forEach(function (kind) {
         var ids = {};
         state.data[kind].forEach(function (e) { if (e.id) ids[e.id] = true; });
         incoming[kind].forEach(function (e) {
@@ -2370,13 +3174,35 @@ textarea { min-height: 88px; resize: vertical; }
           added.skipped += 1;
         }
       });
+      ["waters", "sleeps"].forEach(function (kind) {
+        dedupeByDate(incoming[kind]).forEach(function (e) {
+          var rec = Object.assign({}, e);
+          if (!rec.id) rec.id = newId();
+          var existing = entryForDate(kind, rec.date);
+          if (!existing) { state.data[kind].push(rec); added[kind] += 1; return; }
+          if ((rec.timestamp || "") > (existing.timestamp || "")) {
+            state.data[kind] = state.data[kind].filter(function (x) { return x.date !== rec.date; });
+            state.data[kind].push(rec);
+            added[kind] += 1;
+          } else {
+            added.skipped += 1;
+          }
+        });
+      });
+      state.data.skips = dedupeSkips((state.data.skips || []).concat(incoming.skips || []));
     }
+    reconcileAllBloats(state.data);
     saveStore();
     renderAll();
     return added;
   }
 
   function showTab(name) {
+    if (name === "export") name = "history";
+    var panelName = name === "sleep" ? "mood" : name;
+    if (!$("panel-" + panelName)) { name = "home"; panelName = "home"; }
+    if (name !== "food") state.backfillFoodDay = "";
+    if (state.edit) clearEdit(true);
     var tabs = document.querySelectorAll(".tab");
     for (var i = 0; i < tabs.length; i++) {
       var on = tabs[i].getAttribute("data-tab") === name;
@@ -2384,13 +3210,57 @@ textarea { min-height: 88px; resize: vertical; }
     }
     var panels = document.querySelectorAll(".panel");
     for (var j = 0; j < panels.length; j++) {
-      panels[j].classList.toggle("active", panels[j].id === "panel-" + name);
+      panels[j].classList.toggle("active", panels[j].id === "panel-" + panelName);
     }
     if (name === "food") $("foodWhen").value = nowLocalValue();
     if (name === "bowel") $("bowelWhen").value = nowLocalValue();
-    if (name === "mood") $("moodWhen").value = nowLocalValue();
+    if (name === "mood" || name === "sleep") {
+      $("moodWhen").value = nowLocalValue();
+      prefillMoodToday();
+      setSleepDate(todayKey());
+      focusMoodSleep(name);
+    } else {
+      clearMoodSleepFocus();
+    }
     if (name === "faq") $("faqWhen").value = nowLocalValue();
+    if (name === "water") setWaterDate(todayKey());
     try { history.replaceState(null, "", "#" + name); } catch (e) {}
+  }
+
+  function prefillMoodToday() {
+    var list = todayEntriesOf("moods", todayKey());
+    var m = list.length ? list[list.length - 1] : null;
+    var lv = m ? Number(m.stress_level) : 0;
+    state.selectedMood = m ? (m.mood || "") : "";
+    state.selectedStress = (lv >= 1 && lv <= 5) ? lv : 3;
+    refreshChoicePressed($("moodChoices"), state.selectedMood);
+    $("moodOther").value = m ? (m.other_text || "") : "";
+    $("moodOtherWrap").classList.toggle("hidden", state.selectedMood !== "other");
+    $("moodNote").value = m ? (m.notes || "") : "";
+    refreshStress();
+  }
+
+  function scrollToSection(el) {
+    if (!el) return;
+    var nav = $("tabs");
+    var navBottom = nav ? nav.getBoundingClientRect().bottom : 0;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - navBottom - 8;
+    try { window.scrollTo(0, Math.max(0, top)); } catch (e) {}
+  }
+
+  function clearMoodSleepFocus() {
+    clearTimeout(focusMoodSleep._t);
+    if ($("moodSection")) $("moodSection").classList.remove("is-focus");
+    if ($("sleepSection")) $("sleepSection").classList.remove("is-focus");
+  }
+
+  function focusMoodSleep(name) {
+    clearMoodSleepFocus();
+    var el = $(name === "sleep" ? "sleepSection" : "moodSection");
+    if (!el) return;
+    el.classList.add("is-focus");
+    focusMoodSleep._t = setTimeout(clearMoodSleepFocus, 3000);
+    scrollToSection(el);
   }
 
   function buildChoices(container, items, getSelected, onPick, extraCls) {
@@ -2420,11 +3290,13 @@ textarea { min-height: 88px; resize: vertical; }
       foods: state.data.foods.filter(function (e) { return localDateKey(e.timestamp) === key; }).length,
       bowels: state.data.bowels.filter(function (e) { return localDateKey(e.timestamp) === key; }).length,
       moods: state.data.moods.filter(function (e) { return localDateKey(e.timestamp) === key; }).length,
-      faqs: state.data.faqs.filter(function (e) { return localDateKey(e.timestamp) === key; }).length
+      faqs: state.data.faqs.filter(function (e) { return localDateKey(e.timestamp) === key; }).length,
+      bloats: (state.data.bloats || []).filter(function (e) { return e.date === key; }).length
     };
   }
 
   function renderTodayBar() {
+    if (!$("todayBar")) return;
     var c = todayCounts();
     $("todayBar").innerHTML =
       chip("飲食", c.foods) + chip("排便", c.bowels) +
@@ -2443,20 +3315,31 @@ textarea { min-height: 88px; resize: vertical; }
     if (kind === "moods") {
       return "心情 " + moodTypeText(e);
     }
+    if (kind === "waters") return "水分 " + waterMl(e) + " ml";
+    if (kind === "sleeps") return "睡眠 " + sleepText(e);
+    if (kind === "bloats") { var bml = bloatMealLabel(e); return "脹氣 " + Math.round(Number(e.level) || 0) + (bml ? "（" + bml + "）" : ""); }
     return (e.text || "（空白問題）") + (e.tag ? " 〔" + e.tag + "〕" : "");
   }
 
   function entryMeta(kind, e) {
     var parts = [];
+    if (kind === "foods" && bloatLevelOf(e)) parts.push("脹氣 " + bloatLevelOf(e));
+    if (kind === "moods" && e.stress_level != null && e.stress_level !== "") parts.push("壓力 " + e.stress_level);
     if (e.notes) parts.push(e.notes);
+    if (e.backfill) parts.push("補登");
     return parts.join(" · ");
+  }
+
+  function entryDayKey(kind, e) {
+    if (kind === "waters" || kind === "sleeps" || kind === "bloats" || kind === "skips") return (e && isDateKey(e.date)) ? e.date : "";
+    return localDateKey(e && e.timestamp);
   }
 
   function renderItem(kind, e, withDelete) {
     var meta = entryMeta(kind, e);
     var titleHtml = kind === "foods" ? foodTitleHtml(e, false) : escapeHtml(entryTitle(kind, e));
     return "<article class=\"item\" data-kind=\"" + kind + "\" data-id=\"" + escapeHtml(e.id || "") + "\">" +
-      "<div><p class=\"when\">" + escapeHtml(fmtDt(e.timestamp)) + "</p>" +
+      "<div><p class=\"when\">" + escapeHtml((kind === "waters" || kind === "sleeps") ? (e.date || "") : fmtDt(e.timestamp)) + "</p>" +
       "<p class=\"title\">" + titleHtml + "</p>" +
       (meta ? "<p class=\"meta\">" + escapeHtml(meta) + "</p>" : "") +
       "</div>" +
@@ -2473,7 +3356,7 @@ textarea { min-height: 88px; resize: vertical; }
 
   function todayEntriesOf(kind, dayKey) {
     return (state.data[kind] || []).filter(function (e) {
-      return localDateKey(e.timestamp) === dayKey;
+      return entryDayKey(kind, e) === dayKey;
     }).sort(function (a, b) {
       return (a.timestamp || "").localeCompare(b.timestamp || "");
     });
@@ -2489,22 +3372,44 @@ textarea { min-height: 88px; resize: vertical; }
     return entryTitle(kind, e);
   }
 
+  function todayEntryLabelHtml(kind, e) {
+    if (kind === "foods") {
+      var h = foodTitleHtml(e, true);
+      var b = bloatLevelOf(e);
+      if (b) h += "<span class=\"bloat-pill\">脹氣 " + b + "</span>";
+      return h;
+    }
+    if (kind === "waters") return "💧 水分 " + waterMl(e) + " ml";
+    if (kind === "sleeps") return "😴 睡眠 " + escapeHtml(sleepText(e));
+    if (kind === "bloats") {
+      var tml = bloatMealLabel(e);
+      return "脹氣 " + Math.round(Number(e.level) || 0) + (tml ? "<span class=\"meal-tag\">" + escapeHtml(tml) + "</span>" : "");
+    }
+    return escapeHtml(todayEntryShortLabel(kind, e));
+  }
+
   function renderTodayEntryLine(kind, e) {
-    var labelHtml = kind === "foods" ? foodTitleHtml(e, true) : escapeHtml(todayEntryShortLabel(kind, e));
-    return "<div class=\"today-entry\">" +
+    var id = escapeHtml(e.id || "");
+    return "<div class=\"today-entry tap\" role=\"button\" tabindex=\"0\" data-edit-kind=\"" + kind +
+        "\" data-edit-id=\"" + id + "\" aria-label=\"修改這筆紀錄\">" +
       "<div class=\"today-entry-main\">" +
         "<span class=\"today-entry-time\">" + escapeHtml(fmtTime(e.timestamp)) + "</span>" +
-        "<span class=\"today-entry-label\">" + labelHtml + "</span>" +
+        "<span class=\"today-entry-label\">" + todayEntryLabelHtml(kind, e) + "</span>" +
       "</div>" +
-      "<button type=\"button\" class=\"btn row-btn danger del-btn\" data-kind=\"" + kind +
-        "\" data-id=\"" + escapeHtml(e.id || "") + "\" aria-label=\"刪除\">刪除</button>" +
+      "<button type=\"button\" class=\"del-btn x-btn\" data-kind=\"" + kind +
+        "\" data-id=\"" + id + "\" aria-label=\"刪除\">&times;</button>" +
       "</div>";
   }
 
-  function renderTodayCatBlock(label, kind, dayKey) {
-    var items = todayEntriesOf(kind, dayKey);
+  function renderTodayCatBlock(label, kinds, dayKey) {
+    if (typeof kinds === "string") kinds = [kinds];
+    var items = [];
+    kinds.forEach(function (kind) {
+      todayEntriesOf(kind, dayKey).forEach(function (e) { items.push({ kind: kind, e: e }); });
+    });
+    items.sort(function (a, b) { return (a.e.timestamp || "").localeCompare(b.e.timestamp || ""); });
     var body = items.length
-      ? items.map(function (e) { return renderTodayEntryLine(kind, e); }).join("")
+      ? items.map(function (it) { return renderTodayEntryLine(it.kind, it.e); }).join("")
       : "<div class=\"today-cat-empty\">尚未記錄</div>";
     return "<div class=\"today-cat\">" +
       "<div class=\"today-cat-label\">" + escapeHtml(label) + "</div>" +
@@ -2515,9 +3420,9 @@ textarea { min-height: 88px; resize: vertical; }
   function renderTodayList() {
     var key = todayKey();
     var html = "<div class=\"today-cats\">" +
-      renderTodayCatBlock("排便", "bowels", key) +
-      renderTodayCatBlock("飲食", "foods", key) +
-      renderTodayCatBlock("心情", "moods", key) +
+      renderTodayCatBlock("排便", ["bowels"], key) +
+      renderTodayCatBlock("飲食", ["foods", "bloats", "waters"], key) +
+      renderTodayCatBlock("心情", ["sleeps", "moods"], key) +
       "</div>";
     var faqs = todayEntriesOf("faqs", key).slice().sort(function (a, b) {
       return (b.timestamp || "").localeCompare(a.timestamp || "");
@@ -2547,14 +3452,14 @@ textarea { min-height: 88px; resize: vertical; }
     var sc = dayScores(todayKey());
     el.className = "score-block score-" + (sc.color || "none");
     el.setAttribute("aria-label", "今日整體分");
-    el.innerHTML = scoreBlockInnerHtml(sc, "整體分");
+    el.innerHTML = scoreHomeInnerHtml(sc);
   }
 
   function collectDaysWithRecords() {
     var seen = {}, keys = [];
-    ["foods", "bowels", "moods", "faqs"].forEach(function (kind) {
+    ["foods", "bowels", "moods", "faqs", "waters", "sleeps", "bloats"].forEach(function (kind) {
       (state.data[kind] || []).forEach(function (e) {
-        var key = localDateKey(e.timestamp) || "—";
+        var key = entryDayKey(kind, e) || "—";
         if (!seen[key]) { seen[key] = true; keys.push(key); }
       });
     });
@@ -2562,16 +3467,43 @@ textarea { min-height: 88px; resize: vertical; }
     return keys;
   }
 
+  function dayKeyOffset(n) {
+    var d = nowDate();
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12, 0, 0);
+    return x.getFullYear() + "-" + pad(x.getMonth() + 1) + "-" + pad(x.getDate());
+  }
+
+  function recentDayKeys() { return [dayKeyOffset(0), dayKeyOffset(-1), dayKeyOffset(-2)]; }
+
+  function limitHistoryDays(dayKeys) {
+    var keep = recentDayKeys();
+    var recent = dayKeys.filter(function (k) { return keep.indexOf(k) >= 0; });
+    var older = dayKeys.length - recent.length;
+    var btn = $("historyMore");
+    if (btn) {
+      btn.classList.toggle("hidden", older === 0 && !state.historyMore);
+      btn.textContent = state.historyMore ? "收合" : "更多";
+      btn.setAttribute("aria-expanded", state.historyMore ? "true" : "false");
+    }
+    return { shown: state.historyMore ? dayKeys : recent, older: older };
+  }
+
+  function historyEmptyHtml(older) {
+    if (older && !state.historyMore) return "<p class=\"empty\">最近三天沒有紀錄。按右上角「更多」看更早的紀錄。</p>";
+    return "<p class=\"empty\">沒有紀錄。</p>";
+  }
+
   function renderHistoryScoreList() {
-    var dayKeys = collectDaysWithRecords();
+    var lim = limitHistoryDays(collectDaysWithRecords());
+    var dayKeys = lim.shown;
     if (!dayKeys.length) {
-      $("historyList").innerHTML = "<p class=\"empty\">沒有紀錄。</p>";
+      $("historyList").innerHTML = historyEmptyHtml(lim.older);
       return;
     }
     $("historyList").innerHTML = dayKeys.map(function (key) {
       var sc = dayScores(key);
       var rows = [];
-      ["foods", "bowels", "moods", "faqs"].forEach(function (kind) {
+      ["foods", "bloats", "waters", "bowels", "moods", "sleeps", "faqs"].forEach(function (kind) {
         todayEntriesOf(kind, key).slice().sort(function (a, b) {
           return (b.timestamp || "").localeCompare(a.timestamp || "");
         }).forEach(function (e) { rows.push({ kind: kind, e: e, ts: e.timestamp || "" }); });
@@ -2597,18 +3529,20 @@ textarea { min-height: 88px; resize: vertical; }
       renderHistoryScoreList();
       return;
     }
-    var kinds = [filter];
+    var kinds = filter === "foods" ? ["foods", "bloats"] : [filter];
     var byDay = {}, dayKeys = [];
     kinds.forEach(function (kind) {
       (state.data[kind] || []).forEach(function (e) {
-        var key = localDateKey(e.timestamp) || "—";
+        var key = entryDayKey(kind, e) || "—";
         if (!byDay[key]) { byDay[key] = []; dayKeys.push(key); }
         byDay[key].push({ kind: kind, e: e, ts: e.timestamp || "" });
       });
     });
     dayKeys.sort(function (a, b) { return b.localeCompare(a); });
+    var lim = limitHistoryDays(dayKeys);
+    dayKeys = lim.shown;
     if (!dayKeys.length) {
-      $("historyList").innerHTML = "<p class=\"empty\">沒有紀錄。</p>";
+      $("historyList").innerHTML = historyEmptyHtml(lim.older);
       return;
     }
     $("historyList").innerHTML = dayKeys.map(function (key) {
@@ -2633,12 +3567,17 @@ textarea { min-height: 88px; resize: vertical; }
         "<div class=\"rules-keys\">" + escapeHtml(keys.join("、")) + "</div></div>";
     }
     el.innerHTML =
+      "<p>整體分由四項加權：飲食 35、睡眠 25、水分 20、心情 20。沒記錄或按「略過」的項目不計入，其他項目的權重等比放大，例如只記了飲食和心情，就以 35 和 20 計算。</p>" +
       "<p>飲食分數由 100 分起算。當日每筆飲食內容若出現高 FODMAP 關鍵字，依影響程度扣分；同一關鍵字出現兩次就扣兩次，分數最低為 0。沒有飲食紀錄時顯示尚未記錄。</p>" +
       tierBlock("高影響（各扣 15 分）", tiers.heavy) +
       tierBlock("中影響（各扣 10 分）", tiers.medium) +
       tierBlock("低影響（各扣 5 分）", tiers.light) +
-      "<p>心情以扣分呈現：狀態休閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。兩邊都有時，心情扣分為兩項加總的一半。若只有其中一項資料，該項扣分全額計算（不除以 2），並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。沒有心情紀錄時顯示尚未記錄。</p>" +
-      "<p>兩邊都有紀錄時，整體分＝100 − 飲食扣分一半 − 心情扣分一半（四捨五入）。只有飲食時，整體分＝100 − 飲食扣分全額。只有心情時，整體分＝100 − 心情扣分全額。</p>" +
+      "<p>脹氣：在首頁「脹氣」記下時間和指數（0 到 5）。每筆會歸到時間在它之前最近的一餐（含點心），同一餐只留最後一筆，較早的會被取代；第一餐之前記的不歸任何餐，可以有多筆。當天取留下的紀錄中最高的指數（舊的每餐脹氣也一起比），再從飲食分扣 指數 × 8 分（最多扣 40 分）。例如午餐後 14:00 記 3、之後 15:00 又記 2 → 只留 15:00 的 2，扣 16。只記脹氣、沒記飲食的日子，飲食仍算尚未記錄。</p>" +
+      "<p>首頁顏色：灰＝還沒記；紅＝偏差；黃＝普通；綠＝不錯。水分看目前進度、心情看分數（低於 60 紅、60–79 黃、80 以上綠）、脹氣看當天最高（0–1 綠、2–3 黃、4–5 紅）、睡眠依不足／普通／良好，飲食與排便有記就是綠。</p>" +
+      "<p>水分：當天總量 ÷ 2000 × 100，最高 100 分。今天的水分要等今天結束（24:00）後才計入，白天只顯示進度。</p>" +
+      "<p>睡眠：不足 40 分、普通 75 分、良好 100 分，算在起床那天。</p>" +
+      "<p>心情分＝100 − 狀態扣分 − 壓力扣分：悠閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。若只有其中一項資料，該項扣分加倍，並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。</p>" +
+      "<p>整體分＝（各項分數 × 權重）加總 ÷ 有計入的權重加總，四捨五入。</p>" +
       "<p>顏色：40 分以下為紅色，41 到 69 分為黃色，70 分以上為綠色。</p>" +
       "<p class=\"rules-note\">排便紀錄不計分。</p>";
   }
@@ -2744,71 +3683,87 @@ textarea { min-height: 88px; resize: vertical; }
     return html;
   }
 
+  function scoreNotCountedText(sc, p, dayKey) {
+    if (p.key === "water" && sc.waterPending && sc.waterLogged) return "今天結束後才計入";
+    if (p.key === "mood" && sc.incomplete) return "無法計分・不計入";
+    var item = p.key === "diet" ? "food" : p.key;
+    if (isSkipped(dayKey, item)) return "已略過・不計入";
+    return "尚未記錄・不計入";
+  }
+
+  function scoreDetailText(sc, p, dayKey) {
+    if (p.key === "diet") {
+      var d = sc.dietParts;
+      if (!d) return "";
+      var t = "FODMAP 扣 " + d.fodmap;
+      if (d.bloatSources && d.bloatSources.length) {
+        t += "\n脹氣 " + d.bloatSources.map(function (x) { return x.label + " " + x.level; }).join("、") +
+          " → 最高 " + d.bloatLevel + "，扣 " + d.bloat;
+      }
+      return t;
+    }
+    if (p.key === "water") return sc.waterLogged ? (sc.waterMl + " / " + WATER_TARGET + " ml") : "";
+    if (p.key === "sleep") return sc.sleepLabel || "";
+    if (p.key === "mood") {
+      var list = todayEntriesOf("moods", dayKey);
+      var e = list[list.length - 1];
+      if (!e) return "";
+      var parts = [];
+      var mt = moodTypeText(e);
+      if (mt) parts.push(mt);
+      if (e.stress_level != null && e.stress_level !== "") parts.push("壓力 " + e.stress_level);
+      if (sc.incomplete && sc.mood != null) parts.push("資料不完整");
+      return parts.join("・");
+    }
+    return "";
+  }
+
   function renderScoreBreakdown(dayKey) {
     var el = $("scoreBreakdown");
     if (!el) return;
-    var view = deductionViewForDay(dayKey);
-    var html = "";
-
-    html += "<div class=\"breakdown-section\"><h3>飲食</h3>";
-    if (view.diet.missing) {
-      html += "<p class=\"breakdown-muted\">尚未記錄</p>";
-    } else {
-      html += deductBoxHtml(view.diet.half);
-      html += deductItemsHtml(view.diet.items, view.diet.half);
-    }
-    html += "</div>";
-
-    html += "<div class=\"breakdown-section\"><h3>心情</h3>";
-    if (view.mood.missing) {
-      html += "<p class=\"breakdown-muted\">尚未記錄</p>";
-    } else if (view.mood.unscoreable) {
-      html += "<p class=\"breakdown-muted\">無法計分</p>";
-      if (view.mood.label) {
-        html += "<p class=\"breakdown-muted\">心情（" + escapeHtml(view.mood.label) + "）不計分</p>";
+    var sc = dayScores(dayKey);
+    var html = "<table class=\"score-tbl\"><colgroup><col class=\"c1\"><col class=\"c2\"><col class=\"c3\"><col class=\"c4\"></colgroup>" +
+      "<thead><tr><th>項目</th><th>得分</th><th>權重</th><th>加權</th></tr></thead><tbody>";
+    sc.parts.forEach(function (p) {
+      var detail = scoreDetailText(sc, p, dayKey);
+      var name = escapeHtml(p.label) + (detail ? "<small>" + escapeHtml(detail).replace(/\n/g, "<br>") + "</small>" : "");
+      if (p.score == null) {
+        html += "<tr class=\"na\"><td>" + name + "</td><td colspan=\"3\">" + escapeHtml(scoreNotCountedText(sc, p, dayKey)) + "</td></tr>";
+        return;
       }
-      html += "<p class=\"deduct-note\">資料不完整</p>";
-    } else {
-      html += deductBoxHtml(view.mood.half);
-      var rows = [];
-      if (view.mood.td != null) rows.push({ name: "壓力", deduct: view.mood.td });
-      if (view.mood.sd != null) {
-        var moodName = "心情";
-        if (view.mood.label === "忙碌" || view.mood.label === "休閒") {
-          moodName = "心情（" + view.mood.label + "）";
-        } else if (view.mood.label) {
-          moodName = "心情（" + view.mood.label + "）";
-        }
-        rows.push({ name: moodName, deduct: view.mood.sd });
-      }
-      html += deductItemsHtml(rows, view.mood.half, { fullAmount: !!view.mood.incomplete });
-      if (view.mood.incomplete) html += "<p class=\"deduct-note\">資料不完整</p>";
-    }
-    html += "</div>";
+      var contrib = p.weight * p.score / sc.weightSum;
+      html += "<tr><td>" + name + "</td><td>" + escapeHtml(formatScoreNum(Math.round(p.score * 10) / 10)) + "</td><td>" + p.weight +
+        "</td><td>" + contrib.toFixed(1) + "</td></tr>";
+    });
+    html += "</tbody></table>";
 
     var line = "<div class=\"overall-line\">";
-    if (view.overall == null) {
+    if (sc.overall == null) {
       line += "整體分＝尚未記錄";
-      if (view.incomplete) line += "<span class=\"overall-note\">資料不完整</span>";
     } else {
-      var nHtml = "<span class=\"overall-n score-" + (view.color || "none") + "\">" + formatScoreNum(view.overall) + "</span>";
-      if (view.formula && view.formula.type === "both") {
-        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.dietHalf) + " − " + formatScoreNum(view.formula.moodHalf) + " ＝ " + nHtml;
-      } else if (view.formula && view.formula.type === "diet") {
-        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.full) + " ＝ " + nHtml;
-      } else if (view.formula && view.formula.type === "mood") {
-        line += "整體分 ＝ 100 − " + formatScoreNum(view.formula.full) + " ＝ " + nHtml;
-      } else {
-        line += "整體分 ＝ " + nHtml;
-      }
+      var used = sc.parts.filter(function (p) { return p.score != null; });
+      var top = used.map(function (p) { return p.weight + "×" + formatScoreNum(Math.round(p.score * 10) / 10); }).join(" + ");
+      var bottom = used.length === 4 ? "100" : "(" + used.map(function (p) { return p.weight; }).join("+") + ")";
+      line += "整體分 ＝ (" + escapeHtml(top) + ") ÷ " + bottom + " ＝ <span class=\"overall-n score-" + (sc.color || "none") + "\">" + sc.overall + "</span>";
       var notes = [];
-      if (view.note) notes.push(view.note);
-      if (view.incomplete) notes.push("資料不完整");
+      if (sc.note) notes.push(sc.note);
+      if (used.length < 4) notes.push("只除以有計入的權重，沒記的不扣分");
+      if (sc.waterPending && sc.waterLogged) notes.push("今天的水分在今天結束後才計入");
       if (notes.length) line += "<span class=\"overall-note\">" + escapeHtml(notes.join(" · ")) + "</span>";
     }
     line += "</div>";
     html += line;
 
+    var foods = dietBreakdownForDay(dayKey);
+    if (foods.length) {
+      html += "<ul class=\"bd-foods\">" + foods.map(function (f) {
+        var m = f.matches.length
+          ? f.matches.map(function (x) { return escapeHtml(x.keyword) + " 扣" + x.penalty; }).join("、")
+          : "無扣分";
+        var b = bloatLevelOf(f.entry);
+        return "<li><b>" + escapeHtml(f.time + " " + f.meal) + "</b>：" + m + (b ? "・脹氣 " + b : "") + "</li>";
+      }).join("") + "</ul>";
+    }
     el.innerHTML = html;
   }
 
@@ -2845,19 +3800,75 @@ textarea { min-height: 88px; resize: vertical; }
 
   var lastSeenTodayKey = "";
 
+  var HALF_COLORS = ["gray", "red", "yellow", "green"];
+
+  function setHalfColor(id, color) {
+    var el = $(id);
+    if (!el) return;
+    HALF_COLORS.forEach(function (c) { el.classList.remove("c-" + c); });
+    el.classList.add("c-" + color);
+    el.setAttribute("data-color", color);
+  }
+
+  function moodHalfColor(dayKey) {
+    var info = moodScoreForDay(dayKey);
+    if (info.missing || info.score == null) return "gray";
+    return info.score < 60 ? "red" : info.score < 80 ? "yellow" : "green";
+  }
+
+  function bloatHalfColor(bl) {
+    if (!bl.logged || bl.max <= 1) return "green";
+    return bl.max <= 3 ? "yellow" : "red";
+  }
+
+  function sleepHalfColor(sl) {
+    if (!sl) return "gray";
+    return sl.level === "poor" ? "red" : sl.level === "ok" ? "yellow" : sl.level === "good" ? "green" : "gray";
+  }
+
   function updateHomeButtons() {
     var c = todayCounts();
-    var counts = { food: c.foods, bowel: c.bowels, mood: c.moods };
-    var buttons = document.querySelectorAll(".home-btn[data-go]");
-    for (var i = 0; i < buttons.length; i++) {
-      var go = buttons[i].getAttribute("data-go");
-      if (!counts.hasOwnProperty(go)) {
-        buttons[i].classList.remove("has-today");
-        continue;
-      }
-      if (counts[go] > 0) buttons[i].classList.add("has-today");
-      else buttons[i].classList.remove("has-today");
-    }
+    var k = todayKey();
+    var w = entryForDate("waters", k);
+    var sl = entryForDate("sleeps", k);
+    var bl = bloatInfoForDay(k);
+    var moodTxt = moodTextsForDay(k).join("、");
+    var items = [
+      ["hbFood", "hbFoodInfo", c.foods + " 餐", c.foods > 0, c.foods > 0 ? "green" : "gray"],
+      ["hbBowel", "hbBowelInfo", c.bowels + " 次", c.bowels > 0, c.bowels > 0 ? "green" : "gray"],
+      ["hbBloat", "hbBloatInfo", bl.logged ? String(bl.max) : "—", bl.logged, bloatHalfColor(bl)],
+      ["hbMood", "hbMoodInfo", moodTxt || "—", c.moods > 0, moodHalfColor(k)],
+      ["hbSleep", "hbSleepInfo", sl ? sleepText(sl) : "—", !!sl, sleepHalfColor(sl)]
+    ];
+    items.forEach(function (it) {
+      var btn = $(it[0]);
+      if (btn) btn.classList.toggle("has-today", it[3]);
+      setInfo(it[1], it[2], it[3]);
+      setHalfColor(it[0], it[4]);
+    });
+    var waterBtn = $("hbWater");
+    if (waterBtn) waterBtn.classList.toggle("has-today", !!w);
+    setWaterInfo(w ? waterMl(w) : 0, !!w);
+    setHalfColor("hbWater", waterStatusForDay(k).color);
+  }
+
+  function setInfo(id, text, ok) {
+    var el = $(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("ok", !!ok);
+  }
+
+  function setWaterInfo(ml, ok) {
+    var el = $("hbWaterInfo");
+    if (!el) return;
+    ml = Math.max(0, Math.round(Number(ml) || 0));
+    var amt = el.querySelector(".hb-amt");
+    if (amt) amt.textContent = "💧 " + ml + "/" + WATER_TARGET;
+    var bar = el.querySelector(".hb-wbar i");
+    if (bar) bar.style.width = Math.max(0, Math.min(100, ml / WATER_TARGET * 100)) + "%";
+    el.classList.toggle("ok", !!ok);
+    el.classList.toggle("is-full", ml >= WATER_TARGET);
   }
 
   function checkTodayRollover() {
@@ -2865,6 +3876,7 @@ textarea { min-height: 88px; resize: vertical; }
     if (now !== lastSeenTodayKey) {
       if (!state.scoreDay || state.scoreDay === lastSeenTodayKey) state.scoreDay = "";
       renderAll();
+      maybeShowBackfill();
     }
   }
 
@@ -2877,6 +3889,10 @@ textarea { min-height: 88px; resize: vertical; }
     renderScorePage();
     renderFaqPatterns();
     updateHomeButtons();
+    renderReminders();
+    if (state.bfOpen) renderBackfillSheet();
+    if ($("blSheet") && !$("blSheet").classList.contains("hidden")) renderBloatSheet();
+    refreshQuickWater();
   }
 
   function confirmDelete(kind, id) {
@@ -2890,37 +3906,974 @@ textarea { min-height: 88px; resize: vertical; }
       toast("請先選一個類別");
       return null;
     }
+    var other = "";
     if (category === "other") {
-      var other = ($("bowelOther").value || "").trim();
+      other = ($("bowelOther").value || "").trim();
       if (!other) {
         $("bowelOtherWrap").classList.remove("hidden");
         toast("請填寫其他說明");
         $("bowelOther").focus();
         return null;
       }
-      var otherEntry = addEntry("bowels", {
-        category: "other",
-        other_text: other,
-        notes: ($("bowelNote").value || "").trim(),
-        timestamp: isoFromLocalValue($("bowelWhen").value)
-      });
-      $("bowelOther").value = "";
-      $("bowelNote").value = "";
-      $("bowelOtherWrap").classList.add("hidden");
-      $("bowelWhen").value = nowLocalValue();
-      toast("已記錄：" + bowelLabel(otherEntry));
-      return otherEntry;
     }
-    var entry = addEntry("bowels", {
+    var fields = {
       category: category,
-      other_text: "",
+      other_text: category === "other" ? other : "",
       notes: ($("bowelNote").value || "").trim(),
       timestamp: isoFromLocalValue($("bowelWhen").value)
-    });
+    };
+    if (state.edit && state.edit.kind === "bowels") {
+      var upd = updateEntry("bowels", state.edit.id, fields);
+      finishEdit("已更新排便紀錄");
+      return upd;
+    }
+    var entry = addEntry("bowels", fields);
+    $("bowelOther").value = "";
     $("bowelNote").value = "";
+    if (category === "other") $("bowelOtherWrap").classList.add("hidden");
     $("bowelWhen").value = nowLocalValue();
     toast("已記錄：" + bowelLabel(entry) + "　" + fmtDt(entry.timestamp));
     return entry;
+  }
+
+  /* ---------- edit mode ---------- */
+  var EDIT_UI = {
+    foods: { tab: "food", p: "food", save: "saveFood", cancel: "cancelFood", h: "記錄飲食", eh: "修改飲食紀錄", sv: "儲存飲食紀錄" },
+    bowels: { tab: "bowel", p: "bowel", save: "saveBowel", cancel: "cancelBowel", h: "記錄排便", eh: "修改排便紀錄", sv: "儲存紀錄" },
+    moods: { tab: "mood", p: "mood", save: "saveMood", cancel: "cancelMood", h: "記錄心情與壓力", eh: "修改心情紀錄", sv: "儲存心情紀錄" },
+    waters: { tab: "water", p: "water", save: "", cancel: "cancelWater", h: "記錄水分", eh: "修改水分紀錄", sv: "" },
+    sleeps: { tab: "sleep", p: "sleep", save: "saveSleep", cancel: "cancelSleep", h: "記錄睡眠", eh: "修改睡眠紀錄", sv: "儲存睡眠" }
+  };
+
+  function localValueFromIso(ts) {
+    var d = parseIso(ts);
+    return toDateTimeLocalValue(d || new Date());
+  }
+
+  function editLabel(kind, e) {
+    if (kind === "waters") return e.date + " 水分 " + waterMl(e) + " ml";
+    if (kind === "sleeps") return e.date + " 睡眠 " + sleepText(e);
+    var t = fmtTime(e.timestamp) + " ";
+    if (kind === "foods") return t + (findMeal(e.meal_type).zh || "飲食");
+    if (kind === "bowels") return t + "排便 " + bowelTypeText(e);
+    if (kind === "moods") return t + "心情 " + moodTypeText(e);
+    return t;
+  }
+
+  function setEditUi(kind, on, e) {
+    var ui = EDIT_UI[kind];
+    if (!ui) return;
+    var bar = $(ui.p + "EditBar");
+    if (bar) {
+      bar.textContent = on ? "✎ 正在修改：" + editLabel(kind, e) : "";
+      bar.classList.toggle("hidden", !on);
+    }
+    var h = $(ui.p + "Heading");
+    if (h) h.textContent = on ? ui.eh : ui.h;
+    var saveBtn = ui.save ? $(ui.save) : null;
+    if (saveBtn) saveBtn.textContent = on ? "儲存修改" : ui.sv;
+    if ($(ui.cancel)) $(ui.cancel).classList.toggle("hidden", !on);
+  }
+
+  function resetFormFor(kind) {
+    if (kind === "foods") {
+      $("foodItems").value = "";
+      $("foodNote").value = "";
+      $("foodWhen").value = nowLocalValue();
+    } else if (kind === "bowels") {
+      $("bowelNote").value = "";
+      $("bowelOther").value = "";
+      state.selectedBowel = "";
+      refreshChoicePressed($("bowelChoices"), "");
+      $("bowelOtherWrap").classList.add("hidden");
+      $("bowelWhen").value = nowLocalValue();
+    } else if (kind === "moods") {
+      $("moodNote").value = "";
+      $("moodOther").value = "";
+      $("moodWhen").value = nowLocalValue();
+    }
+  }
+
+  function clearEdit(resetFields) {
+    var ed = state.edit;
+    state.edit = null;
+    Object.keys(EDIT_UI).forEach(function (k) { setEditUi(k, false); });
+    if (ed && resetFields) resetFormFor(ed.kind);
+  }
+
+  function finishEdit(msg) {
+    var ed = state.edit;
+    state.edit = null;
+    if (ed) { setEditUi(ed.kind, false); resetFormFor(ed.kind); }
+    showTab("home");
+    toast(msg);
+  }
+
+  function startEdit(kind, id) {
+    var e = findEntry(kind, id);
+    if (kind === "bloats") {
+      if (!e) return false;
+      openBloatSheet(id);
+      return true;
+    }
+    var ui = EDIT_UI[kind];
+    if (!e || !ui) return false;
+    showTab(ui.tab);
+    state.edit = { kind: kind, id: id };
+    if (kind === "foods") {
+      state.selectedMeal = e.meal_type || "breakfast";
+      refreshChoicePressed($("mealChoices"), state.selectedMeal);
+      $("foodItems").value = e.items || "";
+      $("foodNote").value = e.notes || "";
+      $("foodWhen").value = localValueFromIso(e.timestamp);
+    } else if (kind === "bowels") {
+      state.selectedBowel = e.category || "";
+      refreshChoicePressed($("bowelChoices"), state.selectedBowel);
+      $("bowelOther").value = e.other_text || "";
+      $("bowelOtherWrap").classList.toggle("hidden", state.selectedBowel !== "other");
+      $("bowelNote").value = e.notes || "";
+      $("bowelWhen").value = localValueFromIso(e.timestamp);
+    } else if (kind === "moods") {
+      state.selectedMood = e.mood || "";
+      refreshChoicePressed($("moodChoices"), state.selectedMood);
+      $("moodOther").value = e.other_text || "";
+      $("moodOtherWrap").classList.toggle("hidden", state.selectedMood !== "other");
+      var lv = Number(e.stress_level);
+      state.selectedStress = (lv >= 1 && lv <= 5) ? lv : 3;
+      refreshStress();
+      $("moodNote").value = e.notes || "";
+      $("moodWhen").value = localValueFromIso(e.timestamp);
+    } else if (kind === "waters") {
+      state.edit = null;
+      setWaterDate(e.date);
+      try { window.scrollTo(0, 0); } catch (err) {}
+      return true;
+    } else if (kind === "sleeps") {
+      setSleepDate(e.date);
+    }
+    setEditUi(kind, true, e);
+    if (kind === "sleeps") scrollToSection($("sleepSection"));
+    else { try { window.scrollTo(0, 0); } catch (err) {} }
+    return true;
+  }
+
+  function cancelEdit() {
+    clearEdit(true);
+    showTab("home");
+  }
+
+  function refreshStress() {
+    var btns = $("stressRow").querySelectorAll(".stress-btn");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-level") === String(state.selectedStress) ? "true" : "false");
+    }
+  }
+
+  /* ---------- quick bloating sheet: many timed entries a day, today only ---------- */
+  function blTimeValue(ts) {
+    var d = parseIso(ts) || nowDate();
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  }
+
+  function bloatLevelClass(lv) { return lv <= 1 ? "lv-g" : lv <= 3 ? "lv-y" : "lv-r"; }
+
+  /* what saving at this time would do: which meal it joins, and whether it replaces / loses to another entry */
+  function bloatPlan(timeHm, excludeId) {
+    var day = todayKey();
+    var m = /^(\d{1,2}):(\d{2})$/.exec(timeHm || "");
+    var ts = (m && Number(m[1]) < 24 && Number(m[2]) < 60) ? isoAt(day, Number(m[1]), Number(m[2])) : nowIso();
+    var ms = tsMs(ts);
+    var a = bloatAssign(day);
+    var meal = mealForTime(a.meals, ms);
+    var plan = { ts: ts, meal: meal, label: meal ? mealRefLabel(meal, a.meals) : "餐前", replace: null, later: null };
+    if (!meal) return plan;
+    a.items.forEach(function (it) {
+      if (it.superseded || it.meal !== meal || (excludeId && it.e.id === excludeId)) return;
+      if (tsMs(it.e.timestamp) > ms) plan.later = it.e; else plan.replace = it.e;
+    });
+    return plan;
+  }
+
+  function updateBloatNote() {
+    var box = $("blNote");
+    if (!box) return;
+    var ed = state.blEditId ? findEntry("bloats", state.blEditId) : null;
+    var hm = $("blTime") ? $("blTime").value : "";
+    var p = bloatPlan(hm, ed ? ed.id : "");
+    var h = p.meal ? "<span class=\"bl-where\">歸到：" + escapeHtml(p.label) + "</span>"
+                   : "<span class=\"bl-where\">餐前</span>（還沒有餐點，會單獨保留）";
+    if (p.replace) h += "<span class=\"bl-warn\">會取代 " + escapeHtml(fmtTime(p.replace.timestamp)) + " 的紀錄</span>";
+    else if (p.later) h += "<span class=\"bl-warn bad\">這餐已有較晚的 " + escapeHtml(fmtTime(p.later.timestamp)) + " 紀錄，這筆不會保留</span>";
+    box.innerHTML = h;
+  }
+
+  function renderBloatSheet() {
+    var sheet = $("blSheet");
+    if (!sheet) return;
+    var key = todayKey();
+    var items = bloatAssign(key).items;
+    var ed = state.blEditId ? findEntry("bloats", state.blEditId) : null;
+    if (!ed) state.blEditId = "";
+    $("blList").innerHTML = items.length ? items.map(function (it) {
+      var e = it.e;
+      var id = escapeHtml(e.id || "");
+      var lv = Math.round(Number(e.level));
+      return "<div class=\"bl-entry tap " + bloatLevelClass(lv) + (ed && ed.id === e.id ? " is-edit" : "") +
+        "\" role=\"button\" tabindex=\"0\" data-bl-edit=\"" + id + "\" aria-label=\"修改這筆脹氣\">" +
+        "<span class=\"bl-t\">" + escapeHtml(fmtTime(e.timestamp)) + "</span>" +
+        "<span class=\"bl-l\">脹氣 " + lv + "<span class=\"meal-tag\">" + escapeHtml(it.label) + "</span></span>" +
+        "<button type=\"button\" class=\"del-btn x-btn\" data-kind=\"bloats\" data-id=\"" + id + "\" aria-label=\"刪除\">&times;</button>" +
+        "</div>";
+    }).join("") : "<div class=\"bl-empty\">今天還沒有脹氣紀錄</div>";
+    var cur = ed ? Math.round(Number(ed.level)) : -1;
+    var btns = $("blRow").querySelectorAll(".stress-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-level") === String(cur) ? "true" : "false");
+    }
+    $("blHeading").textContent = ed ? "修改脹氣" : "記錄脹氣";
+    var bar = $("blEditBar");
+    bar.textContent = ed ? "✎ 正在修改 " + fmtTime(ed.timestamp) + " 的脹氣 " + Math.round(Number(ed.level)) + "，點下方指數就會更新" : "";
+    bar.classList.toggle("hidden", !ed);
+    $("blEditCancel").classList.toggle("hidden", !ed);
+    $("blNow").classList.toggle("hidden", !!ed);
+    updateBloatNote();
+  }
+
+  function openBloatSheet(editId) {
+    var ed = typeof editId === "string" && editId ? findEntry("bloats", editId) : null;
+    if (ed && ed.date !== todayKey()) ed = null;
+    state.blEditId = ed ? ed.id : "";
+    state.blTimeTouched = !!ed;
+    $("blTime").value = blTimeValue(ed ? ed.timestamp : nowIso());
+    renderBloatSheet();
+    $("blBack").classList.remove("hidden");
+    $("blSheet").classList.remove("hidden");
+    return true;
+  }
+
+  function closeBloatSheet() {
+    state.blEditId = "";
+    state.blTimeTouched = false;
+    $("blBack").classList.add("hidden");
+    $("blSheet").classList.add("hidden");
+  }
+
+  function pickBloatEdit(id) {
+    var ed = findEntry("bloats", id);
+    if (!ed) return;
+    state.blEditId = id;
+    state.blTimeTouched = true;
+    $("blTime").value = blTimeValue(ed.timestamp);
+    renderBloatSheet();
+  }
+
+  /* each tap on a level saves one entry (or updates the entry being edited); it joins the latest earlier meal
+     and replaces that meal's older entry (the older one is deleted) */
+  function saveQuickBloat(level, timeHm) {
+    level = Math.round(Number(level));
+    if (!(level >= 0 && level <= 5)) return null;
+    var ed = state.blEditId ? findEntry("bloats", state.blEditId) : null;
+    var day = ed && isDateKey(ed.date) ? ed.date : todayKey();
+    var hm = typeof timeHm === "string" ? timeHm : ((ed || state.blTimeTouched) ? ($("blTime").value || "") : "");
+    var m = /^(\d{1,2}):(\d{2})$/.exec(hm);
+    var ts = (m && Number(m[1]) < 24 && Number(m[2]) < 60) ? isoAt(day, Number(m[1]), Number(m[2])) : (ed ? ed.timestamp : nowIso());
+    var rec;
+    if (ed) {
+      rec = Object.assign({}, ed, { level: level, timestamp: ts, date: day, edited_at: nowIso() });
+      state.data.bloats = state.data.bloats.map(function (e) { return e.id === ed.id ? rec : e; });
+    } else {
+      rec = { id: newId(), date: day, level: level, timestamp: ts };
+      state.data.bloats.push(rec);
+    }
+    var removed = reconcileBloatsDay(state.data, day);
+    var kept = removed.indexOf(rec) < 0;
+    var others = removed.filter(function (e) { return e !== rec; });
+    state.blEditId = "";
+    state.blTimeTouched = false;
+    saveStore();
+    renderAll();
+    closeBloatSheet();
+    var msg = (ed ? "已更新脹氣 " : "已記錄脹氣 ") + level + "（" + fmtTime(ts) + "）";
+    if (!kept) msg = "這餐已有較晚的脹氣紀錄，這筆（" + fmtTime(ts) + "）沒有保留";
+    else if (others.length) msg += "，已取代 " + others.map(function (e) { return fmtTime(e.timestamp); }).join("、") + " 的紀錄";
+    toast(msg);
+    return kept ? rec : null;
+  }
+
+  /* ---------- home quick sheets: 飲食 / 水分 / 排便 / 心情 / 睡眠 ---------- */
+  function qsOpen() { return !!(state.qs && !$("qsSheet").classList.contains("hidden")); }
+
+  function qsTimeValue() { return blTimeValue(nowIso()); }
+
+  function qsTs() {
+    var v = ($("qsTime") && $("qsTime").value) || "";
+    var m = /^(\d{1,2}):(\d{2})$/.exec(v);
+    if (m && Number(m[1]) < 24 && Number(m[2]) < 60) return isoAt(todayKey(), Number(m[1]), Number(m[2]));
+    return nowIso();
+  }
+
+  function qsMealForHour(h) { return h < 10 ? "breakfast" : h < 15 ? "lunch" : h < 21 ? "dinner" : "snack"; }
+
+  function qsChoices(list, cur, act, cols) {
+    return "<div class=\"choice-grid qs-g" + cols + "\">" + list.map(function (x) {
+      return "<button type=\"button\" class=\"choice " + (x.cls || "") + "\" data-qs=\"" + act + "\" data-code=\"" + x.code +
+        "\" aria-pressed=\"" + (cur === x.code ? "true" : "false") + "\">" + escapeHtml(x.zh) + "</button>";
+    }).join("") + "</div>";
+  }
+
+  function qsTimeRow() {
+    return "<div class=\"bl-time\"><label for=\"qsTime\">時間</label><input type=\"time\" id=\"qsTime\" value=\"" + qsTimeValue() +
+      "\"><button type=\"button\" class=\"btn ghost\" data-qs=\"now\">現在</button></div>";
+  }
+
+  function qsActions(saveText) {
+    return "<div class=\"qs-actions\"><button type=\"button\" class=\"btn ghost\" data-qs=\"close\">關閉</button>" +
+      "<button type=\"button\" class=\"btn\" data-qs=\"save\">" + saveText + "</button></div>";
+  }
+
+  function qsFullLink(tab, text) {
+    return "<button type=\"button\" class=\"qs-full\" data-qs-full=\"" + tab + "\">" + text + " ›</button>";
+  }
+
+  function qsSleepList() { return SLEEPS.map(function (x) { return { code: x.code, zh: x.zh }; }); }
+
+  function qsBowelList() {
+    return ["loose_watery", "normal", "hard"].map(function (c) { return findBowel(c); });
+  }
+
+  function openQuickSheet(kind) {
+    var q = state.qs = { kind: kind };
+    var h = "<div class=\"bf-grab\"></div>";
+    if (kind === "food") {
+      q.meal = qsMealForHour(nowDate().getHours());
+      h += "<h2>記錄飲食</h2>" +
+        "<span class=\"qs-lbl\">餐別</span>" + qsChoices(MEALS, q.meal, "meal", 4) + qsTimeRow() +
+        "<label class=\"qs-lbl\" for=\"qsItems\">內容</label>" +
+        "<textarea id=\"qsItems\" rows=\"3\" placeholder=\"例如：白飯、雞腿、青菜\"></textarea>" +
+        qsActions("儲存") + qsFullLink("food", "要填備註或補登？開完整表單");
+    } else if (kind === "water") {
+      h += "<h2>記錄水分</h2><div class=\"water-box\"><div class=\"water-num\" id=\"qsWaterNum\"></div>" +
+        "<div class=\"water-bar\"><i id=\"qsWaterFill\"></i></div></div>" +
+        "<div class=\"water-step\"><button type=\"button\" class=\"btn ghost\" id=\"qsWMinus\" data-qs=\"w-minus\">－ " + WATER_STEP + "</button>" +
+        "<button type=\"button\" class=\"btn\" data-qs=\"w-plus\">＋ " + WATER_STEP + "</button></div>" +
+        "<div class=\"qs-actions\" style=\"grid-template-columns:1fr\"><button type=\"button\" class=\"btn ghost\" data-qs=\"close\">完成</button></div>" +
+        qsFullLink("water", "輸入總量或補其他天？開完整頁面");
+    } else if (kind === "bowel") {
+      q.bowel = "";
+      h += "<h2>記錄排便</h2>" + qsChoices(qsBowelList(), "", "bowel", 3) + qsTimeRow() +
+        qsActions("儲存") + qsFullLink("bowel", "要選「其他」或寫備註？開完整頁面");
+    } else if (kind === "mood") {
+      var idx = findMoodIndexForDay(todayKey());
+      var cur = idx >= 0 ? state.data.moods[idx] : null;
+      q.mood = cur && (cur.mood === "busy" || cur.mood === "leisure") ? cur.mood : "";
+      var sl = cur ? Math.round(Number(cur.stress_level)) : 0;
+      q.stress = sl >= 1 && sl <= 5 ? sl : 3;
+      h += "<h2>記錄心情</h2><span class=\"qs-lbl\">今天的狀態</span>" +
+        qsChoices([{ code: "leisure", zh: "悠閒" }, { code: "busy", zh: "忙碌" }], q.mood, "mood", 2) +
+        "<span class=\"qs-lbl\">壓力</span><div class=\"stress-row\">" +
+        [1, 2, 3, 4, 5].map(function (n) {
+          return "<button type=\"button\" class=\"stress-btn\" data-qs=\"stress\" data-level=\"" + n + "\" aria-pressed=\"" + (q.stress === n) + "\">" + n + "</button>";
+        }).join("") + "</div><div class=\"scale-row\"><span>1 壓力最小</span><span>5 壓力最大</span></div>" +
+        qsActions("儲存") + qsFullLink("mood", "要寫備註？開完整頁面");
+    } else if (kind === "sleep") {
+      var sd = entryForDate("sleeps", todayKey());
+      h += "<h2>記錄睡眠</h2><p class=\"lead\">點一下就會記成今天的睡眠。</p>" +
+        qsChoices(qsSleepList(), sd ? sd.level : "", "sleep", 3) +
+        "<div class=\"scale-row\"><span>起床會累</span><span>自然醒、精神飽滿</span></div>" +
+        "<div class=\"qs-actions\" style=\"grid-template-columns:1fr\"><button type=\"button\" class=\"btn ghost\" data-qs=\"close\">關閉</button></div>" +
+        qsFullLink("sleep", "要補登其他天？開完整頁面");
+    } else {
+      state.qs = null;
+      return false;
+    }
+    $("qsSheet").innerHTML = h;
+    $("qsBack").classList.remove("hidden");
+    $("qsSheet").classList.remove("hidden");
+    refreshQuickWater();
+    return true;
+  }
+
+  function closeQuickSheet() {
+    state.qs = null;
+    $("qsBack").classList.add("hidden");
+    $("qsSheet").classList.add("hidden");
+  }
+
+  function refreshQuickWater() {
+    if (!qsOpen() || state.qs.kind !== "water") return;
+    var w = entryForDate("waters", todayKey());
+    var ml = w ? waterMl(w) : 0;
+    $("qsWaterNum").innerHTML = "💧 " + ml + " <small>/ " + WATER_TARGET + " ml</small>";
+    $("qsWaterFill").style.width = Math.min(100, Math.round(ml / WATER_TARGET * 100)) + "%";
+    $("qsWMinus").disabled = ml <= 0;
+  }
+
+  function qsPress(act, attr, val) {
+    var btns = $("qsSheet").querySelectorAll("[data-qs=\"" + act + "\"]");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", btns[i].getAttribute(attr) === String(val) ? "true" : "false");
+    }
+  }
+
+  function qsWaterStep(delta) {
+    var day = todayKey();
+    var w = entryForDate("waters", day);
+    var cur = w ? waterMl(w) : 0;
+    var next = clampWater(cur + delta);
+    if (next === cur) return null;
+    return saveWaterAmount(day, next);
+  }
+
+  function saveQuickSheet() {
+    var q = state.qs;
+    if (!q) return null;
+    var rec = null;
+    if (q.kind === "food") {
+      var items = ($("qsItems").value || "").trim();
+      if (!items) { toast("請先填吃了什麼"); return null; }
+      rec = addEntry("foods", { meal_type: q.meal, items: items, notes: "", timestamp: qsTs() });
+      closeQuickSheet();
+      toast("已儲存" + mealLabel(q.meal) + "紀錄");
+    } else if (q.kind === "bowel") {
+      if (!q.bowel) { toast("請先選排便狀況"); return null; }
+      rec = addEntry("bowels", { category: q.bowel, other_text: "", notes: "", timestamp: qsTs() });
+      closeQuickSheet();
+      toast("已記錄排便：" + findBowel(q.bowel).zh);
+    } else if (q.kind === "mood") {
+      if (!q.mood) { toast("請先選悠閒或忙碌"); return null; }
+      var idx = findMoodIndexForDay(todayKey());
+      var prev = idx >= 0 ? state.data.moods[idx] : null;
+      var res = addMood({ mood: q.mood, other_text: "", notes: prev && prev.notes ? prev.notes : "", stress_level: q.stress, timestamp: nowIso() });
+      rec = res.entry;
+      closeQuickSheet();
+      toast(prev ? "已更新今天的心情" : "已儲存心情紀錄");
+    }
+    return rec;
+  }
+
+  function bindQuickSheet() {
+    document.querySelectorAll("[data-qs-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openQuickSheet(btn.getAttribute("data-qs-open")); });
+    });
+    $("qsBack").addEventListener("click", closeQuickSheet);
+    $("qsSheet").addEventListener("click", function (e) {
+      var full = e.target.closest("[data-qs-full]");
+      if (full) { var tab = full.getAttribute("data-qs-full"); closeQuickSheet(); showTab(tab); return; }
+      var b = e.target.closest("[data-qs]");
+      var q = state.qs;
+      if (!b || !q) return;
+      var act = b.getAttribute("data-qs");
+      var code = b.getAttribute("data-code");
+      if (act === "close") closeQuickSheet();
+      else if (act === "now") $("qsTime").value = qsTimeValue();
+      else if (act === "meal") { q.meal = code; qsPress("meal", "data-code", code); }
+      else if (act === "bowel") { q.bowel = code; qsPress("bowel", "data-code", code); }
+      else if (act === "mood") { q.mood = code; qsPress("mood", "data-code", code); }
+      else if (act === "stress") { q.stress = Number(b.getAttribute("data-level")); qsPress("stress", "data-level", q.stress); }
+      else if (act === "w-plus") qsWaterStep(WATER_STEP);
+      else if (act === "w-minus") qsWaterStep(-WATER_STEP);
+      else if (act === "sleep") { closeQuickSheet(); sleepQuick(code); }
+      else if (act === "save") saveQuickSheet();
+    });
+  }
+
+  /* ---------- water / sleep pages ---------- */
+  function clampWater(n) {
+    n = Math.round(Number(n) || 0);
+    if (n < 0) n = 0;
+    if (n > WATER_MAX) n = WATER_MAX;
+    return n;
+  }
+
+  function setWaterDate(day) {
+    if (!isDateKey(day)) day = todayKey();
+    $("waterDate").value = day;
+    var e = entryForDate("waters", day);
+    state.waterDraft = e ? waterMl(e) : 0;
+    renderWaterDraft();
+  }
+
+  function renderWaterDraft() {
+    var day = $("waterDate").value || todayKey();
+    var v = clampWater(state.waterDraft);
+    $("waterNum").textContent = String(v);
+    $("waterBarFill").style.width = Math.min(100, v / WATER_TARGET * 100) + "%";
+    if (document.activeElement !== $("waterInput")) $("waterInput").value = String(v);
+    var minus = $("waterMinus");
+    if (minus) minus.disabled = v <= 0;
+    var e = entryForDate("waters", day);
+    var hint = day >= todayKey()
+      ? "今天的水分會在今天結束（24:00）後才計入分數，現在只顯示進度。"
+      : "這天的水分分數：" + Math.round(Math.min(100, v / WATER_TARGET * 100)) + " 分。";
+    if (e) hint += "已儲存 " + waterMl(e) + " ml，按加減會立刻更新。";
+    else hint += "這天還沒記錄，按＋200 就會立刻儲存。";
+    $("waterHint").textContent = hint;
+  }
+
+  /* ---------- water periods: timestamped increments, prorated expected-so-far ---------- */
+  var WATER_PERIODS = [
+    { target: 400, from: 8, to: 12 },
+    { target: 800, from: 12, to: 18 },
+    { target: 800, from: 18, to: 22 }
+  ];
+
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+
+  function waterExpectedByHour(h) {
+    var sum = 0;
+    WATER_PERIODS.forEach(function (p) { sum += p.target * clamp01((h - p.from) / (p.to - p.from)); });
+    return sum;
+  }
+
+  /* newest increments come off first (－200 undoes the latest sip) */
+  function trimWaterLog(log, remove) {
+    log = log.slice();
+    while (remove > 0 && log.length) {
+      var last = Object.assign({}, log[log.length - 1]);
+      if (last.d <= remove) { remove -= last.d; log.pop(); }
+      else { last.d -= remove; remove = 0; log[log.length - 1] = last; }
+    }
+    return log;
+  }
+
+  /* the stored log, made to add up to the day's total (old days have totals only) */
+  function waterLogReconciled(rec) {
+    if (!rec) return [];
+    var total = waterMl(rec);
+    var log = [];
+    if (Array.isArray(rec.water_log)) {
+      rec.water_log.forEach(function (x) {
+        var d = Math.round(Number(x && x.d));
+        if (x && x.t && isFinite(d) && d > 0) log.push(x.legacy ? { t: x.t, d: d, legacy: true } : { t: x.t, d: d });
+      });
+    }
+    var sum = 0;
+    log.forEach(function (x) { sum += x.d; });
+    if (sum < total) log.unshift({ t: rec.last_increase_at || rec.timestamp || nowIso(), d: total - sum, legacy: true });
+    else if (sum > total) log = trimWaterLog(log, sum - total);
+    return log;
+  }
+
+  function waterPeriodOf(ts) {
+    var d = parseIso(ts);
+    if (!d) return 0;
+    var h = d.getHours();
+    return h < 12 ? 0 : h < 18 ? 1 : 2;
+  }
+
+  function waterStatusForDay(dayKey, data, at) {
+    var rec = entryForDate("waters", dayKey, data);
+    var log = waterLogReconciled(rec);
+    var intake = rec ? waterMl(rec) : 0;
+    var per = [0, 0, 0];
+    log.forEach(function (x) { per[waterPeriodOf(x.t)] += x.d; });
+    var n = at || nowDate();
+    var h = n.getHours() + n.getMinutes() / 60;
+    var exp = waterExpectedByHour(h);
+    var color, ratio = null;
+    if (intake >= WATER_TARGET) color = "green";
+    else if (intake <= 0 && h < 10) color = "gray";
+    else if (exp <= 0) color = intake > 0 ? "green" : "gray";
+    else {
+      ratio = intake / exp;
+      color = ratio < 0.5 ? "red" : ratio <= 0.75 ? "yellow" : "green";
+    }
+    return { color: color, intake: intake, expected: Math.round(exp), ratio: ratio, periods: per, log: log };
+  }
+
+  function saveWaterAmount(day, ml, opts) {
+    opts = opts || {};
+    if (!isDateKey(day)) return null;
+    ml = clampWater(ml);
+    var existing = entryForDate("waters", day);
+    if (!existing && ml === 0 && !opts.force) return null;
+    var prev = existing ? waterMl(existing) : 0;
+    var fields = { ml: ml };
+    if (ml > prev) fields.last_increase_at = nowIso();
+    if (day === todayKey() && !opts.backfill) {
+      var log = waterLogReconciled(existing);
+      if (ml > prev) log.push({ t: nowIso(), d: ml - prev });
+      else if (ml < prev) log = trimWaterLog(log, prev - ml);
+      fields.water_log = log;
+    }
+    var rec = upsertDaily("waters", day, fields, { edit: opts.edit != null ? opts.edit : !!existing, backfill: opts.backfill });
+    if (!opts.skipStore) saveStore();
+    if (!opts.skipRender) renderAll();
+    return rec;
+  }
+
+  function lastWaterIncreaseAt(dayKey, data) {
+    var w = entryForDate("waters", dayKey, data);
+    if (!w) return null;
+    var ts = w.last_increase_at || w.timestamp;
+    if (!ts) return null;
+    var d = parseIso(ts);
+    return d || null;
+  }
+
+  function waterReminderState() {
+    var n = nowDate();
+    var day = todayKey();
+    var w = entryForDate("waters", day);
+    var ml = w ? waterMl(w) : 0;
+    if (ml >= WATER_TARGET) return { show: false, reason: "goal", ml: ml };
+    var h = n.getHours();
+    if (h >= 22 || h < 8) return { show: false, reason: "quiet", ml: ml };
+    var last = lastWaterIncreaseAt(day);
+    if (!last) last = new Date(n.getFullYear(), n.getMonth(), n.getDate(), 8, 0, 0);
+    if (n.getTime() - last.getTime() < 2 * 60 * 60 * 1000) return { show: false, reason: "recent", ml: ml, last: last };
+    return { show: true, reason: w ? "stale" : "none", ml: ml, last: last };
+  }
+
+  /* ---------- reminders: mood (23:00) / water / sleep (12:00) / 補登, one slot ---------- */
+  function reminderItems() {
+    var n = nowDate();
+    var h = n.getHours();
+    var key = todayKey();
+    var items = [];
+    if (h >= 23 && !todayEntriesOf("moods", key).length) items.push({ k: "mood" });
+    var wr = waterReminderState();
+    if (wr.show) items.push({ k: "water", reason: wr.reason });
+    if (h >= 12 && !entryForDate("sleeps", key)) items.push({ k: "sleep" });
+    var st = hasEarlierRecords() ? backfillStatus() : null;
+    if (st && st.missing.length && !state.bfOpen) items.push({ k: "bf", st: st });
+    return items;
+  }
+
+  function reminderParts(it) {
+    if (it.k === "mood") {
+      return { text: "🙂 今天還沒記心情", btn: "<button type=\"button\" class=\"rm-btn\" data-rm=\"mood\">去記錄</button>" };
+    }
+    if (it.k === "water") {
+      return {
+        text: it.reason === "none" ? "💧 今天還沒記喝水" : "💧 超過 2 小時沒喝水了",
+        btn: "<button type=\"button\" class=\"rm-btn\" data-rm=\"sip\" aria-label=\"記錄飲水 200 毫升\">+200</button>"
+      };
+    }
+    if (it.k === "sleep") {
+      return {
+        text: "😴 今天還沒記睡眠",
+        btn: "<span class=\"rm-seg\">" + SLEEPS.map(function (x) {
+          return "<button type=\"button\" class=\"rm-btn\" data-rm=\"sleep\" data-lv=\"" + x.code + "\">" + x.zh + "</button>";
+        }).join("") + "</span>"
+      };
+    }
+    return {
+      text: "📋 昨天（" + dayLabelShort(it.st.day) + "）還有 " + it.st.missing.length + " 項沒記",
+      sub: it.st.missing.map(function (k) { return BF_LABEL[k]; }).join("、"),
+      btn: "<button type=\"button\" class=\"rm-btn\" data-bf-open=\"1\">補登</button>"
+    };
+  }
+
+  function renderReminders() {
+    var el = $("rmPanel");
+    if (!el) return;
+    var items = reminderItems();
+    var html = "";
+    if (items.length === 1) {
+      var p = reminderParts(items[0]);
+      html = "<div class=\"rm-one k-" + items[0].k + "\" role=\"status\"><div class=\"t\">" + escapeHtml(p.text) +
+        (p.sub ? "<small>" + escapeHtml(p.sub) + "</small>" : "") + "</div>" + p.btn + "</div>";
+    } else if (items.length > 1) {
+      html = "<div class=\"rm-card\" role=\"status\"><div class=\"rm-head\">提醒 <b>" + items.length + "</b></div>" +
+        items.map(function (it) {
+          var q = reminderParts(it);
+          return "<div class=\"rm-row k-" + it.k + "\"><div class=\"t\"><span class=\"l\">" + escapeHtml(q.text) + "</span>" +
+            (q.sub ? "<small>" + escapeHtml(q.sub) + "</small>" : "") + "</div>" + q.btn + "</div>";
+        }).join("") + "</div>";
+    }
+    if (el.getAttribute("data-html") !== html) {
+      el.innerHTML = html;
+      el.setAttribute("data-html", html);
+    }
+    el.setAttribute("data-count", String(items.length));
+  }
+
+  /* time moves on: re-colour the halves and re-check the reminders */
+  function renderWaterReminder() {
+    updateHomeButtons();
+    renderReminders();
+  }
+  function renderBackfillBanner() { renderReminders(); }
+
+  function sleepQuick(level) {
+    var f = findSleep(level);
+    if (!f) return null;
+    var rec = upsertDaily("sleeps", todayKey(), { level: level }, {});
+    saveStore();
+    renderAll();
+    toast("已記錄今天的睡眠：" + f.zh);
+    return rec;
+  }
+
+  function sipWater200() {
+    var day = todayKey();
+    var w = entryForDate("waters", day);
+    var next = clampWater((w ? waterMl(w) : 0) + WATER_STEP);
+    var rec = saveWaterAmount(day, next);
+    if (rec) toast("已記錄 +200，今天 " + next + " ml");
+    return rec;
+  }
+
+  function saveWaterNow(opts) {
+    opts = opts || {};
+    var day = $("waterDate").value;
+    if (!isDateKey(day)) {
+      if (!opts.silent) toast("請先選日期");
+      return null;
+    }
+    var ml = clampWater(state.waterDraft);
+    state.waterDraft = ml;
+    var existing = entryForDate("waters", day);
+    if (!existing && ml === 0 && !opts.force) {
+      renderWaterDraft();
+      return null;
+    }
+    var rec = saveWaterAmount(day, ml, { edit: !!existing });
+    renderWaterDraft();
+    if (!opts.silent) {
+      toast((day === todayKey() ? "已儲存今天的水分 " : "已儲存 " + dayLabelShort(day) + " 的水分 ") + ml + " ml");
+    }
+    return rec;
+  }
+
+  function stepWater(delta) {
+    var next = clampWater(state.waterDraft + delta);
+    if (next === state.waterDraft && next === 0) {
+      renderWaterDraft();
+      return null;
+    }
+    state.waterDraft = next;
+    return saveWaterNow();
+  }
+
+  function setSleepDate(day) {
+    if (!isDateKey(day)) day = todayKey();
+    $("sleepDate").value = day;
+    var e = entryForDate("sleeps", day);
+    state.selectedSleep = e ? (e.level || "") : "";
+    refreshChoicePressed($("sleepChoices"), state.selectedSleep);
+    $("sleepHint").textContent = e ? "這天已記錄：" + sleepText(e) + "。再儲存會更新。" : "這天還沒記錄。";
+  }
+
+  /* ---------- backfill ---------- */
+  function yesterdayKey() { return dayKeyOffset(-1); }
+
+  function dayLabelShort(key) {
+    var m = String(key || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return key || "";
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 12);
+    return Number(m[2]) + "/" + Number(m[3]) + " 週" + "日一二三四五六"[d.getDay()];
+  }
+
+  function isoAt(dayKey, h, mi) {
+    var m = String(dayKey).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), h, mi, 0);
+    return toIsoWithOffset(d);
+  }
+
+  function hasEarlierRecords() {
+    var t = todayKey();
+    var kinds = ["foods", "bowels", "moods", "faqs", "waters", "sleeps"];
+    for (var i = 0; i < kinds.length; i++) {
+      var list = state.data[kinds[i]] || [];
+      for (var j = 0; j < list.length; j++) {
+        var k = entryDayKey(kinds[i], list[j]);
+        if (k && k < t) return true;
+      }
+    }
+    return false;
+  }
+
+  function backfillStatus(day) {
+    day = day || yesterdayKey();
+    var foods = todayEntriesOf("foods", day);
+    var moods = todayEntriesOf("moods", day);
+    var st = {
+      day: day,
+      foodCount: foods.length,
+      water: entryForDate("waters", day),
+      sleep: entryForDate("sleeps", day),
+      mood: moods.length ? moods[moods.length - 1] : null,
+      missing: []
+    };
+    if (!st.foodCount && !isSkipped(day, "food")) st.missing.push("food");
+    if (!st.water && !isSkipped(day, "water")) st.missing.push("water");
+    if (!st.sleep && !isSkipped(day, "sleep")) st.missing.push("sleep");
+    if (!st.mood && !isSkipped(day, "mood")) st.missing.push("mood");
+    return st;
+  }
+
+  function maybeShowBackfill() {
+    var t = todayKey();
+    if (state.bfOpen || state.bfShownFor === t) return;
+    if (!hasEarlierRecords()) return;
+    if (state.data.meta && state.data.meta.backfill_later === t) return;
+    var st = backfillStatus();
+    if (!st.missing.length) return;
+    state.bfShownFor = t;
+    openBackfill();
+  }
+
+  function openBackfill() {
+    var st = backfillStatus();
+    if (!st.missing.length) { toast("昨天的項目都記好了"); renderBackfillBanner(); return false; }
+    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {} };
+    state.bfOpen = true;
+    renderBackfillSheet();
+    $("bfBack").classList.remove("hidden");
+    $("bfSheet").classList.remove("hidden");
+    renderBackfillBanner();
+    return true;
+  }
+
+  function closeBackfill() {
+    state.bfOpen = false;
+    $("bfBack").classList.add("hidden");
+    $("bfSheet").classList.add("hidden");
+    renderBackfillBanner();
+  }
+
+  function bfRowHead(icon, title, item, skipped) {
+    return "<div class=\"hd\"><span>" + icon + " " + escapeHtml(title) + "</span>" +
+      "<button type=\"button\" class=\"skip\" data-bf=\"skip\" data-item=\"" + item + "\">" + (skipped ? "取消略過" : "略過") + "</button></div>";
+  }
+
+  function renderBackfillSheet() {
+    var bf = state.bf;
+    if (!bf) return;
+    var st = backfillStatus(bf.day);
+    var need = {};
+    st.missing.forEach(function (k) { need[k] = true; });
+    BF_ITEMS.forEach(function (k) { if (bf.skip[k]) need[k] = true; });
+    var h = "<div class=\"bf-grab\"></div><h2>補登昨天（" + escapeHtml(dayLabelShort(bf.day)) + "）</h2>" +
+      "<p class=\"hint\">只補昨天，沒記的才會出現；已記的不會重問。</p>";
+    // food
+    if (need.food) {
+      var sk = !!bf.skip.food;
+      h += "<div class=\"bf-row" + (sk ? " skipped" : "") + "\">" + bfRowHead("🍱", "飲食", "food", sk) +
+        "<div class=\"bf-body\"><p class=\"hint\" style=\"margin:0 0 8px\">昨天沒有飲食紀錄。</p>" +
+        "<button type=\"button\" class=\"btn ghost\" data-bf=\"go-food\">去補登飲食</button></div></div>";
+    } else {
+      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>🍱 飲食</span><span>✓ 已記 " + st.foodCount + " 筆</span></div></div>";
+    }
+    // water: keep the stepper after auto-save so the amount can still be adjusted
+    if (need.water || ((bf.waterSaved || bf.waterTouched) && !bf.skip.water)) {
+      var skw = !!bf.skip.water;
+      h += "<div class=\"bf-row" + (skw ? " skipped" : "") + "\">" + bfRowHead("💧", "水分（2000 ml 滿分，按一次即存）", "water", skw) +
+        "<div class=\"bf-body\"><div class=\"water-num\" style=\"font-size:1.25rem\">" + clampWater(bf.water) + " <small>/ 2000 ml</small></div>" +
+        "<div class=\"water-step\" style=\"margin-top:8px\"><button type=\"button\" class=\"btn ghost\" data-bf=\"water-minus\">－ 200</button>" +
+        "<button type=\"button\" class=\"btn\" data-bf=\"water-plus\">＋ 200</button></div>" +
+        "<input type=\"number\" class=\"num-input\" style=\"margin-top:8px\" data-bf=\"water-input\" inputmode=\"numeric\" min=\"0\" step=\"50\" aria-label=\"昨天喝水總量\" placeholder=\"或直接輸入總量（ml）\"" +
+        (bf.waterTouched ? " value=\"" + clampWater(bf.water) + "\"" : "") + "></div></div>";
+    } else {
+      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>💧 水分</span><span>✓ " + (st.water ? waterMl(st.water) + " ml" : "已略過") + "</span></div></div>";
+    }
+    // sleep
+    if (need.sleep) {
+      var sks = !!bf.skip.sleep;
+      h += "<div class=\"bf-row" + (sks ? " skipped" : "") + "\">" + bfRowHead("😴", "睡眠", "sleep", sks) +
+        "<div class=\"bf-body\"><div class=\"choice-grid three\">" + SLEEPS.map(function (x) {
+          return "<button type=\"button\" class=\"choice\" data-bf=\"sleep\" data-code=\"" + x.code + "\" aria-pressed=\"" + (bf.sleep === x.code) + "\">" + x.zh + "</button>";
+        }).join("") + "</div></div></div>";
+    } else {
+      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>😴 睡眠</span><span>✓ " + (st.sleep ? escapeHtml(sleepText(st.sleep)) : "已略過") + "</span></div></div>";
+    }
+    // mood
+    if (need.mood) {
+      var skm = !!bf.skip.mood;
+      h += "<div class=\"bf-row" + (skm ? " skipped" : "") + "\">" + bfRowHead("🙂", "心情", "mood", skm) +
+        "<div class=\"bf-body\"><div class=\"choice-grid\">" + MOODS.map(function (x) {
+          return "<button type=\"button\" class=\"choice\" data-bf=\"mood\" data-code=\"" + x.code + "\" aria-pressed=\"" + (bf.mood === x.code) + "\">" + x.zh + "</button>";
+        }).join("") + "</div><p class=\"sub\">壓力 1-5</p><div class=\"stress-row\">" + [1, 2, 3, 4, 5].map(function (n) {
+          return "<button type=\"button\" class=\"stress-btn\" data-bf=\"stress\" data-level=\"" + n + "\" aria-pressed=\"" + (bf.stress === n) + "\">" + n + "</button>";
+        }).join("") + "</div></div></div>";
+    } else {
+      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>🙂 心情</span><span>✓ " + (st.mood ? escapeHtml(moodTypeText(st.mood) || "已記錄") : "已略過") + "</span></div></div>";
+    }
+    h += "<button type=\"button\" class=\"btn\" data-bf=\"save\">儲存補登</button>" +
+      "<button type=\"button\" class=\"btn ghost\" data-bf=\"later\">稍後再說</button>" +
+      "<p class=\"hint tight\" style=\"text-align:center\">補登的紀錄會標「補登」；按「略過」的項目這天不計分，也不會再問。</p>";
+    $("bfSheet").innerHTML = h;
+  }
+
+  function saveBackfill() {
+    var bf = state.bf;
+    if (!bf) return false;
+    var day = bf.day;
+    var st = backfillStatus(day);
+    var missing = {};
+    st.missing.forEach(function (k) { missing[k] = true; });
+    if (!bf.skip.mood && bf.stress && !bf.mood && missing.mood) { toast("請選悠閒或忙碌"); return false; }
+    var did = 0;
+    BF_ITEMS.forEach(function (k) { if (bf.skip[k]) { addSkip(day, k); did++; } });
+    var now = nowIso();
+    if (bf.waterSaved) did++;
+    else if (!bf.skip.water && missing.water && bf.waterTouched) { upsertDaily("waters", day, { ml: clampWater(bf.water) }, { backfill: true }); did++; }
+    if (!bf.skip.sleep && missing.sleep && bf.sleep) { upsertDaily("sleeps", day, { level: bf.sleep }, { backfill: true }); did++; }
+    if (!bf.skip.mood && missing.mood && bf.mood) {
+      var me = { mood: bf.mood, other_text: "", notes: "", timestamp: isoAt(day, 21, 0), backfill: true, backfilled_at: now };
+      if (bf.stress) me.stress_level = bf.stress;
+      upsertMood(me);
+      removeSkip(day, "mood");
+      did++;
+    }
+    if (!did) { toast("還沒有填任何項目，可以填寫或按略過"); return false; }
+    saveStore();
+    closeBackfill();
+    renderAll();
+    toast("已補登昨天的紀錄");
+    return true;
+  }
+
+  function backfillLater() {
+    if (!state.data.meta) state.data.meta = {};
+    state.data.meta.backfill_later = todayKey();
+    saveStore();
+    closeBackfill();
+  }
+
+  function onBackfillClick(e) {
+    var t = e.target.closest("[data-bf]");
+    if (!t || !state.bf) return;
+    var act = t.getAttribute("data-bf");
+    var bf = state.bf;
+    if (act === "water-input") return;
+    if (act === "skip") { var it = t.getAttribute("data-item"); bf.skip[it] = !bf.skip[it]; }
+    else if (act === "water-minus") { adjustBackfillWater(-WATER_STEP); }
+    else if (act === "water-plus") { adjustBackfillWater(WATER_STEP); }
+    else if (act === "sleep") bf.sleep = t.getAttribute("data-code");
+    else if (act === "mood") bf.mood = t.getAttribute("data-code");
+    else if (act === "stress") bf.stress = Number(t.getAttribute("data-level"));
+    else if (act === "save") { saveBackfill(); return; }
+    else if (act === "later") { backfillLater(); return; }
+    else if (act === "go-food") {
+      var foodDay = bf.day;
+      backfillLater();
+      state.backfillFoodDay = foodDay;
+      showTab("food");
+      $("foodWhen").value = toDateTimeLocalValue(parseIso(isoAt(foodDay, 12, 0)));
+      toast("請填昨天的飲食，日期已設為昨天");
+      return;
+    } else return;
+    renderBackfillSheet();
+  }
+
+  function saveBackfillWater() {
+    var bf = state.bf;
+    if (!bf || bf.skip.water) return;
+    saveWaterAmount(bf.day, clampWater(bf.water), { backfill: true, skipRender: true });
+    bf.waterSaved = true;
+  }
+
+  function adjustBackfillWater(delta) {
+    var bf = state.bf;
+    if (!bf) return;
+    var next = clampWater(bf.water + delta);
+    if (next === bf.water && next === 0 && !bf.waterSaved) return;
+    bf.water = next;
+    bf.waterTouched = true;
+    saveBackfillWater();
   }
 
   function setupStaticUI() {
@@ -2970,11 +4923,66 @@ textarea { min-height: 88px; resize: vertical; }
       })(i);
     }
 
+    var blRow = $("blRow");
+    blRow.innerHTML = "";
+    for (var bl = 0; bl <= 5; bl++) {
+      (function (level) {
+        var q = document.createElement("button");
+        q.type = "button";
+        q.className = "stress-btn";
+        q.setAttribute("data-level", String(level));
+        q.setAttribute("aria-pressed", "false");
+        q.setAttribute("aria-label", "脹氣指數 " + level);
+        q.textContent = String(level);
+        q.addEventListener("click", function () { saveQuickBloat(level); });
+        blRow.appendChild(q);
+      })(bl);
+    }
+    $("blBack").addEventListener("click", closeBloatSheet);
+    $("blCancel").addEventListener("click", closeBloatSheet);
+    $("blEditCancel").addEventListener("click", function () {
+      state.blEditId = "";
+      state.blTimeTouched = false;
+      $("blTime").value = blTimeValue(nowIso());
+      renderBloatSheet();
+    });
+    $("blNow").addEventListener("click", function () { $("blTime").value = blTimeValue(nowIso()); state.blTimeTouched = false; updateBloatNote(); });
+    $("blTime").addEventListener("input", function () { state.blTimeTouched = true; updateBloatNote(); });
+    bindQuickSheet();
+    $("blSheet").addEventListener("click", function (e) {
+      if (e.target.closest(".del-btn")) return;
+      var row = e.target.closest("[data-bl-edit]");
+      if (row) pickBloatEdit(row.getAttribute("data-bl-edit"));
+    });
+    $("blSheet").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var row = e.target.closest && e.target.closest("[data-bl-edit]");
+      if (row && e.target === row) { e.preventDefault(); pickBloatEdit(row.getAttribute("data-bl-edit")); }
+    });
+
+    var sc = $("sleepChoices");
+    sc.innerHTML = "";
+    SLEEPS.forEach(function (x) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "choice";
+      b.setAttribute("data-code", x.code);
+      b.setAttribute("aria-pressed", "false");
+      b.innerHTML = escapeHtml(x.zh) + "<small>" + escapeHtml(x.hint) + "</small>";
+      b.addEventListener("click", function () {
+        state.selectedSleep = x.code;
+        refreshChoicePressed(sc, x.code);
+      });
+      sc.appendChild(b);
+    });
+
     var filters = [
       ["all", "總分"],
       ["foods", "飲食"],
+      ["waters", "水分"],
       ["bowels", "排便"],
       ["moods", "心情"],
+      ["sleeps", "睡眠"],
       ["faqs", "問題"]
     ];
     var fr = $("historyFilters");
@@ -3006,9 +5014,113 @@ textarea { min-height: 88px; resize: vertical; }
     document.querySelectorAll("[data-go]").forEach(function (btn) {
       btn.addEventListener("click", function () { showTab(btn.getAttribute("data-go")); });
     });
+    document.querySelectorAll("[data-act=\"bloat\"]").forEach(function (btn) {
+      btn.addEventListener("click", function () { openBloatSheet(); });
+    });
     document.body.addEventListener("click", function (e) {
+      var rm = e.target.closest("[data-rm]");
+      if (rm) {
+        e.preventDefault(); e.stopPropagation();
+        var act = rm.getAttribute("data-rm");
+        if (act === "sip") sipWater200();
+        else if (act === "sleep") sleepQuick(rm.getAttribute("data-lv"));
+        else if (act === "mood") showTab("mood");
+        return;
+      }
       var del = e.target.closest(".del-btn");
-      if (del) confirmDelete(del.getAttribute("data-kind"), del.getAttribute("data-id"));
+      if (del) { confirmDelete(del.getAttribute("data-kind"), del.getAttribute("data-id")); return; }
+      var row = e.target.closest(".today-entry.tap");
+      if (row) { startEdit(row.getAttribute("data-edit-kind"), row.getAttribute("data-edit-id")); return; }
+      if (e.target.closest("[data-bf-open]")) { openBackfill(); return; }
+    });
+    document.body.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var row = e.target.closest && e.target.closest(".today-entry.tap");
+      if (row && e.target === row) { e.preventDefault(); startEdit(row.getAttribute("data-edit-kind"), row.getAttribute("data-edit-id")); }
+    });
+    $("bfSheet").addEventListener("click", onBackfillClick);
+    $("bfSheet").addEventListener("input", function (e) {
+      var t = e.target.closest("[data-bf=\"water-input\"]");
+      if (!t || !state.bf) return;
+      state.bf.water = clampWater(t.value);
+      state.bf.waterTouched = t.value !== "";
+      var num = $("bfSheet").querySelector(".water-num");
+      if (num) num.innerHTML = clampWater(state.bf.water) + " <small>/ 2000 ml</small>";
+    });
+    $("bfSheet").addEventListener("focusout", function (e) {
+      var t = e.target.closest("[data-bf=\"water-input\"]");
+      if (!t || !state.bf || state.bf.skip.water) return;
+      state.bf.water = clampWater(t.value);
+      if (t.value === "" && !state.bf.waterSaved) return;
+      state.bf.waterTouched = true;
+      saveBackfillWater();
+      renderBackfillSheet();
+    });
+    $("bfBack").addEventListener("click", backfillLater);
+    $("historyMore").addEventListener("click", function () {
+      state.historyMore = !state.historyMore;
+      renderHistory();
+    });
+    $("exportMore").addEventListener("click", function () {
+      state.exportMore = !state.exportMore;
+      $("panel-history").classList.toggle("export-open", state.exportMore);
+      $("exportMore").textContent = state.exportMore ? "收合" : "更多";
+      $("exportMore").setAttribute("aria-expanded", state.exportMore ? "true" : "false");
+    });
+    ["cancelFood", "cancelBowel", "cancelMood", "cancelWater", "cancelSleep"].forEach(function (id) {
+      $(id).addEventListener("click", cancelEdit);
+    });
+
+    $("waterDate").addEventListener("change", function () {
+      var v = $("waterDate").value;
+      if (isDateKey(v)) {
+        if (state.edit && state.edit.kind === "waters") clearEdit(false);
+        setWaterDate(v);
+      }
+    });
+    $("waterToday").addEventListener("click", function () {
+      if (state.edit && state.edit.kind === "waters") clearEdit(false);
+      setWaterDate(todayKey());
+    });
+    $("waterMinus").addEventListener("click", function () { stepWater(-WATER_STEP); });
+    $("waterPlus").addEventListener("click", function () { stepWater(WATER_STEP); });
+    $("waterInput").addEventListener("input", function () {
+      state.waterDraft = clampWater($("waterInput").value);
+      $("waterNum").textContent = String(state.waterDraft);
+      $("waterBarFill").style.width = Math.min(100, state.waterDraft / WATER_TARGET * 100) + "%";
+      var minus = $("waterMinus");
+      if (minus) minus.disabled = state.waterDraft <= 0;
+    });
+    $("waterInput").addEventListener("blur", function () {
+      $("waterInput").value = String(clampWater(state.waterDraft));
+      saveWaterNow();
+    });
+    $("waterInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); $("waterInput").blur(); }
+    });
+
+    $("sleepDate").addEventListener("change", function () {
+      var v = $("sleepDate").value;
+      if (isDateKey(v)) {
+        if (state.edit && state.edit.kind === "sleeps") clearEdit(false);
+        setSleepDate(v);
+      }
+    });
+    $("sleepToday").addEventListener("click", function () {
+      if (state.edit && state.edit.kind === "sleeps") clearEdit(false);
+      setSleepDate(todayKey());
+    });
+    $("saveSleep").addEventListener("click", function () {
+      var day = $("sleepDate").value;
+      if (!isDateKey(day)) { toast("請先選起床日期"); return; }
+      if (!findSleep(state.selectedSleep)) { toast("請先選不足、普通或良好"); return; }
+      var editing = state.edit && state.edit.kind === "sleeps";
+      upsertDaily("sleeps", day, { level: state.selectedSleep }, { edit: editing });
+      saveStore();
+      renderAll();
+      if (editing) { finishEdit("已更新睡眠紀錄"); return; }
+      setSleepDate(day);
+      toast((day === todayKey() ? "已儲存今天的睡眠：" : "已儲存 " + dayLabelShort(day) + " 的睡眠：") + sleepText({ level: state.selectedSleep }));
     });
     if ($("scoreDay")) {
       $("scoreDay").addEventListener("change", function () {
@@ -3027,15 +5139,19 @@ textarea { min-height: 88px; resize: vertical; }
     $("saveFood").addEventListener("click", function () {
       var items = ($("foodItems").value || "").trim();
       if (!items) { toast("請先填「吃了什麼」"); $("foodItems").focus(); return; }
-      addEntry("foods", {
+      var fields = {
         meal_type: state.selectedMeal,
         items: items,
         notes: ($("foodNote").value || "").trim(),
         timestamp: isoFromLocalValue($("foodWhen").value)
-      });
-      $("foodItems").value = "";
-      $("foodNote").value = "";
-      $("foodWhen").value = nowLocalValue();
+      };
+      if (state.edit && state.edit.kind === "foods") {
+        updateEntry("foods", state.edit.id, fields);
+        finishEdit("已更新飲食紀錄");
+        return;
+      }
+      addEntry("foods", fields);
+      resetFormFor("foods");
       toast("已儲存飲食紀錄");
     });
 
@@ -3049,6 +5165,11 @@ textarea { min-height: 88px; resize: vertical; }
       });
     }
     bindResetNow("resetFoodTime", "foodWhen");
+    $("foodWhen").addEventListener("change", function () {
+      if (state.backfillFoodDay && localDateKey(isoFromLocalValue($("foodWhen").value)) !== state.backfillFoodDay) {
+        state.backfillFoodDay = "";
+      }
+    });
     bindResetNow("resetBowelTime", "bowelWhen");
     bindResetNow("resetMoodTime", "moodWhen");
     bindResetNow("resetFaqTime", "faqWhen");
@@ -3058,13 +5179,19 @@ textarea { min-height: 88px; resize: vertical; }
       if (state.selectedMood === "other" && !($("moodOther").value || "").trim()) {
         toast("請填寫其他心情說明"); $("moodOther").focus(); return;
       }
-      var moodResult = addMood({
+      var moodFields = {
         mood: state.selectedMood,
         other_text: state.selectedMood === "other" ? ($("moodOther").value || "").trim() : "",
         notes: ($("moodNote").value || "").trim(),
         stress_level: state.selectedStress,
         timestamp: isoFromLocalValue($("moodWhen").value)
-      });
+      };
+      if (state.edit && state.edit.kind === "moods") {
+        updateEntry("moods", state.edit.id, moodFields);
+        finishEdit("已更新心情紀錄");
+        return;
+      }
+      var moodResult = addMood(moodFields);
       $("moodNote").value = "";
       $("moodOther").value = "";
       $("moodWhen").value = nowLocalValue();
@@ -3131,8 +5258,8 @@ textarea { min-height: 88px; resize: vertical; }
       reader.onload = function () {
         try {
           var added = importJson(String(reader.result || ""), mode);
-          toast("匯入完成：飲食 " + added.foods + "、排便 " + added.bowels +
-            "、心情 " + added.moods + "、問題 " + added.faqs +
+          toast("匯入完成：飲食 " + added.foods + "、水分 " + added.waters + "、排便 " + added.bowels +
+            "、心情 " + added.moods + "、睡眠 " + added.sleeps + "、脹氣 " + added.bloats + "、問題 " + added.faqs +
             (added.skipped ? "，跳過 " + added.skipped : ""));
         } catch (err) {
           toast(err.message || "匯入失敗");
@@ -3143,6 +5270,12 @@ textarea { min-height: 88px; resize: vertical; }
     }
     $("importMergeBtn").addEventListener("click", function () { runImport("merge"); });
     $("importReplaceBtn").addEventListener("click", function () { runImport("replace"); });
+  }
+
+  function positionTabs() {
+    var h = document.querySelector(".app-header");
+    var nav = $("tabs");
+    if (h && nav) nav.style.top = h.offsetHeight + "px";
   }
 
   function init() {
@@ -3162,25 +5295,34 @@ textarea { min-height: 88px; resize: vertical; }
     $("bowelWhen").value = nowLocalValue();
     $("moodWhen").value = nowLocalValue();
     $("faqWhen").value = nowLocalValue();
+    setWaterDate(todayKey());
+    setSleepDate(todayKey());
     renderAll();
     var hash = (location.hash || "").replace("#", "");
-    if (hash && $("panel-" + hash)) showTab(hash);
+    if (hash === "export") hash = "history";
+    positionTabs();
+    if (hash && ($("panel-" + (hash === "sleep" ? "mood" : hash)))) showTab(hash);
+    window.addEventListener("resize", positionTabs);
+    maybeShowBackfill();
     setInterval(checkTodayRollover, 30000);
+    setInterval(renderWaterReminder, 60000);
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") checkTodayRollover();
+      if (document.visibilityState === "visible") { checkTodayRollover(); renderWaterReminder(); maybeShowBackfill(); }
     });
-    window.addEventListener("focus", checkTodayRollover);
+    window.addEventListener("focus", function () { checkTodayRollover(); renderWaterReminder(); });
 
     window.HealthTracker = {
       getData: function () { return normalizeData(state.data); },
       setData: function (data) {
         state.data = normalizeData(data);
         state.data.moods = dedupeMoodsByDay(state.data.moods).moods;
+        reconcileAllBloats(state.data);
         saveStore();
         renderAll();
       },
       reset: function () { state.data = emptyData(); saveStore(); renderAll(); },
       addFood: function (e) { return addEntry("foods", e); },
+      updateFood: function (id, f) { return updateEntry("foods", id, f); },
       addBowel: function (e) { return addEntry("bowels", e); },
       addMood: addMood,
       addFaq: function (e) { return addEntry("faqs", e); },
@@ -3212,6 +5354,30 @@ textarea { min-height: 88px; resize: vertical; }
       moodBreakdownForDay: moodBreakdownForDay,
       deductionViewForDay: deductionViewForDay,
       selectedScoreDay: selectedScoreDay,
+      waterScoreForDay: waterScoreForDay,
+      sleepScoreForDay: sleepScoreForDay,
+      dietPartsForDay: dietPartsForDay,
+      bloatInfoForDay: bloatInfoForDay,
+      openBloatSheet: openBloatSheet,
+      openQuickSheet: openQuickSheet,
+      closeQuickSheet: closeQuickSheet,
+      bloatAssign: bloatAssign,
+      bloatPlan: bloatPlan,
+      exportNotice: function () { return EXPORT_NOTICE.slice(); },
+      closeBloatSheet: closeBloatSheet,
+      setQuickBloat: saveQuickBloat,
+      waterStatus: function () { return waterStatusForDay(todayKey()); },
+      reminders: function () { return reminderItems().map(function (i) { return i.k; }); },
+      backfillStatus: backfillStatus,
+      openBackfill: openBackfill,
+      closeBackfill: closeBackfill,
+      startEdit: startEdit,
+      setWater: function (day, ml) { return saveWaterAmount(day, ml); },
+      setSleep: function (day, level) { var r = upsertDaily("sleeps", day, { level: level }); saveStore(); renderAll(); return r; },
+      sipWater: sipWater200,
+      waterReminder: waterReminderState,
+      lastWaterIncreaseAt: lastWaterIncreaseAt,
+      setNow: function (v) { state.nowOverride = v == null || v === "" ? null : new Date(v).getTime(); renderWaterReminder(); },
       version: 1
     };
   }
