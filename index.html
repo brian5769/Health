@@ -572,6 +572,18 @@ button.home-half .hb-info {
 #panel-history.export-open .export-extra { display: block; }
 #panel-history .row.two > div { min-width: 0; }
 #panel-history input[type="date"], #panel-history input[type="file"] { width: 100%; max-width: 100%; min-width: 0; }
+/* datefix: keep the export 開始日期/結束日期 inputs inside the card on iOS Safari */
+#exportCard .row.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#exportCard .row.two > div { min-width: 0; max-width: 100%; }
+#exportCard input[type="date"] {
+  display: block; box-sizing: border-box; width: 100%; max-width: 100%; min-width: 0;
+  -webkit-appearance: none; appearance: none; font-size: 16px;
+}
+#exportCard input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+#exportCard input[type="date"]::-webkit-datetime-edit { padding: 0; }
+@media (max-width: 360px) {
+  #exportCard .row.two { grid-template-columns: minmax(0, 1fr); }
+}
 .score-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .score-tbl th { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-align: right; padding: 0 4px 6px; }
 .score-tbl th:first-child { text-align: left; }
