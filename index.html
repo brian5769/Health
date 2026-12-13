@@ -688,6 +688,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   color: var(--accent-2); font-size: 0.86rem; font-weight: 600; text-decoration: underline; text-align: center;
 }
 #qsSheet .water-box { margin-top: 0; }
+/* bowel quick sheet: note field */
+#qsSheet input.qs-note { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 9px 12px; }
+.today-entry-note { display: block; margin-top: 1px; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -3385,7 +3388,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       var tml = bloatMealLabel(e);
       return "脹氣 " + Math.round(Number(e.level) || 0) + (tml ? "<span class=\"meal-tag\">" + escapeHtml(tml) + "</span>" : "");
     }
-    return escapeHtml(todayEntryShortLabel(kind, e));
+    var lbl = escapeHtml(todayEntryShortLabel(kind, e));
+    if (kind === "bowels" && (e.notes || "").trim()) lbl += "<span class=\"today-entry-note\">備註：" + escapeHtml(e.notes.trim()) + "</span>";
+    return lbl;
   }
 
   function renderTodayEntryLine(kind, e) {
@@ -4261,7 +4266,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     } else if (kind === "bowel") {
       q.bowel = "";
       h += "<h2>記錄排便</h2>" + qsChoices(qsBowelList(), "", "bowel", 3) + qsTimeRow() +
-        qsActions("儲存") + qsFullLink("bowel", "要選「其他」或寫備註？開完整頁面");
+        "<input type=\"text\" class=\"qs-note\" id=\"qsBowelNote\" aria-label=\"備註（選填）\" placeholder=\"備註（選填）\" autocomplete=\"off\" enterkeyhint=\"done\">" +
+        qsActions("儲存") + qsFullLink("bowel", "要選「其他」或補登？開完整頁面");
     } else if (kind === "mood") {
       var idx = findMoodIndexForDay(todayKey());
       var cur = idx >= 0 ? state.data.moods[idx] : null;
@@ -4336,7 +4342,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       toast("已儲存" + mealLabel(q.meal) + "紀錄");
     } else if (q.kind === "bowel") {
       if (!q.bowel) { toast("請先選排便狀況"); return null; }
-      rec = addEntry("bowels", { category: q.bowel, other_text: "", notes: "", timestamp: qsTs() });
+      var bn = ($("qsBowelNote") && $("qsBowelNote").value || "").trim();
+      rec = addEntry("bowels", { category: q.bowel, other_text: "", notes: bn, timestamp: qsTs() });
       closeQuickSheet();
       toast("已記錄排便：" + findBowel(q.bowel).zh);
     } else if (q.kind === "mood") {
