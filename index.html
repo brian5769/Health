@@ -3600,7 +3600,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       tierBlock("中影響（各扣 10 分）", tiers.medium) +
       tierBlock("低影響（各扣 5 分）", tiers.light) +
       "<p>脹氣：在首頁「脹氣」記下時間和指數（0 到 5）。每筆會歸到時間在它之前最近的一餐（含點心），同一餐只留最後一筆，較早的會被取代；第一餐之前記的不歸任何餐，可以有多筆。當天取留下的紀錄中最高的指數（舊的每餐脹氣也一起比），再從飲食分扣 指數 × 8 分（最多扣 40 分）。例如午餐後 14:00 記 3、之後 15:00 又記 2 → 只留 15:00 的 2，扣 16。只記脹氣、沒記飲食的日子，飲食仍算尚未記錄。</p>" +
-      "<p>首頁顏色：灰＝還沒記；紅＝偏差；黃＝普通；綠＝不錯。水分看目前進度、心情看分數（低於 60 紅、60–79 黃、80 以上綠）、脹氣看當天最高（0–1 綠、2–3 黃、4–5 紅）、睡眠依不足／普通／良好，飲食與排便有記就是綠。</p>" +
+      "<p>首頁顏色：灰＝還沒記；紅＝偏差；黃＝普通；綠＝不錯。水分看時段目標（12 點前 400、18 點前 1200、22 點前 2000 ml，這段的量低於一半黃、低於四分之一紅）、心情看分數（低於 60 紅、60–79 黃、80 以上綠）、脹氣看當天最高（0–1 綠、2–3 黃、4–5 紅）、睡眠依不足／普通／良好，飲食與排便有記就是綠。</p>" +
       "<p>水分：800 ml 以下 0 分；800–1400 ml 從 0 分加到 60 分；1400–2000 ml 從 60 分加到 100 分；2000 ml 以上 100 分。今天的水分要等今天結束（24:00）後才計入，白天只顯示進度。</p>" +
       "<p>睡眠：不足 40 分、普通 75 分、良好 100 分，算在起床那天。</p>" +
       "<p>心情分＝100 − 狀態扣分 − 壓力扣分：悠閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。若只有其中一項資料，該項扣分加倍，並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。</p>" +
@@ -4498,14 +4498,17 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     log.forEach(function (x) { per[waterPeriodOf(x.t)] += x.d; });
     var n = at || nowDate();
     var h = n.getHours() + n.getMinutes() / 60;
-    var exp = waterExpectedByHour(h);
+    /* checkpoint goals: by 12:00 400, by 18:00 1200, by 22:00 2000.
+       within each period: below prev + 50% of the period's amount = yellow, below prev + 25% = red */
+    var exp = h < 12 ? 400 : h < 18 ? 1200 : 2000;
+    var prev = h < 12 ? 0 : h < 18 ? 400 : 1200;
+    var span = exp - prev;
     var color, ratio = null;
     if (intake >= WATER_TARGET) color = "green";
-    else if (intake <= 0 && h < 10) color = "gray";
-    else if (exp <= 0) color = intake > 0 ? "green" : "gray";
+    else if (h < 8) color = intake > 0 ? "green" : "gray";
     else {
-      ratio = intake / exp;
-      color = ratio < 0.5 ? "red" : ratio <= 0.75 ? "yellow" : "green";
+      ratio = span > 0 ? (intake - prev) / span : 1;
+      color = intake < prev + span * 0.25 ? "red" : intake < prev + span * 0.5 ? "yellow" : "green";
     }
     return { color: color, intake: intake, expected: Math.round(exp), ratio: ratio, periods: per, log: log };
   }
