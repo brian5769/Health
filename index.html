@@ -1537,7 +1537,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function partValueText(sc, p) {
     if (p.score != null) return String(Math.round(p.score));
-    if (p.key === "water" && sc.waterPending) return sc.waterLogged ? "今日不計" : "未記";
+    if (p.key === "water" && sc.waterPending) return sc.waterLogged ? (Math.min(100, Math.round((sc.waterMl || 0) / WATER_TARGET * 100)) + "分") : "未記";
     if (p.key === "mood" && sc.incomplete) return "資料不完整";
     return "未記";
   }
@@ -3703,7 +3703,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function scoreNotCountedText(sc, p, dayKey) {
-    if (p.key === "water" && sc.waterPending && sc.waterLogged) return "今天結束後才計入";
+    if (p.key === "water" && sc.waterPending && sc.waterLogged) return Math.min(100, Math.round((sc.waterMl || 0) / WATER_TARGET * 100)) + "分（未計入）";
     if (p.key === "mood" && sc.incomplete) return "無法計分・不計入";
     var item = p.key === "diet" ? "food" : p.key;
     if (isSkipped(dayKey, item)) return "已略過・不計入";
