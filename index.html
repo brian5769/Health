@@ -1361,6 +1361,14 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     return best;
   }
 
+  function waterPoints(ml) {
+    ml = Number(ml) || 0;
+    if (ml <= 800) return 0;
+    if (ml <= 1400) return (ml - 800) / 600 * 60;
+    if (ml < 2000) return 60 + (ml - 1400) / 600 * 40;
+    return 100;
+  }
+
   function waterScoreForDay(dayKey, data) {
     var e = entryForDate("waters", dayKey, data);
     var pending = dayKey >= todayKey();
@@ -1369,7 +1377,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       ml: ml,
       logged: !!e,
       pending: pending,
-      score: e && !pending ? Math.min(100, ml / WATER_TARGET * 100) : null
+      score: e && !pending ? waterPoints(ml) : null
     };
   }
 
@@ -1537,7 +1545,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function partValueText(sc, p) {
     if (p.score != null) return String(Math.round(p.score));
-    if (p.key === "water" && sc.waterPending) return sc.waterLogged ? (Math.min(100, Math.round((sc.waterMl || 0) / WATER_TARGET * 100)) + "分") : "未記";
+    if (p.key === "water" && sc.waterPending) return sc.waterLogged ? (Math.round(waterPoints(sc.waterMl)) + "分") : "未記";
     if (p.key === "mood" && sc.incomplete) return "資料不完整";
     return "未記";
   }
@@ -3593,7 +3601,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       tierBlock("低影響（各扣 5 分）", tiers.light) +
       "<p>脹氣：在首頁「脹氣」記下時間和指數（0 到 5）。每筆會歸到時間在它之前最近的一餐（含點心），同一餐只留最後一筆，較早的會被取代；第一餐之前記的不歸任何餐，可以有多筆。當天取留下的紀錄中最高的指數（舊的每餐脹氣也一起比），再從飲食分扣 指數 × 8 分（最多扣 40 分）。例如午餐後 14:00 記 3、之後 15:00 又記 2 → 只留 15:00 的 2，扣 16。只記脹氣、沒記飲食的日子，飲食仍算尚未記錄。</p>" +
       "<p>首頁顏色：灰＝還沒記；紅＝偏差；黃＝普通；綠＝不錯。水分看目前進度、心情看分數（低於 60 紅、60–79 黃、80 以上綠）、脹氣看當天最高（0–1 綠、2–3 黃、4–5 紅）、睡眠依不足／普通／良好，飲食與排便有記就是綠。</p>" +
-      "<p>水分：當天總量 ÷ 2000 × 100，最高 100 分。今天的水分要等今天結束（24:00）後才計入，白天只顯示進度。</p>" +
+      "<p>水分：800 ml 以下 0 分；800–1400 ml 從 0 分加到 60 分；1400–2000 ml 從 60 分加到 100 分；2000 ml 以上 100 分。今天的水分要等今天結束（24:00）後才計入，白天只顯示進度。</p>" +
       "<p>睡眠：不足 40 分、普通 75 分、良好 100 分，算在起床那天。</p>" +
       "<p>心情分＝100 − 狀態扣分 − 壓力扣分：悠閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。若只有其中一項資料，該項扣分加倍，並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。</p>" +
       "<p>整體分＝（各項分數 × 權重）加總 ÷ 有計入的權重加總，四捨五入。</p>" +
@@ -3703,7 +3711,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function scoreNotCountedText(sc, p, dayKey) {
-    if (p.key === "water" && sc.waterPending && sc.waterLogged) return Math.min(100, Math.round((sc.waterMl || 0) / WATER_TARGET * 100)) + "分（未計入）";
+    if (p.key === "water" && sc.waterPending && sc.waterLogged) return Math.round(waterPoints(sc.waterMl)) + "分（未計入）";
     if (p.key === "mood" && sc.incomplete) return "無法計分・不計入";
     var item = p.key === "diet" ? "food" : p.key;
     if (isSkipped(dayKey, item)) return "已略過・不計入";
@@ -4425,7 +4433,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var e = entryForDate("waters", day);
     var hint = day >= todayKey()
       ? "今天的水分會在今天結束（24:00）後才計入分數，現在只顯示進度。"
-      : "這天的水分分數：" + Math.round(Math.min(100, v / WATER_TARGET * 100)) + " 分。";
+      : "這天的水分分數：" + Math.round(waterPoints(v)) + " 分。";
     if (e) hint += "已儲存 " + waterMl(e) + " ml，按加減會立刻更新。";
     else hint += "這天還沒記錄，按＋200 就會立刻儲存。";
     $("waterHint").textContent = hint;
