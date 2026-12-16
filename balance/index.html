@@ -422,7 +422,21 @@
   .alg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ali .t{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
   .ali .t i{width:10px;height:10px;border-radius:3px;display:block;flex:0 0 10px}
-  .ali .t em{font-style:normal;margin-left:auto;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .ali .t em{font-style:normal;margin-left:2px;color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+  .alg{gap:24px}
+  .alg .ali+.ali{padding-left:16px}
+  .alcap.tg{font-size:11px;margin:5px 0 9px;text-align:right}
+  .alg{margin-top:8px}
+  .bandwrap+.alg{margin-top:0}
+  .alsub .sltrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:2px}
+  .alsub .sltrow .alcap{margin:0;font-size:11px;text-align:right}
+  .alr .tx .sg{color:var(--muted);font-size:12.5px;margin-left:6px;white-space:nowrap}
+  .alr .tx b{font-weight:700}
+  .alr.g,.alr.s{font-size:12.5px;padding:4px 0}
+  .alr.g .lt,.alr.s .lt{width:8px;height:8px;flex-basis:8px;opacity:.8}
+  .alr .sz{font-size:11px;color:var(--muted);margin-left:6px}
+  .alr button.snzx{flex:0 0 36px;width:36px;height:36px;margin:-7px -10px -7px 0;padding:0;display:flex;align-items:center;justify-content:center;color:#a3aba7;text-decoration:none;border-radius:50%}
+  .alr button.snzx:active{background:#f1f3f2}
   .ali .v{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap}
   .ali .v small{font-size:11px;color:var(--muted);font-weight:600;margin-right:2px}
   .stsplit{padding:12px 16px 4px}
@@ -505,7 +519,7 @@
   .sublab span{display:flex;align-items:center;gap:4px;white-space:nowrap}
   .sublab i{width:9px;height:9px;border-radius:2px;display:block}
   .sublab b{font-variant-numeric:tabular-nums}
-  .alist{margin-top:10px;border-top:1px solid #f1f3f2;padding-top:4px}
+  .alist{margin-top:8px;border-top:1px solid #f1f3f2;padding-top:2px}
   .alr{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13.5px;line-height:1.4}
   .alr .lt{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
   .lt.g{background:#2fa35f} .lt.y{background:#e0a33a} .lt.r{background:#d9302c} .lt.s{background:#c3cac6}
@@ -651,12 +665,11 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
 <div class="alloc" id="alloc">
       <div class="alhead"><div class="ak" id="alTitle">資產配置</div><button type="button" id="alGo">調整目標 ›</button></div>
       <div class="bandwrap"><div class="ivbar" id="alBar"></div><div class="band" id="alBand" style="display:none"></div></div>
-      <div class="alcap" id="alCap"></div>
+      <div class="alcap tg" id="alCap"></div>
       <div class="alg" id="alLeg"></div>
       <div class="alsub" id="alSub" style="display:none">
-        <div class="slt">股票內部（占股票）</div>
+        <div class="sltrow"><div class="slt">股票內部</div><div class="alcap" id="alSubCap"></div></div>
         <div class="bandwrap"><div class="ivbar" id="alSubBar"></div><div class="band" id="alB1" style="display:none"></div><div class="band" id="alB2" style="display:none"></div></div>
-        <div class="alcap" id="alSubCap"></div>
         <div class="sublab" id="alSubLeg"></div>
       </div>
       <div class="alist" id="alList"></div>
@@ -817,10 +830,7 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
   <div class="body">
     <div class="f"><label>類型</label><div class="chips" id="hKind"></div></div>
     <div class="f"><label>名稱</label><input type="text" id="hName" placeholder="例如：元大台灣50" autocomplete="off"></div>
-    <div class="f"><label>代號（選填）</label><input type="text" id="hCode" placeholder="例如：0050" autocapitalize="characters" autocorrect="off" autocomplete="off"></div>
-    <div class="f"><label>目前市值（NT$）</label><input type="text" inputmode="decimal" id="hVal" placeholder="0" autocomplete="off"></div>
-    <div class="f"><label>成本（選填）</label><input type="text" inputmode="decimal" id="hCost" placeholder="買進的總金額" autocomplete="off"><div class="hint">填了成本，就會顯示損益金額和 %。市值要自己看完券商 App 後填入。</div></div>
-    <div class="f"><label>所屬證券 App（選填）</label><div class="chips" id="hAcct"></div></div>
+    <div class="f"><label>成本（選填）</label><input type="text" inputmode="decimal" id="hCost" placeholder="買進的總金額" autocomplete="off"></div>
   </div>
   <div class="srow"><button class="cancel" id="hCancel">取消</button><button class="ok" id="hOk">儲存</button></div>
   <button type="button" class="hdel" id="hDel">刪除這筆持股</button>
@@ -828,7 +838,7 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "26.1216.2324";
+const APP_VERSION = "26.1217.0003";
 (function(){
   var KEY = "balanceLauncher.v1";
   var CATS = ["銀行","電子支付","證券","信用卡"];
@@ -1198,7 +1208,7 @@ const APP_VERSION = "26.1216.2324";
   }
   function rngText(name, actual, target){
     var c = rangeChk(actual, target);
-    return {light:c.light, text: name+" "+actual+"%（"+(c.d===0 ? "目標 "+c.lo+"–"+c.hi+"%" : c.over ? "建議 ≤ "+c.hi+"%" : "建議 ≥ "+c.lo+"%")+"）", sig:String(actual)};
+    return {light:c.light, text: name+" "+actual+"%（"+(c.d===0 ? "目標 "+c.lo+"–"+c.hi+"%" : c.over ? "建議 ≤ "+c.hi+"%" : "建議 ≥ "+c.lo+"%")+"）", main:name+" "+actual+"%", hint:(c.d===0 ? "目標 " : "建議 ")+(c.d===0 ? c.lo+"–"+c.hi+"%" : c.over ? "≤ "+c.hi+"%" : "≥ "+c.lo+"%"), sig:String(actual)};
   }
   // 檢查全部項目；snooze 以「本月＋當時的數字」為準：換月或數字變了就會再出現
   function allocAlerts(t){
@@ -1207,7 +1217,7 @@ const APP_VERSION = "26.1216.2324";
     if(!(t.total>0)){ out.empty = true; return out; }
     var mk = curMonthKey();
     function push(key, r){
-      var it = {key:key, light:r.light, text:r.text, sig:r.sig, snoozed:false};
+      var it = {key:key, light:r.light, text:r.text, main:r.main||r.text, hint:r.hint||"", sig:r.sig, snoozed:false};
       if(it.light!=="g"){
         var z = AL.snooze[key];
         if(z && z.m===mk && z.s===r.sig){ it.light = "s"; it.snoozed = true; out.snoozed++; }
@@ -1218,18 +1228,18 @@ const APP_VERSION = "26.1216.2324";
     push("stock", rngText("股票", Math.min(100, Math.round(Math.max(0,t.stock)/t.total*100)), AL.stock));
     if(t.stock>0){
       var sv = stParts(t), ssum = sv[0]+sv[1]+sv[2];
-      if(ssum>0) [0,1,2].forEach(function(i){ push("sub"+i, rngText("股票內 "+ST_NAMES[i], Math.round(sv[i]/ssum*100), AL.split[i])); });
+      if(ssum>0) [0,1,2].forEach(function(i){ push("sub"+i, rngText(ST_NAMES[i], Math.round(sv[i]/ssum*100), AL.split[i])); });
     }
     var av = avgSpend();
     if(av && av.avg>0){
       var M = effMonths(), mo = Math.max(0,t.bank)/av.avg;
       var light = mo>=M ? "g" : mo>=M/2 ? "y" : "r";
-      push("reserve", {light:light, sig:String(Math.floor(mo)), text:"銀行預備金 "+mo.toFixed(1)+" 個月（"+(light==="g" ? "目標 ≥ "+M+" 個月" : "建議 ≥ "+M+" 個月")+"）"});
+      push("reserve", {light:light, sig:String(Math.floor(mo)), text:"銀行預備金 "+mo.toFixed(1)+" 個月（"+(light==="g" ? "目標 ≥ "+M+" 個月" : "建議 ≥ "+M+" 個月")+"）", main:"預備金 "+mo.toFixed(1)+" 個月", hint:(light==="g" ? "目標" : "建議")+" ≥ "+M+" 個月"});
     }
     state.holdings.forEach(function(h){
       if(h.kind!=="single" || !(h.value>0)) return;
       var pc = Math.round(h.value/t.total*100);
-      if(pc>10) push("h:"+h.id, {light: pc>20 ? "r" : "y", sig:String(pc), text:h.name+" 占總額 "+pc+"%（建議 ≤ 10%）"});
+      if(pc>10) push("h:"+h.id, {light: pc>20 ? "r" : "y", sig:String(pc), text:h.name+" 占總額 "+pc+"%（建議 ≤ 10%）", main:h.name+" 占總額 "+pc+"%", hint:"建議 ≤ 10%"});
     });
     return out;
   }
@@ -1242,8 +1252,9 @@ const APP_VERSION = "26.1216.2324";
     var sc = segCol("#4f7ccf", A.by.stock);
     $("alBar").innerHTML = sum>0 ? '<i style="width:'+bw.toFixed(2)+'%;background:#3d6b5a"></i><i style="width:'+sw.toFixed(2)+'%;background:'+sc+'"></i>' : '';
     var chk = AL.on && t.total>0 && sum>0;
-    if(chk){ var T = AL.stock, lo = Math.max(0,T-10), hi = Math.min(100,T+10); setBand("alBand", 100-hi, hi-lo, true); $("alCap").textContent = "陰影＝目標區間：股票 "+T+"%（"+lo+"–"+hi+"%）"; }
+    if(chk){ var T = AL.stock, lo = Math.max(0,T-10), hi = Math.min(100,T+10); setBand("alBand", 100-hi, hi-lo, true); $("alCap").textContent = "斜線＝股票目標 "+lo+"–"+hi+"%"; }
     else { setBand("alBand",0,0,false); $("alCap").textContent = AL.on ? "" : "占比提醒已關閉（到「設定」開啟）"; }
+    $("alCap").style.display = $("alCap").textContent ? "" : "none";
     function ali(color, name, v, pct){ return '<div class="ali"><div class="t"><i style="background:'+color+'"></i>'+name+'<em>'+pct+'</em></div><div class="v"><small>NT$</small>'+(v<0?'−':'')+fmt(Math.abs(v))+'</div></div>'; }
     $("alLeg").innerHTML = ali("#3d6b5a","銀行",t.bank, sum>0?d.bp+'%':'—') + ali(sc,"股票",t.stock, sum>0?d.sp+'%':'—');
     // 股票內部
@@ -1257,7 +1268,7 @@ const APP_VERSION = "26.1216.2324";
         var a = AL.split[0], c = AL.split[2];
         var l1 = Math.max(0,a-10), h1 = Math.min(100,a+10), l2 = Math.max(0,c-10), h2 = Math.min(100,c+10);
         setBand("alB1", l1, h1-l1, true); setBand("alB2", 100-h2, h2-l2, true);
-        $("alSubCap").textContent = "陰影＝目標區間：股票帳戶 "+AL.split[0]+"%、個股 "+AL.split[2]+"%（各 ±10）";
+        $("alSubCap").textContent = "斜線＝目標：帳戶 "+l1+"–"+h1+"%・個股 "+l2+"–"+h2+"%";
       } else { setBand("alB1",0,0,false); setBand("alB2",0,0,false); $("alSubCap").textContent = ""; }
       $("alSubLeg").innerHTML = [0,1,2].map(function(i){ return '<span><i style="background:'+cols[i]+'"></i>'+ST_NAMES[i]+' <b>'+sp[i]+'</b></span>'; }).join("");
     }
@@ -1266,8 +1277,8 @@ const APP_VERSION = "26.1216.2324";
     if(AL.on && A.empty) h = '<div class="alnote">有金額之後才會檢查占比。</div>';
     else if(AL.on){
       A.items.forEach(function(it){
-        h += '<div class="alr '+it.light+'" data-key="'+esc(it.key)+'"><i class="lt '+it.light+'"></i><span class="tx">'+esc(it.text)+(it.snoozed?'・本月已暫停':'')+'</span>'
-          + (it.light==="y"||it.light==="r" ? '<button type="button" data-snz="'+esc(it.key)+'" data-sig="'+esc(it.sig)+'">本月不再提醒</button>' : '')+'</div>';
+        h += '<div class="alr '+it.light+'" data-key="'+esc(it.key)+'"><i class="lt '+it.light+'"></i><span class="tx"><b>'+esc(it.main)+'</b>'+(it.hint?'<span class="sg">'+esc(it.hint)+'</span>':'')+(it.snoozed?'<span class="sz">已暫停</span>':'')+'</span>'
+          + (it.light==="y"||it.light==="r" ? '<button type="button" class="snzx" data-snz="'+esc(it.key)+'" data-sig="'+esc(it.sig)+'" aria-label="本月不再提醒" title="本月不再提醒"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' : '')+'</div>';
       });
       if(A.snoozed>0) h += '<div class="alnote">本月已暫停 '+A.snoozed+' 項提醒<button type="button" data-snzreset="1">全部恢復</button></div>';
     }
@@ -1507,11 +1518,8 @@ const APP_VERSION = "26.1216.2324";
   function holdById(id){ return state.holdings.filter(function(h){ return h.id===id; })[0]; }
   function holdRow(h){
     var cur = seq.on && seqList()[seq.i] && seqList()[seq.i].id===h.id;
-    var a = h.acct ? byId(h.acct) : null, sub = [];
-    if(h.code) sub.push(esc(h.code));
-    if(a) sub.push(esc(a.name));
     return '<div class="arow hrow item'+(cur?' cur':'')+'" data-hid="'+esc(h.id)+'">'
-      + '<div class="ainfo"><div class="an">'+esc(h.name)+'</div>'+(sub.length?'<div class="am">'+sub.join('・')+'</div>':'')+'</div>'
+      + '<div class="ainfo"><div class="an">'+esc(h.name)+'</div>'+'</div>'
       + '<div class="aval"><div class="amtbox"><span>NT$</span><input class="amt" inputmode="decimal" enterkeyhint="done" value="'+(h.value==null?'':fmt(h.value))+'" placeholder="'+(holdPlain()?'—':'市值')+'" aria-label="'+esc(h.name)+' 市值"'+(holdPlain()?' readonly tabindex="-1"':'')+'"></div></div>'
       + '<div class="ed"><button data-act="edit" aria-label="修改">✎</button><button class="del" data-act="del" aria-label="刪除">✕</button></div>'
       + '</div>';
@@ -1933,36 +1941,33 @@ const APP_VERSION = "26.1216.2324";
   });
 
   // ----- 持股（定期定額／個股）新增、修改、刪除 -----
-  var hEdit = null, hKind = "dca", hAcct = null;
+  // 代號、目前市值、所屬證券 App 已從表單拿掉；既有持股存的 code／value／acct 保留不動
+  var hEdit = null, hKind = "dca";
   function drawHold(){
     $("hKind").innerHTML = [["dca","定期定額"],["single","個股"]].map(function(k){ return '<button type="button" data-k="'+k[0]+'" class="'+(k[0]===hKind?'on':'')+'">'+k[1]+'</button>'; }).join("");
-    var accts = state.apps.filter(isStock);
-    $("hAcct").innerHTML = '<button type="button" data-a="" class="'+(!hAcct?'on':'')+'">不指定</button>' + accts.map(function(a){ return '<button type="button" data-a="'+esc(a.id)+'" class="'+(hAcct===a.id?'on':'')+'">'+esc(a.name)+'</button>'; }).join("");
   }
   function openHold(h, kind){
-    hEdit = h || null; hKind = h ? h.kind : (kind==="single" ? "single" : "dca"); hAcct = h ? h.acct : null;
+    hEdit = h || null; hKind = h ? h.kind : (kind==="single" ? "single" : "dca");
     $("hTitle").textContent = h ? "修改持股" : "新增持股";
-    $("hName").value = h ? h.name : ""; $("hCode").value = h ? (h.code||"") : "";
-    $("hVal").value = h && h.value!=null ? String(h.value) : ""; $("hCost").value = h && h.cost!=null ? String(h.cost) : "";
+    $("hName").value = h ? h.name : "";
+    $("hCost").value = h && h.cost!=null ? String(h.cost) : "";
     $("hDel").style.display = h ? "" : "none";
     drawHold();
     $("mask").classList.add("on"); $("hSheet").classList.add("on");
   }
   function closeHold(){ $("hSheet").classList.remove("on"); $("mask").classList.remove("on"); }
   $("hKind").addEventListener("click", function(e){ var b = e.target.closest("[data-k]"); if(!b) return; hKind = b.getAttribute("data-k"); drawHold(); });
-  $("hAcct").addEventListener("click", function(e){ var b = e.target.closest("[data-a]"); if(!b) return; hAcct = b.getAttribute("data-a") || null; drawHold(); });
   $("hCancel").addEventListener("click", closeHold);
   $("mask").addEventListener("click", function(){ $("hSheet").classList.remove("on"); });
   $("hOk").addEventListener("click", function(){
     var name = $("hName").value.trim(); if(!name){ toast("請輸入名稱"); return; }
-    var val = parseAmt($("hVal").value), cost = parseAmt($("hCost").value);
+    var cost = parseAmt($("hCost").value);
     if(!(cost>0)) cost = null;
     var now = recDate || new Date().toISOString();
     if(hEdit){
-      if(val !== hEdit.value && val!=null) hEdit.updatedAt = now;
-      hEdit.name = name; hEdit.code = $("hCode").value.trim(); hEdit.kind = hKind; hEdit.value = val; hEdit.cost = cost; hEdit.acct = hAcct;
+      hEdit.name = name; hEdit.kind = hKind; hEdit.cost = cost;   // 市值、代號、所屬證券 App 保留原本存的值
     } else {
-      state.holdings.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:name, code:$("hCode").value.trim(), kind:hKind, value:val, cost:cost, acct:hAcct, updatedAt: val!=null ? now : null});
+      state.holdings.push({id:"h"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), name:name, code:"", kind:hKind, value:0, cost:cost, acct:null, updatedAt: now});   // 新持股市值從 0 開始，之後在「更新金額」填
     }
     secOpen.stock = true;
     save(); closeHold(); render();
