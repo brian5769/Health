@@ -51,8 +51,10 @@ h1, h2, h3 { line-height: 1.25; }
   background: rgba(243, 239, 230, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
+  min-height: calc(71.234375px + var(--safe-t));
+  display: flex; align-items: center;
 }
-.app-header h1 { margin: 0; font-size: 1.28rem; }
+.app-header h1 { margin: 0; font-size: 1.92rem; }
 .app-header p { margin: 2px 0 0; color: var(--muted); font-size: 0.86rem; }
 .today-bar {
   display: flex; align-items: stretch; gap: 8px; margin-top: 10px;
@@ -705,12 +707,12 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 /* bowel quick sheet: note field */
 #qsSheet input.qs-note { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 9px 12px; }
 .today-entry-note { display: block; margin-top: 1px; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+.app-ver { margin: 18px 0 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); opacity: 0.7; letter-spacing: 0.03em; }
 </style>
 </head>
 <body>
   <header class="app-header">
     <h1>健康追蹤</h1>
-    <p>資料只存在這支手機的瀏覽器裡，不會上傳。</p>
   </header>
   <div id="storageBanner" class="banner" role="status"></div>
   <nav class="tabs" id="tabs" role="tablist" aria-label="功能選單">
@@ -763,6 +765,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
         <p class="hint">點一下紀錄可修改，右側 × 刪除。</p>
         <div id="todayList" class="list"></div>
       </div>
+      <p class="app-ver" id="appVer"></p>
     </section>
 
     <section id="panel-food" class="panel" role="tabpanel">
@@ -1013,6 +1016,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
+  const APP_VERSION = "26.1216.2324";
 (function () {
   "use strict";
 
@@ -1371,7 +1375,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function waterScoreForDay(dayKey, data) {
     var e = entryForDate("waters", dayKey, data);
-    var pending = dayKey >= todayKey();
+    var pending = dayKey >= waterTodayKey();
     var ml = e ? waterMl(e) : null;
     return {
       ml: ml,
@@ -1674,6 +1678,14 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function todayKey() { return localDateKey(nowIso()); }
+
+  /* water day runs 02:00 → 02:00: water logged 00:00–01:59 counts to the previous calendar day */
+  var WATER_DAY_START_HOUR = 2;
+  function waterTodayKey() {
+    var d = nowDate();
+    if (d.getHours() < WATER_DAY_START_HOUR) d = new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12, 0, 0);
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
 
   function newId() {
     var bytes = new Uint8Array(6);
@@ -3248,7 +3260,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       clearMoodSleepFocus();
     }
     if (name === "faq") $("faqWhen").value = nowLocalValue();
-    if (name === "water") setWaterDate(todayKey());
+    if (name === "water") setWaterDate(waterTodayKey());
     try { history.replaceState(null, "", "#" + name); } catch (e) {}
   }
 
@@ -3601,7 +3613,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       tierBlock("低影響（各扣 5 分）", tiers.light) +
       "<p>脹氣：在首頁「脹氣」記下時間和指數（0 到 5）。每筆會歸到時間在它之前最近的一餐（含點心），同一餐只留最後一筆，較早的會被取代；第一餐之前記的不歸任何餐，可以有多筆。當天取留下的紀錄中最高的指數（舊的每餐脹氣也一起比），再從飲食分扣 指數 × 8 分（最多扣 40 分）。例如午餐後 14:00 記 3、之後 15:00 又記 2 → 只留 15:00 的 2，扣 16。只記脹氣、沒記飲食的日子，飲食仍算尚未記錄。</p>" +
       "<p>首頁顏色：灰＝還沒記；紅＝偏差；黃＝普通；綠＝不錯。水分看時段目標（12 點前 400、18 點前 1200、22 點前 2000 ml，這段的量低於一半黃、低於四分之一紅）、心情看分數（低於 60 紅、60–79 黃、80 以上綠）、脹氣看當天最高（0–1 綠、2–3 黃、4–5 紅）、睡眠依不足／普通／良好，飲食與排便有記就是綠。</p>" +
-      "<p>水分：800 ml 以下 0 分；800–1400 ml 從 0 分加到 60 分；1400–2000 ml 從 60 分加到 100 分；2000 ml 以上 100 分。今天的水分要等今天結束（24:00）後才計入，白天只顯示進度。</p>" +
+      "<p>水分：800 ml 以下 0 分；800–1400 ml 從 0 分加到 60 分；1400–2000 ml 從 60 分加到 100 分；2000 ml 以上 100 分。今天的水分要等隔天凌晨 02:00 後才計入，白天只顯示進度。</p>" +
       "<p>睡眠：不足 40 分、普通 75 分、良好 100 分，算在起床那天。</p>" +
       "<p>心情分＝100 − 狀態扣分 − 壓力扣分：悠閒扣 0 分、忙碌扣 20 分；壓力 1 到 5 分別扣 0、10、20、30、40 分。若只有其中一項資料，該項扣分加倍，並標示資料不完整。舊的心情選項（例如緊張、放鬆）不計入狀態。</p>" +
       "<p>整體分＝（各項分數 × 權重）加總 ÷ 有計入的權重加總，四捨五入。</p>" +
@@ -3826,6 +3838,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   var lastSeenTodayKey = "";
+  var lastSeenWaterDayKey = "";
 
   var HALF_COLORS = ["gray", "red", "yellow", "green"];
 
@@ -3856,7 +3869,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   function updateHomeButtons() {
     var c = todayCounts();
     var k = todayKey();
-    var w = entryForDate("waters", k);
+    var wk = waterTodayKey();
+    var w = entryForDate("waters", wk);
     var sl = entryForDate("sleeps", k);
     var bl = bloatInfoForDay(k);
     var moodTxt = moodTextsForDay(k).join("、");
@@ -3876,7 +3890,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var waterBtn = $("hbWater");
     if (waterBtn) waterBtn.classList.toggle("has-today", !!w);
     setWaterInfo(w ? waterMl(w) : 0, !!w);
-    setHalfColor("hbWater", waterStatusForDay(k).color);
+    setHalfColor("hbWater", waterStatusForDay(wk).color);
   }
 
   function setInfo(id, text, ok) {
@@ -3900,6 +3914,14 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function checkTodayRollover() {
     var now = todayKey();
+    var wnow = waterTodayKey();
+    if (wnow !== lastSeenWaterDayKey) {
+      var wprev = lastSeenWaterDayKey;
+      lastSeenWaterDayKey = wnow;
+      var wd = $("waterDate");
+      if (wd && (!isDateKey(wd.value) || wd.value === wprev)) setWaterDate(wnow);
+      if (now === lastSeenTodayKey) renderAll();
+    }
     if (now !== lastSeenTodayKey) {
       if (!state.scoreDay || state.scoreDay === lastSeenTodayKey) state.scoreDay = "";
       renderAll();
@@ -3909,6 +3931,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function renderAll() {
     lastSeenTodayKey = todayKey();
+    lastSeenWaterDayKey = waterTodayKey();
     renderTodayBar();
     renderTodayScore();
     renderTodayList();
@@ -4329,7 +4352,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function refreshQuickWater() {
     if (!qsOpen() || state.qs.kind !== "water") return;
-    var w = entryForDate("waters", todayKey());
+    var w = entryForDate("waters", waterTodayKey());
     var ml = w ? waterMl(w) : 0;
     $("qsWaterNum").innerHTML = "💧 " + ml + " <small>/ " + WATER_TARGET + " ml</small>";
     $("qsWaterFill").style.width = Math.min(100, Math.round(ml / WATER_TARGET * 100)) + "%";
@@ -4344,7 +4367,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function qsWaterStep(delta) {
-    var day = todayKey();
+    var day = waterTodayKey();
     var w = entryForDate("waters", day);
     var cur = w ? waterMl(w) : 0;
     var next = clampWater(cur + delta);
@@ -4415,7 +4438,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function setWaterDate(day) {
-    if (!isDateKey(day)) day = todayKey();
+    if (!isDateKey(day)) day = waterTodayKey();
     $("waterDate").value = day;
     var e = entryForDate("waters", day);
     state.waterDraft = e ? waterMl(e) : 0;
@@ -4423,7 +4446,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function renderWaterDraft() {
-    var day = $("waterDate").value || todayKey();
+    var day = $("waterDate").value || waterTodayKey();
     var v = clampWater(state.waterDraft);
     $("waterNum").textContent = String(v);
     $("waterBarFill").style.width = Math.min(100, v / WATER_TARGET * 100) + "%";
@@ -4431,8 +4454,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var minus = $("waterMinus");
     if (minus) minus.disabled = v <= 0;
     var e = entryForDate("waters", day);
-    var hint = day >= todayKey()
-      ? "今天的水分會在今天結束（24:00）後才計入分數，現在只顯示進度。"
+    var hint = day >= waterTodayKey()
+      ? "這天的水分會在隔天凌晨 02:00 後才計入分數，現在只顯示進度。"
       : "這天的水分分數：" + Math.round(waterPoints(v)) + " 分。";
     if (e) hint += "已儲存 " + waterMl(e) + " ml，按加減會立刻更新。";
     else hint += "這天還沒記錄，按＋200 就會立刻儲存。";
@@ -4522,7 +4545,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var prev = existing ? waterMl(existing) : 0;
     var fields = { ml: ml };
     if (ml > prev) fields.last_increase_at = nowIso();
-    if (day === todayKey() && !opts.backfill) {
+    if (day === waterTodayKey() && !opts.backfill) {
       var log = waterLogReconciled(existing);
       if (ml > prev) log.push({ t: nowIso(), d: ml - prev });
       else if (ml < prev) log = trimWaterLog(log, prev - ml);
@@ -4545,7 +4568,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function waterReminderState() {
     var n = nowDate();
-    var day = todayKey();
+    var day = waterTodayKey();
     var w = entryForDate("waters", day);
     var ml = w ? waterMl(w) : 0;
     if (ml >= WATER_TARGET) return { show: false, reason: "goal", ml: ml };
@@ -4639,7 +4662,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function sipWater200() {
-    var day = todayKey();
+    var day = waterTodayKey();
     var w = entryForDate("waters", day);
     var next = clampWater((w ? waterMl(w) : 0) + WATER_STEP);
     var rec = saveWaterAmount(day, next);
@@ -4664,7 +4687,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var rec = saveWaterAmount(day, ml, { edit: !!existing });
     renderWaterDraft();
     if (!opts.silent) {
-      toast((day === todayKey() ? "已儲存今天的水分 " : "已儲存 " + dayLabelShort(day) + " 的水分 ") + ml + " ml");
+      toast((day === waterTodayKey() ? "已儲存今天的水分 " : "已儲存 " + dayLabelShort(day) + " 的水分 ") + ml + " ml");
     }
     return rec;
   }
@@ -4730,7 +4753,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       missing: []
     };
     if (!st.foodCount && !isSkipped(day, "food")) st.missing.push("food");
-    if (!st.water && !isSkipped(day, "water")) st.missing.push("water");
+    if (!st.water && !isSkipped(day, "water") && day < waterTodayKey()) st.missing.push("water");
     if (!st.sleep && !isSkipped(day, "sleep")) st.missing.push("sleep");
     if (!st.mood && !isSkipped(day, "mood")) st.missing.push("mood");
     return st;
@@ -5112,7 +5135,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     });
     $("waterToday").addEventListener("click", function () {
       if (state.edit && state.edit.kind === "waters") clearEdit(false);
-      setWaterDate(todayKey());
+      setWaterDate(waterTodayKey());
     });
     $("waterMinus").addEventListener("click", function () { stepWater(-WATER_STEP); });
     $("waterPlus").addEventListener("click", function () { stepWater(WATER_STEP); });
@@ -5327,8 +5350,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     $("bowelWhen").value = nowLocalValue();
     $("moodWhen").value = nowLocalValue();
     $("faqWhen").value = nowLocalValue();
-    setWaterDate(todayKey());
+    setWaterDate(waterTodayKey());
     setSleepDate(todayKey());
+    if ($("appVer")) $("appVer").textContent = "VER: " + APP_VERSION;
     renderAll();
     var hash = (location.hash || "").replace("#", "");
     if (hash === "export") hash = "history";
@@ -5398,7 +5422,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       exportNotice: function () { return EXPORT_NOTICE.slice(); },
       closeBloatSheet: closeBloatSheet,
       setQuickBloat: saveQuickBloat,
-      waterStatus: function () { return waterStatusForDay(todayKey()); },
+      waterStatus: function () { return waterStatusForDay(waterTodayKey()); },
       reminders: function () { return reminderItems().map(function (i) { return i.k; }); },
       backfillStatus: backfillStatus,
       openBackfill: openBackfill,

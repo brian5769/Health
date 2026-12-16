@@ -15,9 +15,9 @@
   html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Helvetica Neue",sans-serif;overflow-x:hidden}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .wrap{max-width:480px;margin:0 auto;padding:0 14px}
-  .demo{background:#fff7e6;color:#8a5a00;font-size:12px;text-align:center;padding:6px 10px;border-bottom:1px solid #f1e2bf;padding-top:calc(6px + env(safe-area-inset-top, 0px))}
+  .demo{background:#fff7e6;color:#8a5a00;font-size:12px;text-align:center;padding:6px 10px;border-bottom:1px solid #f1e2bf}
   body.demomode .top{padding-top:12px}
-  .top{display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 6px;margin:0 -14px;background:var(--bg)}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 6px;margin:0 -14px;background:var(--bg)}
   .top h1{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;font-size:1.28rem;line-height:1.25;margin:0;font-weight:700}
   .top .edit{border:1px solid var(--line);background:#fff;color:var(--acc);font-size:14px;border-radius:999px;padding:6px 14px;font-weight:600}
   .total{background:var(--acc);color:#fff;border-radius:18px;padding:18px 16px 16px;text-align:center;box-shadow:0 6px 18px rgba(61,107,90,.22)}
@@ -567,9 +567,16 @@
   body.seqmode .sec.plain .amtbox:focus-within{border-color:var(--acc);background:#fff}
   body.seqmode .sec.plain .amt{pointer-events:auto}
   body.seqmode .secfoot{display:none}
+.appver{margin:18px 0 0;text-align:center;font-size:11px;line-height:1.4;color:var(--muted);opacity:.7;letter-spacing:.03em}
+/* fixed app title bar, same as 健康追蹤 header */
+body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
+.appbar{position:fixed;left:0;right:0;top:0;z-index:14;padding:calc(12px + env(safe-area-inset-top, 0px)) 16px 10px;min-height:calc(71.234375px + env(safe-area-inset-top, 0px));display:flex;align-items:center;background:rgba(243,245,244,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbar h1{margin:0;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;font-size:1.92rem;line-height:1.25;font-weight:700}
 </style>
 </head>
 <body>
+
+<header class="appbar"><h1>記帳本</h1></header>
 
 <div class="demo">預覽範例：下列 App 與金額都是示範用，不是實際資料</div>
 <div class="invdemo">預覽範例：支出頁的店家、發票與金額都是示範用的假資料</div>
@@ -632,6 +639,7 @@
       <div class="iebody"><div class="ieinner"><div class="expad" id="outBody"></div></div></div>
     </div>
     <div class="foot">帳戶的新增、修改與記錄金額，請到「收入」分頁。<br>資料只存在這支手機。</div>
+    <div class="appver" id="appVer"></div>
   </div>
 
   <!-- 第 2 頁：收入（帳戶管理） -->
@@ -820,6 +828,7 @@
 <div class="toast" id="toast"></div>
 
 <script>
+const APP_VERSION = "26.1216.2324";
 (function(){
   var KEY = "balanceLauncher.v1";
   var CATS = ["銀行","電子支付","證券","信用卡"];
@@ -2741,6 +2750,7 @@
     location.reload();
   }
   refreshHint();
+  try{ var av=document.getElementById("appVer"); if(av) av.textContent = "VER: " + APP_VERSION; }catch(e){}
   try{ if(sessionStorage.getItem("balanceLauncher.backupRestored")){ sessionStorage.removeItem("balanceLauncher.backupRestored"); toast("已還原備份"); } }catch(e){}
 })();
 </script>
