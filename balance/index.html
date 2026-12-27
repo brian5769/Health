@@ -699,11 +699,9 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
   .alcrit{margin-top:12px}
   /* 最後更新（7 天前）對齊收入合計；日期對齊金額 */
   .incsum{align-items:flex-start}
-  #incSumDate{display:flex;flex-direction:column;align-items:flex-end;line-height:19px}
-  #incSumDate b{display:flex;align-items:center;justify-content:flex-end;height:31.2px;line-height:21px;margin:0}
   /* 收入頁：上方月份列（與支出頁相同樣式） */
   #incTop{margin-top:6px}
-  #incTop + .incsum{margin-top:10px}
+  #incSumCard{display:block;margin-top:12px;padding:14px 16px}
   #seqBtn:disabled{opacity:.45;box-shadow:none}
   body.seqmode #incTop{display:none}
   body.incpast .p1bar, body.incpast .hadd, body.incpast .secfoot button[data-amtedit]{display:none}
@@ -786,9 +784,11 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
       <button type="button" class="ivimport" id="seqBtn">▶ 依序更新</button>
     </div>
     <div class="incmempty" id="incMEmpty" style="display:none">這個月沒有紀錄</div>
-    <div class="incsum">
-      <div class="l"><div class="k">收入合計</div><div class="v" id="incSumAmt"><small>NT$</small>0</div></div>
-      <div class="r"><span id="incSumDate">尚未更新過</span><b id="incSumCount" style="display:none">共 0 個帳戶</b></div>
+    <div class="ivcard ivsum incsum" id="incSumCard">
+      <div class="ivsumhd"><div class="k" id="incSumK">收入</div></div>
+      <div class="v" id="incSumAmt"><small>NT$</small>0</div>
+      <div class="c" id="incSumCmp"></div>
+      <div class="n" id="incSumPrev"></div>
     </div>
 <div class="alloc" id="alloc">
       <div class="alhead"><div class="ak" id="alTitle">資產配置</div><button type="button" id="alGo">調整目標 ›</button></div>
@@ -837,11 +837,9 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
         <div class="slt">股票內部（占股票）</div>
         <div class="sllab"><span><i style="background:#a9c2ec"></i>股票帳戶 <b id="slA">10%</b></span><span><i style="background:#4f7ccf"></i>定期定額 <b id="slD">65%</b></span><span><i style="background:#27458f"></i>個股 <b id="slG">25%</b></span></div>
         <div class="trkwrap" id="trkWB"><div class="trk"><div class="fill"><div class="sg" id="sgA" style="background:#a9c2ec;color:#27458f"></div><div class="sg" id="sgD" style="background:#4f7ccf"></div><div class="sg" id="sgG" style="background:#27458f"></div></div><div class="hd" id="hdA"></div><div class="hd" id="hdD"></div></div></div>
-        <div class="slhint">兩個圓點把股票切成三段，三段加起來是 100%</div>
       </div>
       <div class="stepper"><div>銀行預備金<small id="stSub">銀行 ÷ 近 6 個月平均支出</small></div><div class="sp"><button type="button" id="moMinus" aria-label="減少月數">−</button><b id="moVal">6 個月</b><button type="button" id="moPlus" aria-label="增加月數">＋</button></div></div>
       <div class="allive" id="alLive"></div>
-      <div class="alfoot">數字依一般理財原則，非投資建議，可自行調整</div>
       </div></div></div>
     </div>
     <div class="setcard" id="cuSet">
@@ -1009,7 +1007,7 @@ body{padding-top:calc(71.234375px + env(safe-area-inset-top, 0px))}
 <div class="toast" id="toast"></div>
 
 <script>
-const APP_VERSION = "26.1227.1852";
+const APP_VERSION = "26.1227.1905";
 (function(){
   var KEY = "balanceLauncher.v1";
   var CATS = ["銀行","電子支付","證券"];   // 「信用卡」分類已移除；舊資料若 cat 為信用卡，仍歸在「銀行」區塊的「銀行帳戶」顯示與計算
@@ -1744,12 +1742,7 @@ const APP_VERSION = "26.1227.1852";
     $("inRows").innerHTML = rows;
     // 還沒有任何帳戶：提示到「收入」分頁新增
     $("inEmpty").style.display = has ? "none" : "";
-    // 收入分頁：摘要列＋資產配置（第一層：銀行 vs 股票）
-    $("incSumAmt").innerHTML = '<small>NT$</small>'+(t.total<0?'−':'')+fmt(Math.abs(t.total));
-    var sd = $("incSumDate");
-    if(hi.latest){ var dd = daysSince(hi.latest.t); sd.innerHTML = '最後更新（'+(dd<=0?'今天':dd+' 天前')+'）<b class="'+(st?'stale':'')+'">'+ymd(hi.latest.t)+'</b>'; }
-    else sd.innerHTML = '<b>尚未更新過</b>';
-    $("incSumCount").textContent = cnt;
+    // 收入分頁：摘要卡由 renderIncMonth 依所選月份繪製；這裡只畫資產配置
     renderAllocCard(t, d, A);
   }
   function goIncome(){ setPage("income"); }
@@ -2117,6 +2110,33 @@ const APP_VERSION = "26.1227.1852";
     $("sections").style.display = show ? "" : "none";
     if(past) $("p1bar").style.display = "none";
   }
+
+  // 收入摘要卡：與支出摘要卡相同樣式，和上個月最後一次快照比較
+  // 顏色沿用總金額頁的資產變化：增加＝紅（--up），減少＝綠（--down），持平＝灰
+  function renderIncSum(month, t){
+    $("incSumK").textContent = incLabel(month) + " 收入";
+    $("incSumAmt").innerHTML = '<small>NT$</small>'+(t.total<0?'−':'')+fmt(Math.abs(t.total));
+    var pm = incShift(month, -1), prev = incSnapOf(pm);
+    var cmp = $("incSumCmp"), line = $("incSumPrev");
+    if(!prev){
+      cmp.style.display = "none";
+      cmp.className = "c";
+      cmp.textContent = "";
+      line.textContent = "沒有 " + incLabel(pm) + " 的資料，無法比較";
+      return;
+    }
+    var base = incNum(prev.total); if(base==null) base = 0;
+    // 上個月是舊版快照（沒有持股）時，用 cmpCur 把這次的持股扣掉再比
+    var curTotal = cmpCur(prev, t).total;
+    var diff = curTotal - base;
+    var pct;
+    if(base) pct = (diff>0?"+":diff<0?"−":"") + Math.abs(diff/Math.abs(base)*100).toFixed(1) + "%";
+    else pct = diff===0 ? "0.0%" : "—";
+    cmp.style.display = "";
+    cmp.className = "c " + (diff>0?"up":diff<0?"down":"flat");
+    cmp.textContent = "收入" + (diff>0?"增加":diff<0?"減少":"持平") + " " + pct + "（" + (diff>0?"+":diff<0?"−":"") + fmt(Math.abs(diff)) + "）" + (diff>0?"▲":diff<0?"▼":"—");
+    line.textContent = incLabel(pm) + " 收入 NT$ " + (base<0?"−":"") + fmt(Math.abs(base));
+  }
   function renderIncMonth(){
     var cur = incCurKey();
     if(!incSel || incSel > cur) incSel = cur;
@@ -2133,6 +2153,7 @@ const APP_VERSION = "26.1227.1852";
     if(!past){
       document.body.classList.remove("incpast");
       incSetVisible(false, false);
+      renderIncSum(cur, computeTotals(state.apps, null, state.holdings));
       return;
     }
     if(editMode){ editMode=false; document.body.classList.remove("editmode"); $("editBtn").textContent="編輯"; }
@@ -2142,11 +2163,9 @@ const APP_VERSION = "26.1227.1852";
     incSnap = sn;
     incSetVisible(true, false);
     var t = incTotals(sn);
+    renderIncSum(incSel, t);
     var d = pieSVG(t.bank, t.stock);
     var A = allocAlerts(t);
-    $("incSumAmt").innerHTML = '<small>NT$</small>'+(t.total<0?'−':'')+fmt(Math.abs(t.total));
-    var sd = $("incSumDate"), dd = daysSince(sn.t);
-    sd.innerHTML = '最後更新（'+(dd<=0?'今天':dd+' 天前')+'）<b>'+ymd(sn.t)+'</b>';
     renderAllocCard(t, d, A);
     if(!t.holdKnown){
       // 舊版快照沒有持股明細：股票內部只顯示股票合計，不拿現在的持股充數
@@ -2885,7 +2904,7 @@ const APP_VERSION = "26.1227.1852";
     order.forEach(function(k){ if(byC[k]) h += '<i style="width:'+(byC[k]/total*100).toFixed(2)+'%;background:'+catColor(k)+'"></i>'; });
     h += '</div><div class="ivcats">';
     order.forEach(function(k){ var a=byC[k]||0; h += '<span><i style="background:'+catColor(k)+'"></i>'+k+' <b>'+fmt(a)+'</b>（'+(total?Math.round(a/total*100):0)+'%）</span>'; });
-    h += '</div><div class="ivnote">分類順序：① 店名關鍵字（符合的字越長越優先）② 店名看不出來時，依品項推測（標示「自動猜」）③ 都沒有 → 其他。</div></div>';
+    h += '</div></div>';
     h += topHtml;
     // 發票清單（依日期，新到舊）：預設收折
     h += '<div class="ivcard ivlcard'+(invListOpen?' open':'')+'"><div class="ivlhead" id="ivListToggle" role="button" tabindex="0" aria-expanded="'+(invListOpen?'true':'false')+'"><h3>發票明細</h3><span class="cnt">共 '+list.length+' 張</span><span class="chev">›</span></div><div class="ivlbody">';
