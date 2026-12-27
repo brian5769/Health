@@ -813,6 +813,7 @@ input.sw:checked::after { left: 23px; }
 .bf-done-right .bf-sum { font-weight: 600; overflow-wrap: anywhere; text-align: right; }
 .bf-edit { flex: 0 0 auto; margin: 0; padding: 4px 12px; min-height: 32px; border-radius: 999px; border: 1px solid #b9cfc3; background: #fff; color: var(--accent-2); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 .bf-optional { font-weight: 600; font-size: 0.78rem; color: var(--muted); }
+.bf-row .hd > span:first-child { white-space: nowrap; }
 .bf-row .choice-grid.bf-bowel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
 .bf-row .choice.bf-bowel { padding: 8px 2px; font-size: 15px; white-space: nowrap; min-width: 0; }
 
@@ -1267,7 +1268,7 @@ input.sw:checked::after { left: 23px; }
   <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-  const APP_VERSION = "26.1227.1535";
+  const APP_VERSION = "26.1227.1639";
 (function () {
   "use strict";
 
@@ -5174,11 +5175,42 @@ input.sw:checked::after { left: 23px; }
     return "<div class=\"bf-bw-time\"><label>時間</label><input type=\"time\" data-bf=\"bw-time\" data-scope=\"" + scope + "\" data-key=\"" + escapeHtml(String(key)) + "\" value=\"" + escapeHtml(time || "") + "\"></div>";
   }
 
+  /* pending bowel state inside the sheet: existing (minus deleted, with edits) + staged drafts + a picked-but-unstaged add */
+  function bfBowelPending(bf, day) {
+    var bw = bf.bw;
+    var out = [];
+    bowelEntriesOfDay(day).forEach(function (e, i) {
+      var ed = bw.edits[bfBowelKey(e, i)] || {};
+      if (ed.deleted) return;
+      var cat = ed.cat || e.category;
+      out.push({ time: ed.time || fmtTimeHm(e.timestamp), label: bowelTypeText(Object.assign({}, e, { category: cat })) });
+    });
+    bw.drafts.forEach(function (d) { out.push({ time: d.time, label: bowelTypeText({ category: d.cat }) }); });
+    if (bw.add && bw.add.cat) out.push({ time: bfValidHm(bw.add.time) ? bw.add.time : "", label: bowelTypeText({ category: bw.add.cat }) });
+    out.sort(function (a, b) { return String(a.time).localeCompare(String(b.time)); });
+    return out;
+  }
+  /* 1 entry: 「✓ 14:08 正常」; 2+ entries: 「✓ N 筆」 (listing two wraps and breaks 排便 / type labels) */
+  function bfBowelSummary(items) {
+    if (items.length === 1) return "✓ " + escapeHtml((items[0].time ? items[0].time + " " : "") + items[0].label);
+    return "✓ " + items.length + " 筆";
+  }
+
   function bfBowelSectionHtml(bf, day) {
     var bw = bf.bw;
+    var edit = bf.edit || {};
+    if (!edit.bowel) {
+      var pend = bfBowelPending(bf, day);
+      if (pend.length) {
+        return "<div class=\"bf-row done bf-bw\">" + bfDoneHead("🚽", "排便", bfBowelSummary(pend), "bowel") + "</div>";
+      }
+      return "<div class=\"bf-row done bf-bw bf-bw-empty\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-done-right\"><span class=\"bf-sum bf-optional\">選填・未記錄</span>" +
+        "<button type=\"button\" class=\"bf-edit\" data-bf=\"edit\" data-item=\"bowel\">補登</button></span></div></div>";
+    }
     var list = bowelEntriesOfDay(day);
     var visible = list.filter(function (e, i) { var ed = bw.edits[bfBowelKey(e, i)]; return !(ed && ed.deleted); });
-    var h = "<div class=\"bf-row bf-bw\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-optional\">選填</span></div><div class=\"bf-body\">";
+    var h = "<div class=\"bf-row bf-bw bf-bw-open\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-done-right\"><span class=\"bf-optional\">選填</span>" +
+      "<button type=\"button\" class=\"bf-edit\" data-bf=\"bw-collapse\">收起</button></span></div><div class=\"bf-body\">";
     if (list.length) {
       h += "<div class=\"bf-bw-list\">" + list.map(function (e, i) {
         var k = bfBowelKey(e, i);
@@ -5425,6 +5457,12 @@ input.sw:checked::after { left: 23px; }
         bf.bowel = bl.length ? bl[bl.length - 1].category : "";
       }
       bf.skip[ek] = false;
+    }
+    else if (act === "bw-collapse") {
+      bfSyncBowelInputs();
+      bf.edit = bf.edit || {};
+      bf.edit.bowel = false;
+      if (bf.bw) bf.bw.openKey = null;
     }
     else if (act === "bw-edit" || act === "bw-pick" || act === "bw-done" || act === "bw-del" || act === "bw-add-open" || act === "bw-add-cancel" || act === "bw-add-more" || act === "bw-draft-del") {
       bfSyncBowelInputs();
