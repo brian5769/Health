@@ -855,6 +855,48 @@ input.sw:checked::after { left: 23px; }
 .bf-bw-add { margin-top: 4px; padding: 10px; border: 1px dashed #cfc7b8; border-radius: 12px; background: #fff; }
 .bf-bw-add-title { margin: 0 0 8px; font-weight: 700; font-size: 0.9rem; }
 .bf-bw-note { margin: 6px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
+
+/* ===== 1227d preview: AI 健康評估時間（每月提醒，設定樣式比照記帳本補登提醒） ===== */
+#bfSettingsCard { position: relative; overflow: visible; }
+#bfSettingsCard.aer-open { z-index: 40; }
+.aer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 32px; }
+.aer-head h2 { margin: 0; flex: 1 1 auto; min-width: 0; }
+.aer-row { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+.aer-row .aer-lb { flex: 1; min-width: 0; font-size: 0.98rem; font-weight: 700; }
+.aer-slot { position: relative; flex: 0 0 auto; width: 128px; min-height: 34px; display: grid; align-items: center; justify-items: end; }
+.aer-slot > * { grid-area: 1 / 1; }
+.aer-pill { display: inline-flex; align-items: center; gap: 4px; margin: 0; border: 1px solid var(--line); background: #fff; color: var(--accent-2); border-radius: 999px; padding: 6px 10px 6px 13px; font-size: 0.86rem; font-weight: 700; white-space: nowrap; cursor: pointer; transition: opacity .16s ease; }
+.aer-pill b { font-variant-numeric: tabular-nums; }
+.aer-pill .aer-ch { font-size: 0.75rem; line-height: 1; opacity: .75; display: inline-block; transition: transform .25s ease; margin-left: 1px; }
+.aer-pill[aria-expanded="true"] { border-color: var(--accent); }
+.aer-pill.aer-off { color: var(--muted); background: #f7f3ec; }
+.aer-pill[aria-expanded="true"] .aer-ch { transform: rotate(180deg); }
+.aer-row.aer-wopen .aer-pill { opacity: 0; visibility: hidden; pointer-events: none; }
+.aer-drop { position: absolute; right: 0; top: auto; bottom: -6px; transform-origin: right bottom; width: 128px; transform: scale(.86); opacity: 0; visibility: hidden; pointer-events: none; transition: transform .2s ease, opacity .18s ease, visibility 0s linear .2s; z-index: 45; }
+.aer-drop.aer-dopen { transform: scale(1); opacity: 1; visibility: visible; pointer-events: auto; transition: transform .2s ease, opacity .18s ease; }
+.aer-dropbox { box-sizing: border-box; width: 128px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 6px 18px rgba(60, 48, 32, .16); padding: 4px; }
+.aer-wheel { position: relative; height: 96px; border-radius: 10px; overflow: hidden; }
+.aer-band { position: absolute; left: 3px; right: 3px; top: 32px; height: 32px; border-radius: 9px; background: rgba(61, 107, 90, .12); pointer-events: none; z-index: 0; }
+.aer-scroll { position: relative; z-index: 1; height: 96px; overflow-y: auto; overflow-x: hidden; scroll-snap-type: y mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; scrollbar-width: none; padding: 32px 0; box-sizing: border-box; outline: none; touch-action: pan-y; }
+.aer-scroll::-webkit-scrollbar { display: none; }
+.aer-it { height: 32px; display: flex; align-items: center; justify-content: center; scroll-snap-align: center; font-size: 0.9rem; font-weight: 500; color: var(--ink); cursor: pointer; user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; transform-origin: center center; will-change: transform, opacity; white-space: nowrap; }
+.aer-it.aer-ctr { font-weight: 700; }
+.aer-fade { position: absolute; left: 0; right: 0; height: 24px; pointer-events: none; z-index: 2; }
+.aer-fade.aer-ft { top: 0; background: linear-gradient(to bottom, #fff 0%, rgba(255,255,255,.65) 45%, rgba(255,255,255,0) 100%); }
+.aer-none { display: block; width: 100%; box-sizing: border-box; margin: 3px 0 0; height: 30px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 0 0 9px 9px; padding: 0; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.aer-none.aer-none-on { background: var(--accent); border-top-color: transparent; color: #fff; border-radius: 8px; }
+.aer-fade.aer-fb { bottom: 0; background: linear-gradient(to top, #fff 0%, rgba(255,255,255,.65) 45%, rgba(255,255,255,0) 100%); }
+/* 今日頁提醒區：AI 評估提醒，樣式同補登提醒 */
+.rm-one.k-ai { background: #eef5f0; border-color: #c9dccf; color: #24562f; }
+.rm-row.k-ai { color: #24562f; }
+.k-ai .rm-btn { background: #3d6b57; border-color: #3d6b57; color: #fff; }
+.k-ai .rm-btn.aer-skip-btn { background: #fff; border-color: #b7d8c0; color: #24562f; }
+.aer-acts { display: flex; gap: 6px; flex: 0 0 auto; }
+.aer-acts .rm-btn { padding: 4px 11px; }
+/* 1227d: AI 設定「其他設定」收摺 */
+.ai-other > .card-head { margin-bottom: 0; }
+.ai-other-sub > .card-head { margin-bottom: 4px; }
+#aiOtherBody > .set-sub { margin-top: 14px; }
 </style>
 </head>
 <body>
@@ -1135,13 +1177,24 @@ input.sw:checked::after { left: 23px; }
           <span class="sw-text"><b>隔天補登提醒</b><small id="bfMasterState">開啟</small></span>
           <input type="checkbox" class="sw" id="bfMaster" checked>
         </label>
-        <p class="ai-note">選擇昨天漏記時要提醒補登的項目（不檢查早餐）：</p>
+        <p class="ai-note">選擇昨天漏記時要提醒補登的項目：</p>
         <div class="bf-set-items" id="bfSetItems">
+          <label class="ck-row"><input type="checkbox" data-bf-set="breakfast"><span>早餐</span></label>
           <label class="ck-row"><input type="checkbox" data-bf-set="lunch" checked><span>午餐</span></label>
           <label class="ck-row"><input type="checkbox" data-bf-set="dinner" checked><span>晚餐</span></label>
           <label class="ck-row"><input type="checkbox" data-bf-set="water" checked><span>水分</span></label>
           <label class="ck-row"><input type="checkbox" data-bf-set="sleep" checked><span>睡眠</span></label>
           <label class="ck-row"><input type="checkbox" data-bf-set="mood" checked><span>心情</span></label>
+        </div>
+        <div class="aer-row" id="aerRow">
+          <span class="aer-lb" id="aerDayLb">AI 健康評估提醒</span>
+          <div class="aer-slot">
+            <button type="button" class="aer-pill" id="aerDayBtn" aria-labelledby="aerDayLb aerDayTxt" aria-expanded="false" aria-controls="aerDrop"><span id="aerDayTxt">每月 <b>25</b> 號</span><span class="aer-ch" aria-hidden="true">▾</span></button>
+            <div class="aer-drop" id="aerDrop" aria-hidden="true"><div class="aer-dropbox">
+              <div class="aer-wheel"><div class="aer-band" aria-hidden="true"></div><div class="aer-scroll" id="aerWheel" tabindex="0" role="listbox" aria-label="AI 健康評估每月提醒日期"></div><div class="aer-fade aer-ft" aria-hidden="true"></div><div class="aer-fade aer-fb" aria-hidden="true"></div></div>
+              <button type="button" class="aer-none" id="aerNone">不提醒</button>
+            </div></div>
+          </div>
         </div>
       </section>
       <section class="card ai-settings" id="aiSettingsCard" aria-labelledby="aiSettingsTitle">
@@ -1174,10 +1227,13 @@ input.sw:checked::after { left: 23px; }
           <div id="aiModelList" class="ai-model-list hidden" aria-live="polite"></div>
         </div>
 
-        <div class="set-sub" id="aiAdvCard">
-          <div class="card-head"><h3 class="set-h3">進階參數</h3><button type="button" class="more-btn" id="aiAdvMore" aria-expanded="false" aria-controls="aiAdvBody">更多</button></div>
+        <div class="set-sub ai-other" id="aiOtherCard">
+          <div class="card-head"><h3 class="set-h3" id="aiOtherTitle">其他設定</h3><button type="button" class="more-btn" id="aiOtherMore" aria-expanded="false" aria-controls="aiOtherBody">更多</button></div>
+          <div class="hidden" id="aiOtherBody">
+        <div class="ai-other-sub" id="aiAdvCard">
+          <div class="card-head"><h3 class="set-h3">進階參數</h3></div>
           <p class="ai-note" id="aiAdvSummary"></p>
-          <div class="hidden" id="aiAdvBody">
+          <div id="aiAdvBody">
             <label for="aiEffort">推理深度（reasoning.effort）</label>
             <select id="aiEffort">
               <option value="">預設（不指定）</option>
@@ -1207,16 +1263,18 @@ input.sw:checked::after { left: 23px; }
         </div>
 
         <div class="set-sub" id="aiMemCard">
-          <div class="card-head"><h3 class="set-h3">AI 追蹤記憶</h3><button type="button" class="more-btn" id="aiMemMore" aria-expanded="false" aria-controls="aiMemBody">更多</button></div>
+          <div class="card-head"><h3 class="set-h3">AI 追蹤記憶</h3></div>
           <label class="sw-row" for="aiMemToggle">
             <span class="sw-text"><b>評斷時參考先前追蹤摘要</b><small id="aiMemCount">目前已存 0 筆記憶</small></span>
             <input type="checkbox" class="sw" id="aiMemToggle" checked>
           </label>
-          <div class="hidden" id="aiMemBody">
+          <div id="aiMemBody">
             <div id="aiMemList" class="ai-mem-list"></div>
           </div>
           <button type="button" class="btn secondary" id="aiMemClear">清除記憶</button>
           <p class="ai-note">每月只保留當月最新一份追蹤摘要（同月重評會自動覆蓋），僅存在本機、不會出現在匯出檔。</p>
+        </div>
+          </div>
         </div>
       </section>
       <div class="card">
@@ -1268,7 +1326,7 @@ input.sw:checked::after { left: 23px; }
   <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-  const APP_VERSION = "26.1227.1639";
+  const APP_VERSION = "26.1227.1852";
 (function () {
   "use strict";
 
@@ -1443,9 +1501,9 @@ input.sw:checked::after { left: 23px; }
     { code: "good", zh: "良好", hint: "7 小時以上", score: 100 }
   ];
   var SCORE_WEIGHTS = { diet: 35, sleep: 25, water: 20, mood: 20 };
-  var BF_ITEMS = ["lunch", "dinner", "water", "sleep", "mood"];
+  var BF_ITEMS = ["breakfast", "lunch", "dinner", "water", "sleep", "mood"];
   var BF_SKIP_ITEMS = BF_ITEMS.concat(["food"]);
-  var BF_LABEL = { lunch: "午餐", dinner: "晚餐", food: "飲食", water: "水分", sleep: "睡眠", mood: "心情" };
+  var BF_LABEL = { breakfast: "早餐", lunch: "午餐", dinner: "晚餐", food: "飲食", water: "水分", sleep: "睡眠", mood: "心情" };
 
   function bloatLevelOf(e) {
     var n = Number(e && e.bloating);
@@ -3289,7 +3347,7 @@ input.sw:checked::after { left: 23px; }
     if (item && day) removeSkip(day, item);
     if (kind === "foods" && day) {
       var mt = entry.meal_type || entry.meal;
-      if (mt === "lunch" || mt === "dinner") removeSkip(day, mt);
+      if (mt === "breakfast" || mt === "lunch" || mt === "dinner") removeSkip(day, mt);
     }
     if (kind === "foods") applyBackfillFromSheet(entry, day);
     return entry;
@@ -4860,10 +4918,22 @@ input.sw:checked::after { left: 23px; }
       if (st.missing.length && hasEarlierRecords()) items.push({ k: "bf", st: st });
       else items.push({ k: "bfdone", st: st });
     }
+    if (typeof aerShouldShow === "function" && aerShouldShow()) items.push({ k: "ai" });
     return items;
   }
 
   function reminderParts(it) {
+    if (it.k === "ai") {
+      var acfg = aerSettings();
+      var an = nowDate();
+      var aeff = aerEffectiveDay(an.getFullYear(), an.getMonth(), acfg.day);
+      return {
+        text: "🗓️ 本月該跑一次 AI 健康評斷",
+        sub: "每月 " + acfg.day + " 號提醒" + (aeff !== acfg.day ? "（本月為 " + (an.getMonth() + 1) + "/" + aeff + "）" : ""),
+        btn: "<span class=\"aer-acts\"><button type=\"button\" class=\"rm-btn\" data-aer-go=\"1\">查看</button>" +
+          "<button type=\"button\" class=\"rm-btn aer-skip-btn\" data-aer-skip=\"1\" aria-label=\"本月略過 AI 健康評斷提醒\">略過</button></span>"
+      };
+    }
     if (it.k === "mood") {
       return { text: "🙂 今天還沒記心情", btn: "<button type=\"button\" class=\"rm-btn\" data-rm=\"mood\">去記錄</button>" };
     }
@@ -4923,6 +4993,7 @@ input.sw:checked::after { left: 23px; }
   function renderWaterReminder() {
     updateHomeButtons();
     renderReminders();
+    renderAerRemind();
   }
   function renderBackfillBanner() { renderReminders(); }
 
@@ -4988,14 +5059,15 @@ input.sw:checked::after { left: 23px; }
 
   /* ---------- backfill reminder settings (local only) ---------- */
   var BF_SET_STORE = "healthTracker.backfillSettings";
-  var BF_SET_KEYS = ["lunch", "dinner", "water", "sleep", "mood"];
+  var BF_SET_KEYS = ["breakfast", "lunch", "dinner", "water", "sleep", "mood"];
   function bfSettings() {
-    var out = { enabled: true, lunch: true, dinner: true, water: true, sleep: true, mood: true };
+    var out = { enabled: true, breakfast: false, lunch: true, dinner: true, water: true, sleep: true, mood: true };
     try {
       var o = JSON.parse(localStorage.getItem(BF_SET_STORE) || "null");
       if (o && typeof o === "object") {
         if (o.enabled === false) out.enabled = false;
         BF_SET_KEYS.forEach(function (k) { if (o[k] === false) out[k] = false; });
+        if (o.breakfast === true) out.breakfast = true;
       }
     } catch (e) {}
     return out;
@@ -5010,7 +5082,8 @@ input.sw:checked::after { left: 23px; }
     $("bfMasterState").textContent = cfg.enabled ? "開啟" : "關閉";
     $("bfSetItems").classList.toggle("is-off", !cfg.enabled);
     document.querySelectorAll("#bfSetItems [data-bf-set]").forEach(function (c) {
-      c.checked = cfg[c.getAttribute("data-bf-set")] !== false;
+      var sk = c.getAttribute("data-bf-set");
+      c.checked = sk === "breakfast" ? cfg.breakfast === true : cfg[sk] !== false;
       c.disabled = !cfg.enabled;
     });
   }
@@ -5077,6 +5150,7 @@ input.sw:checked::after { left: 23px; }
     var st = {
       day: day,
       foodCount: foods.length,
+      breakfast: mealFoodsOfDay(day, "breakfast"),
       lunch: mealFoodsOfDay(day, "lunch"),
       dinner: mealFoodsOfDay(day, "dinner"),
       water: entryForDate("waters", day),
@@ -5085,9 +5159,11 @@ input.sw:checked::after { left: 23px; }
       enabled: cfg.enabled,
       missing: []
     };
+    st.breakfastCount = st.breakfast.length;
     st.lunchCount = st.lunch.length;
     st.dinnerCount = st.dinner.length;
     if (!cfg.enabled) return st;
+    if (cfg.breakfast && !st.breakfastCount && !isSkipped(day, "breakfast")) st.missing.push("breakfast");
     if (cfg.lunch && !st.lunchCount && !isSkipped(day, "lunch")) st.missing.push("lunch");
     if (cfg.dinner && !st.dinnerCount && !isSkipped(day, "dinner")) st.missing.push("dinner");
     if (cfg.water && !st.water && !isSkipped(day, "water") && day < waterTodayKey()) st.missing.push("water");
@@ -5109,7 +5185,7 @@ input.sw:checked::after { left: 23px; }
 
   function openBackfill() {
     var st = backfillStatus();
-    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {}, lunchText: "", dinnerText: "", bowel: "", edit: {},
+    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {}, breakfastText: "", lunchText: "", dinnerText: "", bowel: "", edit: {},
       bw: { edits: {}, openKey: null, drafts: [], addOpen: false, add: { cat: "", time: bowelEntriesOfDay(st.day).length ? "18:00" : "09:00" } } };
     state.bfOpen = true;
     renderBackfillSheet();
@@ -5260,7 +5336,9 @@ input.sw:checked::after { left: 23px; }
     var edit = bf.edit || (bf.edit = {});
     var h = "<div class=\"bf-grab\"></div><h2>補登昨天（" + escapeHtml(dayLabelShort(day)) + "）</h2>" +
       "<p class=\"hint\">可補填昨天漏記項目，或點「修改」更新已記內容。</p>";
-    [["lunch", "🍚", "午餐", "輸入昨天午餐內容，例如：雞腿飯"], ["dinner", "🍱", "晚餐", "輸入昨天晚餐內容，例如：牛肉麵"]].forEach(function (m) {
+    var bfMeals = [["lunch", "🍚", "午餐", "輸入昨天午餐內容，例如：雞腿飯"], ["dinner", "🍱", "晚餐", "輸入昨天晚餐內容，例如：牛肉麵"]];
+    if (bfSettings().breakfast || (st.breakfast || []).length) bfMeals.unshift(["breakfast", "🥣", "早餐", "輸入昨天早餐內容，例如：蛋餅"]);
+    bfMeals.forEach(function (m) {
       var k = m[0];
       var logged = st[k] || [];
       var skipped = !logged.length && isSkipped(day, k);
@@ -5324,7 +5402,7 @@ input.sw:checked::after { left: 23px; }
     var edit = bf.edit || {};
     var missing = {};
     st.missing.forEach(function (k) { missing[k] = true; });
-    ["lunch", "dinner", "water", "sleep", "mood"].forEach(function (k) { if (edit[k]) missing[k] = true; });
+    ["breakfast", "lunch", "dinner", "water", "sleep", "mood"].forEach(function (k) { if (edit[k]) missing[k] = true; });
     if (!bf.skip.mood && bf.stress && !bf.mood && missing.mood) { toast("請選悠閒或忙碌"); return false; }
     var did = 0;
     document.querySelectorAll('#bfSheet [data-bf="meal-input"]').forEach(function (inp) {
@@ -5334,7 +5412,7 @@ input.sw:checked::after { left: 23px; }
     if (wi && wi.value !== "") { bf.water = clampWater(wi.value); bf.waterTouched = true; }
     BF_ITEMS.forEach(function (k) { if (bf.skip[k]) { addSkip(day, k); did++; } });
     var now = nowIso();
-    [["lunch", 12, 30], ["dinner", 19, 0]].forEach(function (m) {
+    [["breakfast", 8, 0], ["lunch", 12, 30], ["dinner", 19, 0]].forEach(function (m) {
       var k = m[0];
       var txt = String(bf[k + "Text"] || "").trim();
       if (bf.skip[k] || !missing[k] || !txt) return;
@@ -5440,7 +5518,7 @@ input.sw:checked::after { left: 23px; }
       bf.edit = bf.edit || {};
       bf.edit[ek] = true;
       var stE = backfillStatus(bf.day);
-      if (ek === "lunch" || ek === "dinner") {
+      if (ek === "breakfast" || ek === "lunch" || ek === "dinner") {
         var lg = stE[ek] || [];
         bf[ek + "Text"] = lg.length ? String(lg[lg.length - 1].items || "") : "";
       } else if (ek === "water") {
@@ -5692,6 +5770,8 @@ input.sw:checked::after { left: 23px; }
       if (del) { confirmDelete(del.getAttribute("data-kind"), del.getAttribute("data-id")); return; }
       var row = e.target.closest(".today-entry.tap");
       if (row) { startEdit(row.getAttribute("data-edit-kind"), row.getAttribute("data-edit-id")); return; }
+      if (e.target.closest("[data-aer-skip]")) { aerDismissMonth(); return; }
+      if (e.target.closest("[data-aer-go]")) { aerGoToAiCard(); return; }
       if (e.target.closest("[data-bf-open]")) { openBackfill(); return; }
       if (e.target.closest("#todayScore")) { showTab("records"); return; }
     });
@@ -6327,6 +6407,7 @@ input.sw:checked::after { left: 23px; }
       box.innerHTML = "";
       box.classList.add("hidden");
     }
+    renderAerRemind();
   }
 
   function renderAiMemory() {
@@ -6575,8 +6656,7 @@ input.sw:checked::after { left: 23px; }
       renderAiSettings(); renderAiHome();
       toast("已選擇模型：" + id);
     });
-    bindMoreToggle("aiAdvMore", "aiAdvBody");
-    bindMoreToggle("aiMemMore", "aiMemBody");
+    bindMoreToggle("aiOtherMore", "aiOtherBody");
     $("aiEffort").addEventListener("change", function () {
       var p = aiGetParams();
       p.effort = $("aiEffort").value;
@@ -6643,6 +6723,7 @@ input.sw:checked::after { left: 23px; }
     bindEvents();
     bindAiHealth();
     bindBfSettings();
+    bindAer();
     $("foodWhen").value = nowLocalValue();
     $("bowelWhen").value = nowLocalValue();
     $("moodWhen").value = nowLocalValue();
@@ -6741,6 +6822,183 @@ input.sw:checked::after { left: 23px; }
       setNow: function (v) { state.nowOverride = v == null || v === "" ? null : new Date(v).getTime(); renderWaterReminder(); },
       version: 1
     };
+  }
+
+  /* ---------- AI 健康評估時間：每月提醒（只在 App 內顯示，不會自動執行 AI） ---------- */
+  var AER_STORE = "healthTracker.ai.evalReminder";
+  var AER_WH = 32;
+  var aerWheelOpen = false;
+  var aerWheelState = { lock: false, timer: null, moved: false, raf: 0 };
+  function aerSettings() {
+    var out = { enabled: true, day: 25, dismissedMonth: "" };
+    try {
+      var o = JSON.parse(localStorage.getItem(AER_STORE) || "null");
+      if (o && typeof o === "object") {
+        if (o.enabled === false) out.enabled = false;
+        var d = Number(o.day);
+        if (isFinite(d) && d >= 1 && d <= 31) out.day = Math.round(d);
+        if (typeof o.dismissedMonth === "string") out.dismissedMonth = o.dismissedMonth;
+      }
+    } catch (e) {}
+    return out;
+  }
+  function aerSave(cfg) { try { localStorage.setItem(AER_STORE, JSON.stringify(cfg)); } catch (e) {} }
+  function aerMonthKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+  function aerEffectiveDay(y, m0, day) {
+    var last = new Date(y, m0 + 1, 0).getDate();
+    return Math.min(day, last);
+  }
+  function aerShouldShow() {
+    var cfg = aerSettings();
+    if (!cfg.enabled) return false;
+    var n = nowDate();
+    var eff = aerEffectiveDay(n.getFullYear(), n.getMonth(), cfg.day);
+    if (n.getDate() < eff) return false;
+    if (cfg.dismissedMonth === aerMonthKey(n)) return false;
+    var res = aiGetResult();
+    if (res && res.at) {
+      var k = localDateKey(res.at);
+      var start = n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(eff);
+      if (k && k >= start && k <= todayKey()) return false;
+    }
+    return true;
+  }
+  /* 提醒顯示在今日頁原本的提醒區（與補登提醒同一個位置） */
+  function renderAerRemind() {
+    if (typeof renderReminders === "function") renderReminders();
+  }
+  function aerGoToAiCard() {
+    var card = $("aiHealthCard");
+    if (!card) return;
+    showTab("home");
+    var tb = document.querySelector(".tabs").getBoundingClientRect().bottom;
+    window.scrollTo({ top: Math.max(0, window.scrollY + card.getBoundingClientRect().top - tb - 12), behavior: "smooth" });
+    card.classList.add("ai-flash");
+    setTimeout(function () { card.classList.remove("ai-flash"); }, 1600);
+  }
+  function aerDismissMonth() {
+    var cfg = aerSettings();
+    cfg.dismissedMonth = aerMonthKey(nowDate());
+    aerSave(cfg);
+    renderAerRemind();
+    toast("本月不再提醒 AI 健康評斷");
+  }
+  function aerSetDay(day) {
+    day = Math.max(1, Math.min(31, Math.round(Number(day) || 25)));
+    var cfg = aerSettings();
+    if (cfg.day !== day || !cfg.enabled) { cfg.day = day; cfg.enabled = true; aerSave(cfg); }
+    renderAerSettings();
+    renderAerRemind();
+  }
+  function aerWheelBuild() {
+    var w = $("aerWheel");
+    if (w.children.length) return;
+    var h = "";
+    for (var i = 1; i <= 31; i++) h += '<div class="aer-it" role="option" data-aer-d="' + i + '">每月 ' + i + " 號</div>";
+    w.innerHTML = h;
+  }
+  function aerWheelPaint() {
+    var w = $("aerWheel"), c = w.scrollTop / AER_WH, its = w.children;
+    for (var i = 0; i < its.length; i++) {
+      var d = Math.abs(i - c);
+      its[i].style.opacity = Math.max(0.3, 1 - d * 0.27).toFixed(3);
+      its[i].style.transform = "scale(" + Math.max(0.72, 1 - d * 0.075).toFixed(3) + ")";
+      its[i].classList.toggle("aer-ctr", d < 0.5);
+      its[i].setAttribute("aria-selected", d < 0.5 ? "true" : "false");
+    }
+  }
+  function aerWheelIdx() { return Math.max(0, Math.min(30, Math.round($("aerWheel").scrollTop / AER_WH))); }
+  function aerWheelTo(day, smooth) {
+    var w = $("aerWheel");
+    if (smooth && w.scrollTo) w.scrollTo({ top: (day - 1) * AER_WH, behavior: "smooth" });
+    else w.scrollTop = (day - 1) * AER_WH;
+    aerWheelPaint();
+  }
+  function aerWheelCommit() {
+    var st = aerWheelState;
+    st.timer = null;
+    if (st.lock || !aerWheelOpen || !st.moved) return;
+    var day = aerWheelIdx() + 1;
+    st.moved = false;
+    aerSetDay(day);
+  }
+  function aerWheelSettle() {
+    var st = aerWheelState;
+    clearTimeout(st.timer);
+    st.timer = setTimeout(aerWheelCommit, 140);
+  }
+  function aerDropSet(open) {
+    var d = $("aerDrop"), st = aerWheelState;
+    if (!open && aerWheelOpen && st.moved) { st.lock = false; aerWheelCommit(); }
+    aerWheelOpen = !!open;
+    d.classList.toggle("aer-dopen", aerWheelOpen);
+    $("aerRow").classList.toggle("aer-wopen", aerWheelOpen);
+    $("bfSettingsCard").classList.toggle("aer-open", aerWheelOpen);
+    d.setAttribute("aria-hidden", aerWheelOpen ? "false" : "true");
+    $("aerDayBtn").setAttribute("aria-expanded", aerWheelOpen ? "true" : "false");
+    if (aerWheelOpen) {
+      aerWheelBuild();
+      st.lock = true; st.moved = false; clearTimeout(st.timer);
+      var day = aerSettings().day;
+      aerWheelTo(day, false);
+      requestAnimationFrame(function () { aerWheelTo(day, false); requestAnimationFrame(function () { st.lock = false; }); });
+    }
+  }
+  function renderAerSettings() {
+    if (!$("aerRow")) return;
+    var cfg = aerSettings();
+    $("aerDayTxt").innerHTML = cfg.enabled ? "每月 <b>" + cfg.day + "</b> 號" : "不提醒";
+    $("aerDayBtn").classList.toggle("aer-off", !cfg.enabled);
+    $("aerNone").classList.toggle("aer-none-on", !cfg.enabled);
+  }
+  function bindAer() {
+    if (!$("aerRow")) return;
+    var st = aerWheelState, w = $("aerWheel");
+    aerDropSet(false);
+    $("aerNone").addEventListener("click", function () {
+      var cfg = aerSettings();
+      st.moved = false; clearTimeout(st.timer);
+      cfg.enabled = false;   // 記住原本的日期，之後滾到某一天會恢復
+      aerSave(cfg);
+      aerDropSet(false);
+      renderAerSettings();
+      renderAerRemind();
+    });
+    $("aerDayBtn").addEventListener("click", function () { aerDropSet(!aerWheelOpen); });
+    w.addEventListener("scroll", function () {
+      if (!st.raf) st.raf = requestAnimationFrame(function () { st.raf = 0; aerWheelPaint(); });
+      if (st.lock) return;
+      st.moved = true;
+      var day = aerWheelIdx() + 1;
+      aerWheelSettle();
+    }, { passive: true });
+    w.addEventListener("scrollend", function () { if (!st.lock && st.moved) { clearTimeout(st.timer); aerWheelCommit(); } });
+    w.addEventListener("click", function (e) {
+      var it = e.target.closest("[data-aer-d]");
+      if (!it) return;
+      var day = Number(it.getAttribute("data-aer-d"));
+      if (day === aerWheelIdx() + 1) {
+        if (!aerSettings().enabled) aerSetDay(day);
+        aerDropSet(false);
+        return;
+      }
+      st.moved = true;
+      aerWheelTo(day, true);
+      aerWheelSettle();
+    });
+    w.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      st.moved = true;
+      aerWheelTo(Math.max(1, Math.min(31, aerWheelIdx() + 1 + d)), true);
+      aerWheelSettle();
+    });
+    document.addEventListener("click", function (e) {
+      if (aerWheelOpen && !e.target.closest("#aerDrop") && !e.target.closest("#aerDayBtn")) aerDropSet(false);
+    });
+    renderAerSettings();
+    renderAerRemind();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
