@@ -815,6 +815,45 @@ input.sw:checked::after { left: 23px; }
 .bf-optional { font-weight: 600; font-size: 0.78rem; color: var(--muted); }
 .bf-row .choice-grid.bf-bowel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
 .bf-row .choice.bf-bowel { padding: 8px 2px; font-size: 15px; white-space: nowrap; min-width: 0; }
+
+/* ===== 1227b: AI report hierarchy + multi-entry bowel backfill ===== */
+.ai-result .ai-day-card { background: #fff; border: 1px solid #e6dfd2; border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; box-shadow: 0 1px 2px rgba(60,50,30,0.04); }
+.ai-result .ai-day-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.ai-result .ai-date { flex: 0 0 auto; display: inline-block; padding: 1px 9px; border-radius: 999px; background: #e8f1ec; color: #1f4536; font-weight: 800; font-size: 16px; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ai-result .ai-prob { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 700; color: #231f1b; line-height: 1.4; overflow-wrap: anywhere; }
+.ai-result .ai-cause { margin: 5px 0 0; font-size: 13px; color: #6b645c; line-height: 1.55; }
+.ai-result .ai-cause-k { font-weight: 600; }
+.ai-result .ai-item { background: #fff; border: 1px solid #e6dfd2; border-radius: 12px; padding: 9px 12px; margin: 0 0 8px; }
+.ai-result .ai-item-title { margin: 0; font-size: 16px; font-weight: 700; color: #231f1b; line-height: 1.4; overflow-wrap: anywhere; }
+.ai-result .ai-item-detail { margin: 3px 0 0; font-size: 13px; color: #665f57; line-height: 1.55; overflow-wrap: anywhere; }
+.ai-result .ai-item-n { color: #285443; font-weight: 800; }
+.bf-bw-list { display: flex; flex-direction: column; gap: 6px; margin: 0 0 8px; }
+.bf-bw-item { border: 1px solid var(--line); border-radius: 12px; background: #f7f4ee; padding: 8px 10px; }
+.bf-bw-item.editing { background: #fff; border-color: #b9cfc3; }
+.bf-bw-item.draft { background: #eef5f0; border-color: #c5dccb; }
+.bf-bw-line { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.bf-bw-line .bf-edit, .bf-bw-line .bf-bw-del { margin-left: auto; }
+.bf-bw-time-lbl { font-weight: 800; font-variant-numeric: tabular-nums; color: #285443; min-width: 44px; }
+.bf-bw-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 0.88rem; border: 1px solid var(--line); background: #fff; }
+.bf-bw-badge.b-loose { background: #fbe9d8; border-color: #efc9a4; color: #8a4b12; }
+.bf-bw-badge.b-broken { background: #fdf3d3; border-color: #e8d48f; color: #6f5710; }
+.bf-bw-badge.b-normal { background: #e6f5ea; border-color: #b7d8c0; color: #1e4d32; }
+.bf-bw-badge.b-hard { background: #ece7f6; border-color: #cfc4e6; color: #4b3a73; }
+.bf-bw-changed { font-size: 0.74rem; color: #8a6d1c; font-weight: 700; }
+.bf-bw-new { font-size: 0.74rem; font-weight: 800; color: #1e4d32; background: #fff; border: 1px solid #b7d8c0; border-radius: 6px; padding: 0 6px; }
+.bf-bw-item.editing .bf-bowel-grid { margin-top: 8px; }
+.bf-bw-time { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.bf-bw-time label { margin: 0; font-size: 0.9rem; flex: 0 0 auto; }
+.bf-bw-time input[type="time"] { flex: 1 1 auto; min-width: 0; width: auto; min-height: 42px; padding: 6px 10px; font-size: 16px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.bf-bw-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.bf-bw-actions button, .bf-bw-del { margin: 0; min-height: 34px; padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 0.86rem; cursor: pointer; }
+.bf-bw-del { border: 1px solid #e2b8ae; background: #fff; color: #a23b2a; }
+.bf-bw-done { border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+.bf-bw-cancel { border: 1px solid var(--line); background: #fff; color: var(--muted); }
+.bf-bw-addbtn { display: block; width: 100%; margin: 0; min-height: 42px; border-radius: 12px; border: 1px dashed #9fbcac; background: #f4f8f5; color: var(--accent-2); font-weight: 700; cursor: pointer; }
+.bf-bw-add { margin-top: 4px; padding: 10px; border: 1px dashed #cfc7b8; border-radius: 12px; background: #fff; }
+.bf-bw-add-title { margin: 0 0 8px; font-weight: 700; font-size: 0.9rem; }
+.bf-bw-note { margin: 6px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.45; }
 </style>
 </head>
 <body>
@@ -1228,7 +1267,7 @@ input.sw:checked::after { left: 23px; }
   <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-  const APP_VERSION = "26.1227.1515";
+  const APP_VERSION = "26.1227.1535";
 (function () {
   "use strict";
 
@@ -5069,7 +5108,8 @@ input.sw:checked::after { left: 23px; }
 
   function openBackfill() {
     var st = backfillStatus();
-    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {}, lunchText: "", dinnerText: "", bowel: "", edit: {} };
+    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {}, lunchText: "", dinnerText: "", bowel: "", edit: {},
+      bw: { edits: {}, openKey: null, drafts: [], addOpen: false, add: { cat: "", time: bowelEntriesOfDay(st.day).length ? "18:00" : "09:00" } } };
     state.bfOpen = true;
     renderBackfillSheet();
     $("bfBack").classList.remove("hidden");
@@ -5099,11 +5139,85 @@ input.sw:checked::after { left: 23px; }
       "<button type=\"button\" class=\"bf-edit\" data-bf=\"edit\" data-item=\"" + item + "\">修改</button></span></div>";
   }
 
-  function bfBowelButtons(cur) {
+  function bfBowelButtons(cur, scope, key) {
     return "<div class=\"choice-grid bf-bowel-grid\">" + ["loose_watery", "broken", "normal", "hard"].map(function (c) {
       var b = findBowel(c);
-      return "<button type=\"button\" class=\"choice bf-bowel\" data-bf=\"bowel\" data-code=\"" + c + "\" aria-pressed=\"" + (cur === c) + "\">" + escapeHtml(b.zh) + "</button>";
+      return "<button type=\"button\" class=\"choice bf-bowel\" data-bf=\"bw-pick\" data-scope=\"" + scope + "\" data-key=\"" + escapeHtml(key || "") + "\" data-code=\"" + c + "\" aria-pressed=\"" + (cur === c) + "\">" + escapeHtml(b.zh) + "</button>";
     }).join("") + "</div>";
+  }
+
+  function bfBowelKey(e, i) { return e && e.id ? String(e.id) : "idx" + i; }
+  function bfBowelBadgeCls(e) {
+    var c = e && e.category;
+    return c === "loose_watery" ? "loose" : c === "broken" ? "broken" : c === "normal" ? "normal" : c === "hard" ? "hard" : "other";
+  }
+  function bfValidHm(v) { return /^\d{2}:\d{2}$/.test(String(v || "")); }
+
+  /* read bowel time inputs before any re-render */
+  function bfSyncBowelInputs() {
+    var bf = state.bf;
+    if (!bf || !bf.bw) return;
+    document.querySelectorAll('#bfSheet [data-bf="bw-time"]').forEach(function (inp) {
+      var scope = inp.getAttribute("data-scope");
+      var v = inp.value;
+      if (!bfValidHm(v)) return;
+      if (scope === "edit") {
+        var k = inp.getAttribute("data-key");
+        if (bf.bw.edits[k]) bf.bw.edits[k].time = v;
+      } else if (scope === "add") {
+        bf.bw.add.time = v;
+      }
+    });
+  }
+
+  function bfBowelTimeRow(scope, key, time) {
+    return "<div class=\"bf-bw-time\"><label>時間</label><input type=\"time\" data-bf=\"bw-time\" data-scope=\"" + scope + "\" data-key=\"" + escapeHtml(String(key)) + "\" value=\"" + escapeHtml(time || "") + "\"></div>";
+  }
+
+  function bfBowelSectionHtml(bf, day) {
+    var bw = bf.bw;
+    var list = bowelEntriesOfDay(day);
+    var visible = list.filter(function (e, i) { var ed = bw.edits[bfBowelKey(e, i)]; return !(ed && ed.deleted); });
+    var h = "<div class=\"bf-row bf-bw\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-optional\">選填</span></div><div class=\"bf-body\">";
+    if (list.length) {
+      h += "<div class=\"bf-bw-list\">" + list.map(function (e, i) {
+        var k = bfBowelKey(e, i);
+        var ed = bw.edits[k] || {};
+        if (ed.deleted) return "";
+        var cat = ed.cat || e.category;
+        var time = ed.time || fmtTimeHm(e.timestamp);
+        var label = bowelTypeText(Object.assign({}, e, { category: cat }));
+        if (bw.openKey === k) {
+          return "<div class=\"bf-bw-item editing\"><div class=\"bf-bw-line\"><span class=\"bf-bw-time-lbl\">" + escapeHtml(time) + "</span><span class=\"bf-bw-badge b-" + bfBowelBadgeCls({ category: cat }) + "\">" + escapeHtml(label) + "</span></div>" +
+            bfBowelButtons(cat, "edit", k) + bfBowelTimeRow("edit", k, time) +
+            "<div class=\"bf-bw-actions\"><button type=\"button\" class=\"bf-bw-del\" data-bf=\"bw-del\" data-key=\"" + escapeHtml(k) + "\">刪除</button>" +
+            "<button type=\"button\" class=\"bf-bw-done\" data-bf=\"bw-done\" data-key=\"" + escapeHtml(k) + "\">完成</button></div></div>";
+        }
+        var changed = (ed.cat && ed.cat !== e.category) || (ed.time && ed.time !== fmtTimeHm(e.timestamp));
+        return "<div class=\"bf-bw-item\"><div class=\"bf-bw-line\"><span class=\"bf-bw-time-lbl\">" + escapeHtml(time) + "</span><span class=\"bf-bw-badge b-" + bfBowelBadgeCls({ category: cat }) + "\">" + escapeHtml(label) + "</span>" +
+          (changed ? "<span class=\"bf-bw-changed\">已修改</span>" : "") +
+          "<button type=\"button\" class=\"bf-edit\" data-bf=\"bw-edit\" data-key=\"" + escapeHtml(k) + "\">修改</button></div></div>";
+      }).join("") + "</div>";
+    }
+    // drafts (new entries already staged)
+    if (bw.drafts.length) {
+      h += "<div class=\"bf-bw-list bf-bw-drafts\">" + bw.drafts.map(function (d, j) {
+        return "<div class=\"bf-bw-item draft\"><div class=\"bf-bw-line\"><span class=\"bf-bw-new\">新增</span><span class=\"bf-bw-time-lbl\">" + escapeHtml(d.time) + "</span><span class=\"bf-bw-badge b-" + bfBowelBadgeCls({ category: d.cat }) + "\">" + escapeHtml(bowelTypeText({ category: d.cat })) + "</span>" +
+          "<button type=\"button\" class=\"bf-bw-del\" data-bf=\"bw-draft-del\" data-key=\"" + j + "\">移除</button></div></div>";
+      }).join("") + "</div>";
+    }
+    var hasAny = visible.length || bw.drafts.length;
+    if (bw.addOpen || !hasAny) {
+      h += "<div class=\"bf-bw-add" + (hasAny ? "" : " first") + "\">" + (hasAny ? "<p class=\"bf-bw-add-title\">新增排便</p>" : "<p class=\"bf-bw-add-title\">昨天還沒有排便紀錄，可直接選擇補登</p>") +
+        bfBowelButtons(bw.add.cat, "add", "") + bfBowelTimeRow("add", "", bw.add.time) +
+        "<div class=\"bf-bw-actions\">" + (hasAny ? "<button type=\"button\" class=\"bf-bw-cancel\" data-bf=\"bw-add-cancel\">取消</button>" : "") +
+        "<button type=\"button\" class=\"bf-bw-done\" data-bf=\"bw-add-more\">再加一筆</button></div>" +
+        "<p class=\"bf-bw-note\">選好類別後按「儲存補登」就會加入；要再記一筆可按「再加一筆」。</p></div>";
+    } else {
+      h += "<button type=\"button\" class=\"bf-bw-addbtn\" data-bf=\"bw-add-open\">＋ 新增排便</button>";
+    }
+    h += "</div></div>";
+    return h;
   }
 
   function renderBackfillSheet() {
@@ -5162,14 +5276,8 @@ input.sw:checked::after { left: 23px; }
           return "<button type=\"button\" class=\"stress-btn\" data-bf=\"stress\" data-level=\"" + n + "\" aria-pressed=\"" + (bf.stress === n) + "\">" + n + "</button>";
         }).join("") + "</div></div></div>";
     }
-    var bws = bowelEntriesOfDay(day);
-    if (bws.length && !edit.bowel) {
-      h += "<div class=\"bf-row done\">" + bfDoneHead("🚽", "排便", "✓ " + escapeHtml(bws.map(function (e) { return bowelTypeText(e); }).join("、")), "bowel") + "</div>";
-    } else {
-      var cur = bf.bowel || (bws.length ? bws[bws.length - 1].category : "");
-      h += "<div class=\"bf-row\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-optional\">選填</span></div>" +
-        "<div class=\"bf-body\">" + bfBowelButtons(cur) + "</div></div>";
-    }
+    if (!bf.bw) bf.bw = { edits: {}, openKey: null, drafts: [], addOpen: false, add: { cat: "", time: bowelEntriesOfDay(day).length ? "18:00" : "09:00" } };
+    h += bfBowelSectionHtml(bf, day);
     h += "<button type=\"button\" class=\"btn\" data-bf=\"save\">儲存補登</button>" +
       "<button type=\"button\" class=\"btn ghost\" data-bf=\"later\">稍後再說</button>" +
       "<p class=\"hint tight\" style=\"text-align:center\">補登的紀錄會標「補登」；按「略過」的項目這天不計分，也不會再問。</p>";
@@ -5244,20 +5352,35 @@ input.sw:checked::after { left: 23px; }
       }
       removeSkip(day, "mood");
     }
-    if (bf.bowel) {
-      var bws = bowelEntriesOfDay(day);
-      if (bws.length && edit.bowel) {
-        var last = bws[bws.length - 1];
-        if (last.category !== bf.bowel) {
-          var nb = Object.assign({}, last, { category: bf.bowel, backfill: true, backfilled_at: now });
-          if (bf.bowel !== "other") delete nb.other_text;
-          state.data.bowels = state.data.bowels.map(function (e) { return (e === last || (last.id && e.id === last.id)) ? nb : e; });
+    bfSyncBowelInputs();
+    if (bf.bw) {
+      var bwList = bowelEntriesOfDay(day);
+      bwList.forEach(function (e, i) {
+        var ed = bf.bw.edits[bfBowelKey(e, i)];
+        if (!ed) return;
+        if (ed.deleted) {
+          state.data.bowels = state.data.bowels.filter(function (x) { return x !== e && !(e.id && x.id === e.id); });
           did++;
+          return;
         }
-      } else if (!bws.length) {
-        state.data.bowels.push({ id: newId(), category: bf.bowel, other_text: "", notes: "", timestamp: isoAt(day, 9, 0), backfill: true, backfilled_at: now });
+        var oldHm = fmtTimeHm(e.timestamp);
+        var catChanged = ed.cat && ed.cat !== e.category;
+        var timeChanged = ed.time && bfValidHm(ed.time) && ed.time !== oldHm;
+        if (!catChanged && !timeChanged) return;
+        var nb = Object.assign({}, e, { backfill: true, backfilled_at: now });
+        if (catChanged) { nb.category = ed.cat; if (ed.cat !== "other") delete nb.other_text; }
+        if (timeChanged) { var hm = ed.time.split(":"); nb.timestamp = isoAt(day, Number(hm[0]), Number(hm[1])); }
+        state.data.bowels = state.data.bowels.map(function (x) { return (x === e || (e.id && x.id === e.id)) ? nb : x; });
         did++;
-      }
+      });
+      var adds = bf.bw.drafts.slice();
+      if (bf.bw.add && bf.bw.add.cat) adds.push(bf.bw.add);
+      adds.forEach(function (d) {
+        if (!d.cat) return;
+        var hm = (bfValidHm(d.time) ? d.time : "09:00").split(":");
+        state.data.bowels.push({ id: newId(), category: d.cat, other_text: "", notes: "", timestamp: isoAt(day, Number(hm[0]), Number(hm[1])), backfill: true, backfilled_at: now });
+        did++;
+      });
     }
     if (!did) { toast("還沒有填寫或修改任何項目"); return false; }
     saveStore();
@@ -5303,7 +5426,41 @@ input.sw:checked::after { left: 23px; }
       }
       bf.skip[ek] = false;
     }
-    else if (act === "bowel") { bf.bowel = t.getAttribute("data-code"); }
+    else if (act === "bw-edit" || act === "bw-pick" || act === "bw-done" || act === "bw-del" || act === "bw-add-open" || act === "bw-add-cancel" || act === "bw-add-more" || act === "bw-draft-del") {
+      bfSyncBowelInputs();
+      if (!bf.bw) bf.bw = { edits: {}, openKey: null, drafts: [], addOpen: false, add: { cat: "", time: "09:00" } };
+      var bw = bf.bw;
+      var bk = t.getAttribute("data-key");
+      if (act === "bw-edit") {
+        var rec = null;
+        bowelEntriesOfDay(bf.day).forEach(function (e, i) { if (bfBowelKey(e, i) === bk) rec = e; });
+        if (!bw.edits[bk]) bw.edits[bk] = { cat: rec ? rec.category : "", time: rec ? fmtTimeHm(rec.timestamp) : "" };
+        bw.openKey = bk;
+      } else if (act === "bw-pick") {
+        var scope = t.getAttribute("data-scope");
+        var code = t.getAttribute("data-code");
+        if (scope === "edit") { if (bw.edits[bk]) bw.edits[bk].cat = code; }
+        else bw.add.cat = bw.add.cat === code ? "" : code;
+      } else if (act === "bw-done") {
+        bw.openKey = null;
+      } else if (act === "bw-del") {
+        if (!bw.edits[bk]) bw.edits[bk] = {};
+        bw.edits[bk].deleted = true;
+        bw.openKey = null;
+      } else if (act === "bw-add-open") {
+        bw.addOpen = true;
+      } else if (act === "bw-add-cancel") {
+        bw.addOpen = false;
+        bw.add = { cat: "", time: "18:00" };
+      } else if (act === "bw-add-more") {
+        if (!bw.add.cat) { toast("請先選擇這筆排便的類別"); return; }
+        bw.drafts.push({ cat: bw.add.cat, time: bfValidHm(bw.add.time) ? bw.add.time : "18:00" });
+        bw.add = { cat: "", time: "18:00" };
+        bw.addOpen = true;
+      } else if (act === "bw-draft-del") {
+        bw.drafts.splice(Number(bk), 1);
+      }
+    }
     else if (act === "skip") { var it = t.getAttribute("data-item"); bf.skip[it] = !bf.skip[it]; }
     else if (act === "water-minus") { adjustBackfillWater(-WATER_STEP); }
     else if (act === "water-plus") { adjustBackfillWater(WATER_STEP); }
@@ -5507,6 +5664,8 @@ input.sw:checked::after { left: 23px; }
     });
     $("bfSheet").addEventListener("click", onBackfillClick);
     $("bfSheet").addEventListener("input", function (e) {
+      var bt = e.target.closest("[data-bf=\"bw-time\"]");
+      if (bt && state.bf) { bfSyncBowelInputs(); return; }
       var mi = e.target.closest("[data-bf=\"meal-input\"]");
       if (mi && state.bf) { state.bf[mi.getAttribute("data-item") + "Text"] = mi.value; return; }
       var t = e.target.closest("[data-bf=\"water-input\"]");
@@ -5786,11 +5945,19 @@ input.sw:checked::after { left: 23px; }
     "",
     "二、原因（跨天共同規律）",
     "- 不要重講單日明細，歸納 2～3 個反覆出現的共同誘因或關聯（可對照先前追蹤摘要）。",
+    "- 每一點都寫成「簡短標題：說明」：冒號前是 4～10 字的簡短標題，冒號後寫具體日期、食物或細節，標題與說明之間使用全形冒號「：」。",
+    "  例：- 避免油炸食物：12/16 漢堡薯條與 12/20 披薩炸雞後，餐後脹氣皆升至 3–4。",
     "",
     "三、改善（具體做法）",
-    "- 給 3 點簡短、立刻可執行的調整建議（依優先順序）。"
+    "- 給 3 點簡短、立刻可執行的調整建議（依優先順序）。",
+    "- 每一點都寫成「簡短標題：說明」：冒號前是簡短做法標題，冒號後寫具體怎麼做，標題與說明之間使用全形冒號「：」。",
+    "  例：1. 晚餐改非油炸烹調：先連續一週把炸物配菜換成蒸、烤或滷，觀察脹氣是否下降。",
+    "",
+    "全文不要使用 ** 或其他 Markdown 符號。"
   ].join("\n");
   var AI_MEMORY_INSTRUCTION = "\n\n【追蹤記憶輸出】\n請在回覆最後另起一段，以「" + AI_MEMORY_TAG + "」開頭，接著寫 2～3 句精簡摘要（120 字以內），記錄這次推測的可能誘因與下次要驗證的觀察重點，供下次評斷延續參考。這段不計入前面 500 字。";
+  /* fixed layout instruction: always appended (even when memory is off or the user saved a custom rule) */
+  var AI_FORMAT_INSTRUCTION = "\n\n【固定排版要求】\n無論上方規則如何撰寫，回覆排版一律遵守：\n一、問題：每個日期寫成「日期｜問題點」，下一行寫「主因：一句話說明」。\n二、原因與三、改善：每一點都寫成「簡短標題：說明」，標題與說明之間請使用全形冒號「：」。";
   var aiRunning = false;
   var aiModelsLoading = false;
 
@@ -6005,30 +6172,83 @@ input.sw:checked::after { left: 23px; }
   }
 
   function aiInline(s) {
-    return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    return escapeHtml(String(s || "").replace(/\*\*/g, ""));
   }
-  /* safe renderer: everything escaped first; bold section headings */
-  function aiRenderText(text) {
-    var out = [], list = null;
-    function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
+  function aiStripMd(s) { return String(s || "").replace(/\*\*/g, "").replace(/^#+\s*/, "").trim(); }
+  /* title/detail split: prefer the first full-width 「：」; fall back to a half-width ":" only when it is NOT between two digits (never split times like 21:00, 8:30) */
+  function aiSplitColon(s) {
+    s = String(s || "");
+    var idx = s.indexOf("：");
+    if (idx < 0) {
+      for (var i = 0; i < s.length; i++) {
+        if (s.charAt(i) !== ":") continue;
+        if (/\d/.test(s.charAt(i - 1)) && /\d/.test(s.charAt(i + 1))) continue;
+        idx = i;
+        break;
+      }
+    }
+    if (idx < 1) return null;
+    var title = s.slice(0, idx).trim();
+    var detail = s.slice(idx + 1).trim();
+    if (!title || !detail || title.length > 24 || /^\d+$/.test(title)) return null;
+    return { title: title, detail: detail };
+  }
+  /* upgraded report layout: problem-day mini cards, titled cause/improvement blocks; everything escaped */
+  function formatAiReport(text) {
+    var out = [];
+    var sec = 0;
+    var card = null;
+    function closeCard() { if (card) { out.push(card.join("") + "</div>"); card = null; } }
     String(text || "").replace(/\r/g, "").split("\n").forEach(function (raw) {
-      var line = raw.trim().replace(/^\*\*(.+)\*\*$/, "$1");
-      if (!line) { closeList(); return; }
-      if (/^[一二三]、/.test(line) || /^【.+】$/.test(line)) { closeList(); out.push('<p class="ai-sec">' + aiInline(line) + "</p>"); return; }
-      var h = line.match(/^#{1,6}\s*(.+)$/);
-      if (h) { closeList(); out.push('<p class="ai-sec">' + aiInline(h[1].replace(/\*\*/g, "")) + "</p>"); return; }
-      var ul = line.match(/^[-*•]\s+(.+)$/);
-      if (ul) { closeList(); out.push('<p class="ai-li">・' + aiInline(ul[1]) + "</p>"); return; }
-      var ol = line.match(/^(\d+)[.、)]\s*(.+)$/);
-      if (ol) { closeList(); out.push('<p class="ai-num">' + ol[1] + ". " + aiInline(ol[2]) + "</p>"); return; }
-      closeList();
-      if (/^主因[:：]/.test(line)) { out.push('<p class="ai-cause">' + aiInline(line) + "</p>"); return; }
-      if (/[｜|]/.test(line) && /\d{1,2}\/\d{1,2}|\d{4}-\d{2}-\d{2}/.test(line)) { out.push('<p class="ai-day">' + aiInline(line) + "</p>"); return; }
+      var line = aiStripMd(raw);
+      if (!line) return;
+      var secM = line.match(/^([一二三])、/);
+      if (secM || /^【.+】$/.test(line)) {
+        closeCard();
+        sec = secM ? "一二三".indexOf(secM[1]) + 1 : 0;
+        out.push('<p class="ai-sec">' + aiInline(line) + "</p>");
+        return;
+      }
+      if (sec === 1) {
+        var dm = line.match(/^[-*•]?\s*((?:\d{4}-)?\d{1,2}\/\d{1,2}(?:\s*[–\-~～]\s*(?:\d{1,2}\/)?\d{1,2})?)\s*[｜|]\s*(.+)$/);
+        if (dm) {
+          closeCard();
+          card = ['<div class="ai-day-card"><div class="ai-day-top"><span class="ai-date">' + aiInline(dm[1]) + '</span><span class="ai-prob">' + aiInline(dm[2]) + "</span></div>"];
+          return;
+        }
+        if (/^主因\s*[:：]/.test(line)) {
+          var cause = line.replace(/^主因\s*[:：]\s*/, "");
+          var ch = '<p class="ai-cause"><span class="ai-cause-k">主因：</span>' + aiInline(cause) + "</p>";
+          if (card) card.push(ch); else out.push(ch);
+          return;
+        }
+        closeCard();
+        out.push("<p>" + aiInline(line) + "</p>");
+        return;
+      }
+      closeCard();
+      if (sec === 2 || sec === 3) {
+        var num = "";
+        var body = line;
+        var om = line.match(/^(\d+)[.、)]\s*(.+)$/);
+        var um = line.match(/^[-*•]\s*(.+)$/);
+        if (om) { num = om[1]; body = aiStripMd(om[2]); }
+        else if (um) { body = aiStripMd(um[1]); }
+        var sp = aiSplitColon(body);
+        var titleHtml = (num ? '<span class="ai-item-n">' + num + ".</span> " : "") ;
+        if (sp) {
+          out.push('<div class="ai-item"><p class="ai-item-title">' + titleHtml + aiInline(sp.title) + '</p><p class="ai-item-detail">' + aiInline(sp.detail) + "</p></div>");
+        } else {
+          out.push('<div class="ai-item ai-item-plain"><p class="ai-item-title">' + titleHtml + aiInline(body) + "</p></div>");
+        }
+        return;
+      }
       out.push("<p>" + aiInline(line) + "</p>");
     });
-    closeList();
+    closeCard();
     return out.join("");
   }
+  function aiRenderText(text) { return formatAiReport(text); }
 
   function aiFmtStamp(iso) {
     var d = parseIso(iso);
@@ -6156,7 +6376,7 @@ input.sw:checked::after { left: 23px; }
     var built = buildAiHealthInput();
     var body = {
       model: aiGetModel(),
-      instructions: aiGetRule() + (memOn ? AI_MEMORY_INSTRUCTION : ""),
+      instructions: aiGetRule() + (memOn ? AI_MEMORY_INSTRUCTION : "") + AI_FORMAT_INSTRUCTION,
       input: built.input,
       max_output_tokens: p.maxTokens
     };
