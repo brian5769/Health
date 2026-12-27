@@ -753,6 +753,68 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 #qsSheet input.qs-note { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 9px 12px; }
 .today-entry-note { display: block; margin-top: 1px; font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
 .app-ver { margin: 18px 0 0; text-align: center; font-size: 11px; line-height: 1.4; color: var(--muted); opacity: 0.7; letter-spacing: 0.03em; }
+
+/* ===== 1227 preview: 紀錄/設定 tabs, 補登午餐晚餐, AI 參數與記憶 ===== */
+#todayScore { cursor: pointer; }
+.sw-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 6px 0 4px; padding: 8px 0; cursor: pointer; }
+.sw-row .sw-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sw-row .sw-text b { font-size: 0.98rem; }
+.sw-row .sw-text small { font-weight: 500; font-size: 0.8rem; color: var(--muted); }
+input.sw { appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 50px; height: 30px; margin: 0; border-radius: 999px; background: #d6cfc2; position: relative; cursor: pointer; transition: background .15s; border: 0; }
+input.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: left .15s; }
+input.sw:checked { background: var(--accent); }
+input.sw:checked::after { left: 23px; }
+.bf-set-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.bf-set-items.is-off { opacity: 0.45; }
+.ck-row { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 10px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-weight: 700; cursor: pointer; min-height: 44px; }
+.ck-row input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: 0 0 auto; }
+.ck-row:has(input:checked) { background: #eef5f0; border-color: #b7d8c0; }
+.set-sub { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.set-sub > label:first-child { margin-top: 0; }
+.set-h3 { margin: 0; font-size: 1rem; flex: 1 1 auto; min-width: 0; }
+.seg-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 3px; border-radius: 14px; background: #f1ece3; border: 1px solid var(--line); }
+.seg-btn { margin: 0; min-height: 44px; padding: 4px 6px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.92rem; line-height: 1.15; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+.seg-btn small { display: block; font-weight: 500; font-size: 0.68rem; opacity: 0.85; }
+.seg-btn[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+#aiCustomWrap { margin-top: 4px; }
+#aiListModels { margin-top: 10px; }
+.ai-nowrap { display: inline-block; margin-right: 10px; white-space: nowrap; }
+.ai-model-list { margin-top: 8px; max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.ai-model-list button { display: block; width: 100%; text-align: left; margin: 0; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--line); background: #fff; font-size: 0.86rem; cursor: pointer; overflow-wrap: anywhere; }
+.ai-model-list button:last-child { border-bottom: 0; }
+.ai-model-list button.is-cur { background: #eef5f0; font-weight: 700; }
+.ai-model-list p { margin: 0; padding: 9px 12px; font-size: 0.84rem; color: var(--muted); }
+#aiAdvBody select { width: 100%; min-height: var(--tap); padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: 16px; }
+.ai-mem-list { margin-top: 6px; }
+.ai-mem-item { padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: #f7f3ec; margin: 0 0 6px; font-size: 0.86rem; line-height: 1.5; }
+.ai-mem-item small { display: block; color: var(--muted); font-size: 0.74rem; margin-bottom: 2px; }
+.ai-mem-empty { margin: 6px 0; font-size: 0.84rem; color: var(--muted); }
+#aiMemClear { margin-top: 8px; }
+.bf-meal-input { width: 100%; }
+.ai-result .ai-sec { margin: 12px 0 6px; padding: 3px 0 3px 8px; border-left: 4px solid var(--accent); font-size: 1rem; font-weight: 800; color: var(--accent-2); }
+.ai-result .ai-sec:first-of-type { margin-top: 4px; }
+.ai-result .ai-day { margin: 6px 0 0; font-weight: 700; }
+.ai-result .ai-cause { margin: 0 0 4px; color: #4a4036; }
+.ai-result .ai-li { margin: 0 0 4px; padding-left: 1.1em; text-indent: -1.1em; }
+.ai-result .ai-num { margin: 0 0 4px; padding-left: 1.3em; text-indent: -1.3em; }
+.ai-mem-pill, .ai-demo-pill { display: inline-block; margin: 0 6px 6px 0; padding: 2px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+.ai-mem-pill { background: #e6f5ea; border: 1px solid #b7d8c0; color: #1e4d32; }
+.ai-demo-pill { background: #f8efd0; border: 1px solid #e0cc86; color: #6b5310; }
+.ai-result-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+#panel-settings .row.two > div { min-width: 0; }
+#panel-settings input[type="file"] { width: 100%; max-width: 100%; min-width: 0; }
+#panel-records .row.two > div { min-width: 0; }
+
+/* ===== 1227 refine: permanent 補登, edit rows, bowel 1x4 ===== */
+.rm-one.k-bfdone { background: #f4f0e8; border-color: var(--line); color: var(--accent-2); }
+.rm-row.k-bfdone { color: var(--accent-2); }
+.k-bfdone .rm-btn { background: #fff; border-color: #b9cfc3; color: var(--accent-2); }
+.bf-done-right { display: inline-flex; align-items: center; gap: 8px; min-width: 0; justify-content: flex-end; }
+.bf-done-right .bf-sum { font-weight: 600; overflow-wrap: anywhere; text-align: right; }
+.bf-edit { flex: 0 0 auto; margin: 0; padding: 4px 12px; min-height: 32px; border-radius: 999px; border: 1px solid #b9cfc3; background: #fff; color: var(--accent-2); font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+.bf-optional { font-weight: 600; font-size: 0.78rem; color: var(--muted); }
+.bf-row .choice-grid.bf-bowel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.bf-row .choice.bf-bowel { padding: 8px 2px; font-size: 15px; white-space: nowrap; min-width: 0; }
 </style>
 </head>
 <body>
@@ -767,8 +829,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     <button class="tab" role="tab" aria-selected="false" data-tab="bowel"><span class="tab-ico" aria-hidden="true">🚽</span><span class="tab-lbl">排便</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="mood"><span class="tab-ico" aria-hidden="true">🙂</span><span class="tab-lbl">心情</span></button>
     <button class="tab" role="tab" aria-selected="false" data-tab="sleep"><span class="tab-ico" aria-hidden="true">😴</span><span class="tab-lbl">睡眠</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="score"><span class="tab-ico" aria-hidden="true">📊</span><span class="tab-lbl">分數</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="history"><span class="tab-ico" aria-hidden="true">📓</span><span class="tab-lbl">紀錄</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="records"><span class="tab-ico" aria-hidden="true">📓</span><span class="tab-lbl">紀錄</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="settings"><span class="tab-ico" aria-hidden="true">⚙️</span><span class="tab-lbl">設定</span></button>
   </nav>
   <main>
     <section id="panel-home" class="panel active" role="tabpanel">
@@ -776,7 +838,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       <div class="card">
         <h2 class="tight-h">快速記錄</h2>
         <div class="quick-log">
-          <div class="score-block score-none" id="todayScore" aria-label="今日整體分">
+          <div class="score-block score-none" id="todayScore" role="button" tabindex="0" aria-label="今日整體分，點一下看紀錄">
             <div class="score-kicker">整體分</div>
             <div class="score-value is-empty">尚未記錄</div>
             <div class="score-sub">尚未記錄</div>
@@ -799,12 +861,13 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       </div>
       <section class="card ai-card" id="aiHealthCard" aria-labelledby="aiHealthTitle">
         <div class="card-head ai-head"><h2 id="aiHealthTitle">AI 健康評斷</h2>
-          <div class="ai-models" role="group" aria-label="選擇模型">
-            <button type="button" class="ai-model" data-ai-model="gpt-6.2-sol-healthcare" aria-pressed="true">Sol<small>省費</small></button>
-            <button type="button" class="ai-model" data-ai-model="gpt-6.2-astra-healthcare" aria-pressed="false">Astra<small>深入</small></button>
+          <div class="ai-models" id="aiModelSwitch" role="group" aria-label="選擇模型">
+            <button type="button" class="ai-model" data-ai-choice="sol" aria-pressed="true">Sol<small>省費</small></button>
+            <button type="button" class="ai-model" data-ai-choice="astra" aria-pressed="false">Astra<small>深入</small></button>
+            <button type="button" class="ai-model hidden" id="aiCustomPill" data-ai-choice="custom" aria-pressed="false">自訂<small>模型</small></button>
           </div>
         </div>
-        <p class="ai-caption">依近 30 日水分、飲食、脹氣、心情、睡眠、排便分析（不含分數與備註）。</p>
+        <p class="ai-caption" id="aiCaption">依近 30 日水分、飲食、脹氣、心情、睡眠、排便分析（不含分數與備註）。</p>
         <div class="ai-nokey hidden" id="aiNoKey"><span>尚未設定 OpenAI API Key。</span><button type="button" class="ai-link" id="aiGoKey">前往設定 API Key ›</button></div>
         <button type="button" class="btn ai-run" id="aiRunBtn">開始健康評斷</button>
         <p class="ai-status hidden" id="aiStatus" role="status"></p>
@@ -968,7 +1031,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       </div>
     </section>
 
-    <section id="panel-score" class="panel" role="tabpanel">
+    <section id="panel-records" class="panel" role="tabpanel">
       <div class="card">
         <h2 id="scoreDayHeading">今日整體分</h2>
         <div class="score-day-pick">
@@ -986,21 +1049,19 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
         <h2>計分明細</h2>
         <div id="scoreBreakdown"></div>
       </div>
-      <div class="card" id="rulesCard">
-        <div class="card-head rules-head"><h2>計分規則</h2><button type="button" class="more-btn" id="rulesMore" aria-expanded="false" aria-controls="scoreRules">更多</button></div>
-        <div class="rules-body hidden" id="scoreRules"></div>
-      </div>
-    </section>
-
-    <section id="panel-history" class="panel" role="tabpanel">
       <div class="card">
         <div class="card-head"><h2>歷史紀錄</h2><button type="button" class="more-btn hidden" id="historyMore" aria-expanded="false">更多</button></div>
         <p class="lead">預設顯示今天、昨天和前天；按右上角「更多」看更早的紀錄。總分以每日一列顯示整體分數，點一天可展開當日紀錄。也可依類別查看並刪除單筆紀錄。刪除後無法復原，除非你有 JSON 備份。</p>
         <div class="filter-row" id="historyFilters"></div>
         <div id="historyList" class="list"></div>
       </div>
+      <div class="card" id="rulesCard">
+        <div class="card-head rules-head"><h2>計分規則</h2><button type="button" class="more-btn" id="rulesMore" aria-expanded="false" aria-controls="scoreRules">更多</button></div>
+        <div class="rules-body hidden" id="scoreRules"></div>
+      </div>
+
       <div class="card" id="exportCard">
-        <div class="card-head"><h2>匯出 Excel</h2><button type="button" class="more-btn" id="exportMore" aria-expanded="false">更多</button></div>
+        <div class="card-head"><h2>匯出 Excel</h2></div>
         <p class="lead">會產出一份依日期分組的 Excel 檔（.xlsx），含合併儲存格與顏色，版面接近手寫表格：日期合併在左側，類型標籤合併。同一天的順序是排便、心情、睡眠，再來飲食（早餐→午餐→晚餐→點心）與水分。可用 Excel 或 Numbers 開啟，或交給 AI。也可另外下載 CSV（純文字，不含合併與顏色）。可選擇日期範圍；留空代表全部。</p>
         <div class="row two">
           <div>
@@ -1025,6 +1086,24 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
           <button type="button" class="btn secondary" id="copyCsvBtn">複製 CSV</button>
         </div>
       </div>
+    </section>
+
+    <section id="panel-settings" class="panel" role="tabpanel">
+      <section class="card" id="bfSettingsCard" aria-labelledby="bfSettingsTitle">
+        <div class="card-head"><h2 id="bfSettingsTitle">補登提醒設定</h2></div>
+        <label class="sw-row" for="bfMaster">
+          <span class="sw-text"><b>隔天補登提醒</b><small id="bfMasterState">開啟</small></span>
+          <input type="checkbox" class="sw" id="bfMaster" checked>
+        </label>
+        <p class="ai-note">選擇昨天漏記時要提醒補登的項目（不檢查早餐）：</p>
+        <div class="bf-set-items" id="bfSetItems">
+          <label class="ck-row"><input type="checkbox" data-bf-set="lunch" checked><span>午餐</span></label>
+          <label class="ck-row"><input type="checkbox" data-bf-set="dinner" checked><span>晚餐</span></label>
+          <label class="ck-row"><input type="checkbox" data-bf-set="water" checked><span>水分</span></label>
+          <label class="ck-row"><input type="checkbox" data-bf-set="sleep" checked><span>睡眠</span></label>
+          <label class="ck-row"><input type="checkbox" data-bf-set="mood" checked><span>心情</span></label>
+        </div>
+      </section>
       <section class="card ai-settings" id="aiSettingsCard" aria-labelledby="aiSettingsTitle">
         <div class="card-head"><h2 id="aiSettingsTitle">AI 健康評斷設定</h2><span class="ai-badge" id="aiKeyBadge">尚未設定</span></div>
         <label for="aiKeyInput">OpenAI API Key</label>
@@ -1036,15 +1115,71 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
           <button type="button" class="btn" id="aiKeySave">儲存 Key</button>
           <button type="button" class="btn secondary" id="aiKeyClear">清除</button>
         </div>
-        <p class="ai-note">Key 僅存在本機瀏覽器，不會上傳或匯出；只有按「開始健康評斷」時才會直接連線至 OpenAI 官方 API。</p>
-        <label for="aiRuleInput">評斷規則（可自行編輯）</label>
-        <textarea id="aiRuleInput" rows="10" spellcheck="false"></textarea>
-        <div class="ai-btn-row">
-          <button type="button" class="btn" id="aiRuleSave">儲存規則</button>
-          <button type="button" class="btn secondary" id="aiRuleReset">恢復預設</button>
+        <p class="ai-note">Key 僅存在本機瀏覽器，不會上傳或匯出；只有按「開始健康評斷」或「讀取可用模型」時才會直接連線至 OpenAI 官方 API。</p>
+
+        <div class="set-sub">
+          <label>模型設定</label>
+          <div class="seg-row" id="aiModelSeg" role="group" aria-label="模型設定">
+            <button type="button" class="seg-btn" data-ai-pick="sol" aria-pressed="true">Sol<small>省費</small></button>
+            <button type="button" class="seg-btn" data-ai-pick="astra" aria-pressed="false">Astra<small>深入</small></button>
+            <button type="button" class="seg-btn" data-ai-pick="custom" aria-pressed="false">自訂<small>自行輸入</small></button>
+          </div>
+          <div id="aiCustomWrap" class="hidden">
+            <label for="aiCustomModel">自訂模型 ID</label>
+            <input type="text" id="aiCustomModel" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如：gpt-6.2-sol-healthcare">
+            <button type="button" class="btn secondary" id="aiCustomSave">儲存自訂模型</button>
+          </div>
+          <button type="button" class="btn secondary" id="aiListModels">讀取可用模型</button>
+          <p class="ai-note" id="aiModelNow"></p>
+          <div id="aiModelList" class="ai-model-list hidden" aria-live="polite"></div>
+        </div>
+
+        <div class="set-sub" id="aiAdvCard">
+          <div class="card-head"><h3 class="set-h3">進階參數</h3><button type="button" class="more-btn" id="aiAdvMore" aria-expanded="false" aria-controls="aiAdvBody">更多</button></div>
+          <p class="ai-note" id="aiAdvSummary"></p>
+          <div class="hidden" id="aiAdvBody">
+            <label for="aiEffort">推理深度（reasoning.effort）</label>
+            <select id="aiEffort">
+              <option value="">預設（不指定）</option>
+              <option value="low">low（較快、較省）</option>
+              <option value="medium">medium（平衡）</option>
+              <option value="high">high（較深入）</option>
+            </select>
+            <label for="aiMaxTokens">回覆長度上限（max_output_tokens）</label>
+            <input type="number" class="num-input" id="aiMaxTokens" inputmode="numeric" min="200" max="32000" step="100" value="1200">
+            <label>分析天數</label>
+            <div class="seg-row" id="aiDaysSeg" role="group" aria-label="分析天數">
+              <button type="button" class="seg-btn" data-ai-days="14" aria-pressed="false">14 天</button>
+              <button type="button" class="seg-btn" data-ai-days="30" aria-pressed="true">30 天</button>
+              <button type="button" class="seg-btn" data-ai-days="60" aria-pressed="false">60 天</button>
+            </div>
+            <p class="ai-note">變更後會自動儲存。未來 OpenAI 調整參數時，可在這裡自行修改。</p>
+          </div>
+        </div>
+
+        <div class="set-sub">
+          <label for="aiRuleInput">評斷規則（可自行編輯）</label>
+          <textarea id="aiRuleInput" rows="10" spellcheck="false"></textarea>
+          <div class="ai-btn-row">
+            <button type="button" class="btn" id="aiRuleSave">儲存規則</button>
+            <button type="button" class="btn secondary" id="aiRuleReset">恢復預設</button>
+          </div>
+        </div>
+
+        <div class="set-sub" id="aiMemCard">
+          <div class="card-head"><h3 class="set-h3">AI 追蹤記憶</h3><button type="button" class="more-btn" id="aiMemMore" aria-expanded="false" aria-controls="aiMemBody">更多</button></div>
+          <label class="sw-row" for="aiMemToggle">
+            <span class="sw-text"><b>評斷時參考先前追蹤摘要</b><small id="aiMemCount">目前已存 0 筆記憶</small></span>
+            <input type="checkbox" class="sw" id="aiMemToggle" checked>
+          </label>
+          <div class="hidden" id="aiMemBody">
+            <div id="aiMemList" class="ai-mem-list"></div>
+          </div>
+          <button type="button" class="btn secondary" id="aiMemClear">清除記憶</button>
+          <p class="ai-note">每月只保留當月最新一份追蹤摘要（同月重評會自動覆蓋），僅存在本機、不會出現在匯出檔。</p>
         </div>
       </section>
-      <div class="card export-extra">
+      <div class="card">
         <h2>JSON 備份與還原</h2>
         <p class="lead">完整備份所有紀錄。換手機、清瀏覽器資料或想匯入桌面版 Python 程式時使用。建議定期下載一份備份。</p>
         <button type="button" class="btn" id="exportJsonBtn">下載 JSON 備份</button>
@@ -1061,7 +1196,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
         </div>
         <p class="note-box">「合併」會加入尚未存在的紀錄；「完全取代」會先清空再開入檔案內容。</p>
       </div>
-      <div class="card export-extra">
+      <div class="card">
         <h2>在手機上使用</h2>
         <div class="note-box">
           <p><strong>Android：</strong>用 Chrome 開啟這個 HTML 檔（在「檔案」或「下載」裡點它，選擇用 Chrome 開啟）。可在 Chrome 選單選「加到主畫面」，之後比較好找。資料存在 Chrome 的本機儲存。</p>
@@ -1093,7 +1228,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   <div id="qsSheet" class="bf-sheet hidden" role="dialog" aria-modal="true" aria-label="快速記錄"></div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-  const APP_VERSION = "26.1221.2309";
+  const APP_VERSION = "26.1227.1515";
 (function () {
   "use strict";
 
@@ -1268,8 +1403,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     { code: "good", zh: "良好", hint: "7 小時以上", score: 100 }
   ];
   var SCORE_WEIGHTS = { diet: 35, sleep: 25, water: 20, mood: 20 };
-  var BF_ITEMS = ["food", "water", "sleep", "mood"];
-  var BF_LABEL = { food: "飲食", water: "水分", sleep: "睡眠", mood: "心情" };
+  var BF_ITEMS = ["lunch", "dinner", "water", "sleep", "mood"];
+  var BF_SKIP_ITEMS = BF_ITEMS.concat(["food"]);
+  var BF_LABEL = { lunch: "午餐", dinner: "晚餐", food: "飲食", water: "水分", sleep: "睡眠", mood: "心情" };
 
   function bloatLevelOf(e) {
     var n = Number(e && e.bloating);
@@ -1999,7 +2135,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   function dedupeSkips(list) {
     var seen = {}, out = [];
     (list || []).forEach(function (e) {
-      if (!e || !isDateKey(e.date) || BF_ITEMS.indexOf(e.item) < 0) return;
+      if (!e || !isDateKey(e.date) || BF_SKIP_ITEMS.indexOf(e.item) < 0) return;
       var k = e.date + "|" + e.item;
       if (seen[k]) return;
       seen[k] = true;
@@ -3111,6 +3247,10 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var day = entryDayKey(kind, entry);
     var item = kind === "foods" ? "food" : kind === "moods" ? "mood" : kind === "waters" ? "water" : kind === "sleeps" ? "sleep" : "";
     if (item && day) removeSkip(day, item);
+    if (kind === "foods" && day) {
+      var mt = entry.meal_type || entry.meal;
+      if (mt === "lunch" || mt === "dinner") removeSkip(day, mt);
+    }
     if (kind === "foods") applyBackfillFromSheet(entry, day);
     return entry;
   }
@@ -3172,7 +3312,11 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function isSkipped(dayKey, item) {
-    return (state.data.skips || []).some(function (e) { return e.date === dayKey && e.item === item; });
+    return (state.data.skips || []).some(function (e) {
+      if (e.date !== dayKey) return false;
+      if (e.item === item) return true;
+      return e.item === "food" && (item === "lunch" || item === "dinner");
+    });
   }
   function addSkip(dayKey, item) {
     if (isSkipped(dayKey, item)) return;
@@ -3313,8 +3457,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     return added;
   }
 
+  var TAB_ALIAS = { export: "records", history: "records", score: "records" };
   function showTab(name) {
-    if (name === "export") name = "history";
+    name = TAB_ALIAS[name] || name;
     var panelName = name === "sleep" ? "mood" : name;
     if (!$("panel-" + panelName)) { name = "home"; panelName = "home"; }
     if (name !== "food") state.backfillFoodDay = "";
@@ -4670,8 +4815,11 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var wr = waterReminderState();
     if (wr.show) items.push({ k: "water", reason: wr.reason });
     if (h >= 12 && !entryForDate("sleeps", key)) items.push({ k: "sleep" });
-    var st = hasEarlierRecords() ? backfillStatus() : null;
-    if (st && st.missing.length && !state.bfOpen) items.push({ k: "bf", st: st });
+    var st = backfillStatus();
+    if (!state.bfOpen) {
+      if (st.missing.length && hasEarlierRecords()) items.push({ k: "bf", st: st });
+      else items.push({ k: "bfdone", st: st });
+    }
     return items;
   }
 
@@ -4683,6 +4831,13 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       return {
         text: it.reason === "none" ? "💧 今天還沒記喝水" : "💧 超過 2 小時沒喝水了",
         btn: "<button type=\"button\" class=\"rm-btn\" data-rm=\"sip\" aria-label=\"記錄飲水 200 毫升\">+200</button>"
+      };
+    }
+    if (it.k === "bfdone") {
+      return {
+        text: "📋 補登／修改昨天（" + dayLabelShort(it.st.day) + "）",
+        sub: it.st.missing.length ? "可補填或修改昨天的紀錄" : "昨日皆已記錄，點此可補填或修改",
+        btn: "<button type=\"button\" class=\"rm-btn\" data-bf-open=\"1\">補登</button>"
       };
     }
     if (it.k === "sleep") {
@@ -4791,6 +4946,55 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     $("sleepHint").textContent = e ? "這天已記錄：" + sleepText(e) + "。再儲存會更新。" : "這天還沒記錄。";
   }
 
+  /* ---------- backfill reminder settings (local only) ---------- */
+  var BF_SET_STORE = "healthTracker.backfillSettings";
+  var BF_SET_KEYS = ["lunch", "dinner", "water", "sleep", "mood"];
+  function bfSettings() {
+    var out = { enabled: true, lunch: true, dinner: true, water: true, sleep: true, mood: true };
+    try {
+      var o = JSON.parse(localStorage.getItem(BF_SET_STORE) || "null");
+      if (o && typeof o === "object") {
+        if (o.enabled === false) out.enabled = false;
+        BF_SET_KEYS.forEach(function (k) { if (o[k] === false) out[k] = false; });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function saveBfSettings(cfg) {
+    try { localStorage.setItem(BF_SET_STORE, JSON.stringify(cfg)); } catch (e) {}
+  }
+  function renderBfSettings() {
+    if (!$("bfSettingsCard")) return;
+    var cfg = bfSettings();
+    $("bfMaster").checked = cfg.enabled;
+    $("bfMasterState").textContent = cfg.enabled ? "開啟" : "關閉";
+    $("bfSetItems").classList.toggle("is-off", !cfg.enabled);
+    document.querySelectorAll("#bfSetItems [data-bf-set]").forEach(function (c) {
+      c.checked = cfg[c.getAttribute("data-bf-set")] !== false;
+      c.disabled = !cfg.enabled;
+    });
+  }
+  function bindBfSettings() {
+    if (!$("bfSettingsCard")) return;
+    $("bfMaster").addEventListener("change", function () {
+      var cfg = bfSettings();
+      cfg.enabled = $("bfMaster").checked;
+      saveBfSettings(cfg);
+      renderBfSettings();
+      renderReminders();
+    });
+    document.querySelectorAll("#bfSetItems [data-bf-set]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        var cfg = bfSettings();
+        cfg[c.getAttribute("data-bf-set")] = c.checked;
+        saveBfSettings(cfg);
+        renderBfSettings();
+        renderReminders();
+      });
+    });
+    renderBfSettings();
+  }
+
   /* ---------- backfill ---------- */
   function yesterdayKey() { return dayKeyOffset(-1); }
 
@@ -4820,22 +5024,35 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     return false;
   }
 
+  function foodMealCode(e) { return (e && (e.meal_type || e.meal)) || ""; }
+  function mealFoodsOfDay(day, meal) {
+    return todayEntriesOf("foods", day).filter(function (e) { return foodMealCode(e) === meal; });
+  }
+
   function backfillStatus(day) {
     day = day || yesterdayKey();
     var foods = todayEntriesOf("foods", day);
     var moods = todayEntriesOf("moods", day);
+    var cfg = bfSettings();
     var st = {
       day: day,
       foodCount: foods.length,
+      lunch: mealFoodsOfDay(day, "lunch"),
+      dinner: mealFoodsOfDay(day, "dinner"),
       water: entryForDate("waters", day),
       sleep: entryForDate("sleeps", day),
       mood: moods.length ? moods[moods.length - 1] : null,
+      enabled: cfg.enabled,
       missing: []
     };
-    if (!st.foodCount && !isSkipped(day, "food")) st.missing.push("food");
-    if (!st.water && !isSkipped(day, "water") && day < waterTodayKey()) st.missing.push("water");
-    if (!st.sleep && !isSkipped(day, "sleep")) st.missing.push("sleep");
-    if (!st.mood && !isSkipped(day, "mood")) st.missing.push("mood");
+    st.lunchCount = st.lunch.length;
+    st.dinnerCount = st.dinner.length;
+    if (!cfg.enabled) return st;
+    if (cfg.lunch && !st.lunchCount && !isSkipped(day, "lunch")) st.missing.push("lunch");
+    if (cfg.dinner && !st.dinnerCount && !isSkipped(day, "dinner")) st.missing.push("dinner");
+    if (cfg.water && !st.water && !isSkipped(day, "water") && day < waterTodayKey()) st.missing.push("water");
+    if (cfg.sleep && !st.sleep && !isSkipped(day, "sleep")) st.missing.push("sleep");
+    if (cfg.mood && !st.mood && !isSkipped(day, "mood")) st.missing.push("mood");
     return st;
   }
 
@@ -4852,8 +5069,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function openBackfill() {
     var st = backfillStatus();
-    if (!st.missing.length) { toast("昨天的項目都記好了"); renderBackfillBanner(); return false; }
-    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {} };
+    state.bf = { day: st.day, water: 0, waterTouched: false, waterSaved: false, sleep: "", mood: "", stress: 0, skip: {}, lunchText: "", dinnerText: "", bowel: "", edit: {} };
     state.bfOpen = true;
     renderBackfillSheet();
     $("bfBack").classList.remove("hidden");
@@ -4874,48 +5090,70 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       "<button type=\"button\" class=\"skip\" data-bf=\"skip\" data-item=\"" + item + "\">" + (skipped ? "取消略過" : "略過") + "</button></div>";
   }
 
+  function bowelEntriesOfDay(day) {
+    return todayEntriesOf("bowels", day).slice().sort(function (a, b) { return String(a.timestamp || "").localeCompare(String(b.timestamp || "")); });
+  }
+
+  function bfDoneHead(icon, title, summary, item) {
+    return "<div class=\"hd\"><span>" + icon + " " + escapeHtml(title) + "</span><span class=\"bf-done-right\"><span class=\"bf-sum\">" + summary + "</span>" +
+      "<button type=\"button\" class=\"bf-edit\" data-bf=\"edit\" data-item=\"" + item + "\">修改</button></span></div>";
+  }
+
+  function bfBowelButtons(cur) {
+    return "<div class=\"choice-grid bf-bowel-grid\">" + ["loose_watery", "broken", "normal", "hard"].map(function (c) {
+      var b = findBowel(c);
+      return "<button type=\"button\" class=\"choice bf-bowel\" data-bf=\"bowel\" data-code=\"" + c + "\" aria-pressed=\"" + (cur === c) + "\">" + escapeHtml(b.zh) + "</button>";
+    }).join("") + "</div>";
+  }
+
   function renderBackfillSheet() {
     var bf = state.bf;
     if (!bf) return;
-    var st = backfillStatus(bf.day);
-    var need = {};
-    st.missing.forEach(function (k) { need[k] = true; });
-    BF_ITEMS.forEach(function (k) { if (bf.skip[k]) need[k] = true; });
-    var h = "<div class=\"bf-grab\"></div><h2>補登昨天（" + escapeHtml(dayLabelShort(bf.day)) + "）</h2>" +
-      "<p class=\"hint\">只補昨天，沒記的才會出現；已記的不會重問。</p>";
-    // food
-    if (need.food) {
-      var sk = !!bf.skip.food;
-      h += "<div class=\"bf-row" + (sk ? " skipped" : "") + "\">" + bfRowHead("🍱", "飲食", "food", sk) +
-        "<div class=\"bf-body\"><p class=\"hint\" style=\"margin:0 0 8px\">昨天沒有飲食紀錄。</p>" +
-        "<button type=\"button\" class=\"btn ghost\" data-bf=\"go-food\">去補登飲食</button></div></div>";
+    var day = bf.day;
+    var st = backfillStatus(day);
+    var edit = bf.edit || (bf.edit = {});
+    var h = "<div class=\"bf-grab\"></div><h2>補登昨天（" + escapeHtml(dayLabelShort(day)) + "）</h2>" +
+      "<p class=\"hint\">可補填昨天漏記項目，或點「修改」更新已記內容。</p>";
+    [["lunch", "🍚", "午餐", "輸入昨天午餐內容，例如：雞腿飯"], ["dinner", "🍱", "晚餐", "輸入昨天晚餐內容，例如：牛肉麵"]].forEach(function (m) {
+      var k = m[0];
+      var logged = st[k] || [];
+      var skipped = !logged.length && isSkipped(day, k);
+      if ((logged.length || skipped) && !edit[k]) {
+        var sum = logged.length ? "✓ " + escapeHtml(logged.map(function (e) { return e.items || "已記錄"; }).join("、")) : "已略過";
+        h += "<div class=\"bf-row done\">" + bfDoneHead(m[1], m[2], sum, k) + "</div>";
+        return;
+      }
+      var sk = !!bf.skip[k];
+      h += "<div class=\"bf-row" + (sk ? " skipped" : "") + "\">" + bfRowHead(m[1], m[2], k, sk) +
+        "<div class=\"bf-body\"><input type=\"text\" class=\"bf-meal-input\" data-bf=\"meal-input\" data-item=\"" + k + "\" maxlength=\"200\" aria-label=\"昨天" + m[2] + "內容\" placeholder=\"" + m[3] + "\" value=\"" + escapeHtml(bf[k + "Text"] || "") + "\"></div></div>";
+    });
+    var waterFilled = !!st.water;
+    var waterSkipped = !waterFilled && isSkipped(day, "water");
+    if ((waterFilled || waterSkipped) && !edit.water && !bf.waterSaved) {
+      h += "<div class=\"bf-row done\">" + bfDoneHead("💧", "水分", waterFilled ? "✓ " + waterMl(st.water) + " ml" : "已略過", "water") + "</div>";
     } else {
-      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>🍱 飲食</span><span>✓ 已記 " + st.foodCount + " 筆</span></div></div>";
-    }
-    // water: keep the stepper after auto-save so the amount can still be adjusted
-    if (need.water || ((bf.waterSaved || bf.waterTouched) && !bf.skip.water)) {
       var skw = !!bf.skip.water;
-      h += "<div class=\"bf-row" + (skw ? " skipped" : "") + "\">" + bfRowHead("💧", "水分（2000 ml 滿分，按一次即存）", "water", skw) +
+      h += "<div class=\"bf-row" + (skw ? " skipped" : "") + "\">" + bfRowHead("💧", edit.water && waterFilled ? "水分（修改昨天總量）" : "水分（2000 ml 滿分，按一次即存）", "water", skw) +
         "<div class=\"bf-body\"><div class=\"water-num\" style=\"font-size:1.25rem\">" + clampWater(bf.water) + " <small>/ 2000 ml</small></div>" +
         "<div class=\"water-step\" style=\"margin-top:8px\"><button type=\"button\" class=\"btn ghost\" data-bf=\"water-minus\">－ 200</button>" +
         "<button type=\"button\" class=\"btn\" data-bf=\"water-plus\">＋ 200</button></div>" +
         "<input type=\"number\" class=\"num-input\" style=\"margin-top:8px\" data-bf=\"water-input\" inputmode=\"numeric\" min=\"0\" step=\"50\" aria-label=\"昨天喝水總量\" placeholder=\"或直接輸入總量（ml）\"" +
         (bf.waterTouched ? " value=\"" + clampWater(bf.water) + "\"" : "") + "></div></div>";
-    } else {
-      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>💧 水分</span><span>✓ " + (st.water ? waterMl(st.water) + " ml" : "已略過") + "</span></div></div>";
     }
-    // sleep
-    if (need.sleep) {
+    var sleepSkipped = !st.sleep && isSkipped(day, "sleep");
+    if ((st.sleep || sleepSkipped) && !edit.sleep) {
+      h += "<div class=\"bf-row done\">" + bfDoneHead("😴", "睡眠", st.sleep ? "✓ " + escapeHtml(sleepText(st.sleep)) : "已略過", "sleep") + "</div>";
+    } else {
       var sks = !!bf.skip.sleep;
       h += "<div class=\"bf-row" + (sks ? " skipped" : "") + "\">" + bfRowHead("😴", "睡眠", "sleep", sks) +
         "<div class=\"bf-body\"><div class=\"choice-grid three\">" + SLEEPS.map(function (x) {
           return "<button type=\"button\" class=\"choice\" data-bf=\"sleep\" data-code=\"" + x.code + "\" aria-pressed=\"" + (bf.sleep === x.code) + "\">" + x.zh + "</button>";
         }).join("") + "</div></div></div>";
-    } else {
-      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>😴 睡眠</span><span>✓ " + (st.sleep ? escapeHtml(sleepText(st.sleep)) : "已略過") + "</span></div></div>";
     }
-    // mood
-    if (need.mood) {
+    var moodSkipped = !st.mood && isSkipped(day, "mood");
+    if ((st.mood || moodSkipped) && !edit.mood) {
+      h += "<div class=\"bf-row done\">" + bfDoneHead("🙂", "心情", st.mood ? "✓ " + escapeHtml(moodTypeText(st.mood) || "已記錄") : "已略過", "mood") + "</div>";
+    } else {
       var skm = !!bf.skip.mood;
       h += "<div class=\"bf-row" + (skm ? " skipped" : "") + "\">" + bfRowHead("🙂", "心情", "mood", skm) +
         "<div class=\"bf-body\"><div class=\"choice-grid\">" + MOODS.map(function (x) {
@@ -4923,8 +5161,14 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
         }).join("") + "</div><p class=\"sub\">壓力 1-5</p><div class=\"stress-row\">" + [1, 2, 3, 4, 5].map(function (n) {
           return "<button type=\"button\" class=\"stress-btn\" data-bf=\"stress\" data-level=\"" + n + "\" aria-pressed=\"" + (bf.stress === n) + "\">" + n + "</button>";
         }).join("") + "</div></div></div>";
+    }
+    var bws = bowelEntriesOfDay(day);
+    if (bws.length && !edit.bowel) {
+      h += "<div class=\"bf-row done\">" + bfDoneHead("🚽", "排便", "✓ " + escapeHtml(bws.map(function (e) { return bowelTypeText(e); }).join("、")), "bowel") + "</div>";
     } else {
-      h += "<div class=\"bf-row done\"><div class=\"hd\"><span>🙂 心情</span><span>✓ " + (st.mood ? escapeHtml(moodTypeText(st.mood) || "已記錄") : "已略過") + "</span></div></div>";
+      var cur = bf.bowel || (bws.length ? bws[bws.length - 1].category : "");
+      h += "<div class=\"bf-row\"><div class=\"hd\"><span>🚽 排便</span><span class=\"bf-optional\">選填</span></div>" +
+        "<div class=\"bf-body\">" + bfBowelButtons(cur) + "</div></div>";
     }
     h += "<button type=\"button\" class=\"btn\" data-bf=\"save\">儲存補登</button>" +
       "<button type=\"button\" class=\"btn ghost\" data-bf=\"later\">稍後再說</button>" +
@@ -4937,27 +5181,89 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     if (!bf) return false;
     var day = bf.day;
     var st = backfillStatus(day);
+    var edit = bf.edit || {};
     var missing = {};
     st.missing.forEach(function (k) { missing[k] = true; });
+    ["lunch", "dinner", "water", "sleep", "mood"].forEach(function (k) { if (edit[k]) missing[k] = true; });
     if (!bf.skip.mood && bf.stress && !bf.mood && missing.mood) { toast("請選悠閒或忙碌"); return false; }
     var did = 0;
+    document.querySelectorAll('#bfSheet [data-bf="meal-input"]').forEach(function (inp) {
+      bf[inp.getAttribute("data-item") + "Text"] = inp.value;
+    });
+    var wi = $("bfSheet").querySelector('[data-bf="water-input"]');
+    if (wi && wi.value !== "") { bf.water = clampWater(wi.value); bf.waterTouched = true; }
     BF_ITEMS.forEach(function (k) { if (bf.skip[k]) { addSkip(day, k); did++; } });
     var now = nowIso();
-    if (bf.waterSaved) did++;
-    else if (!bf.skip.water && missing.water && bf.waterTouched) { upsertDaily("waters", day, { ml: clampWater(bf.water) }, { backfill: true }); did++; }
-    if (!bf.skip.sleep && missing.sleep && bf.sleep) { upsertDaily("sleeps", day, { level: bf.sleep }, { backfill: true }); did++; }
-    if (!bf.skip.mood && missing.mood && bf.mood) {
-      var me = { mood: bf.mood, other_text: "", notes: "", timestamp: isoAt(day, 21, 0), backfill: true, backfilled_at: now };
-      if (bf.stress) me.stress_level = bf.stress;
-      upsertMood(me);
-      removeSkip(day, "mood");
+    [["lunch", 12, 30], ["dinner", 19, 0]].forEach(function (m) {
+      var k = m[0];
+      var txt = String(bf[k + "Text"] || "").trim();
+      if (bf.skip[k] || !missing[k] || !txt) return;
+      var logged = st[k] || [];
+      if (edit[k] && logged.length) {
+        var target = logged[logged.length - 1];
+        if (String(target.items || "").trim() === txt) return;
+        state.data.foods = state.data.foods.map(function (e) {
+          if (e !== target && !(target.id && e.id === target.id)) return e;
+          return Object.assign({}, e, { items: txt, backfill: true, backfilled_at: now });
+        });
+      } else {
+        state.data.foods.push({ id: newId(), meal_type: k, items: txt, notes: "", timestamp: isoAt(day, m[1], m[2]), backfill: true, backfilled_at: now });
+      }
+      removeSkip(day, k);
+      reconcileBloatsDay(state.data, day);
       did++;
+    });
+    if (bf.waterSaved && !(edit.water && st.water)) did++;
+    else if (!bf.skip.water && missing.water && bf.waterTouched) {
+      if (!(edit.water && st.water && waterMl(st.water) === clampWater(bf.water))) {
+        upsertDaily("waters", day, { ml: clampWater(bf.water) }, { backfill: true });
+        did++;
+      }
+      removeSkip(day, "water");
     }
-    if (!did) { toast("還沒有填任何項目，可以填寫或按略過"); return false; }
+    if (!bf.skip.sleep && missing.sleep && bf.sleep) {
+      if (!(edit.sleep && st.sleep && st.sleep.level === bf.sleep)) {
+        upsertDaily("sleeps", day, { level: bf.sleep }, { backfill: true });
+        did++;
+      }
+      removeSkip(day, "sleep");
+    }
+    if (!bf.skip.mood && missing.mood && bf.mood) {
+      var same = edit.mood && st.mood && st.mood.mood === bf.mood && (Number(st.mood.stress_level) || 0) === (bf.stress || 0);
+      if (!same) {
+        if (edit.mood && st.mood) {
+          var upd = Object.assign({}, st.mood, { mood: bf.mood, backfill: true, backfilled_at: now });
+          if (bf.stress) upd.stress_level = bf.stress; else delete upd.stress_level;
+          state.data.moods = state.data.moods.map(function (e) { return (e === st.mood || (st.mood.id && e.id === st.mood.id)) ? upd : e; });
+        } else {
+          var me = { mood: bf.mood, other_text: "", notes: "", timestamp: isoAt(day, 21, 0), backfill: true, backfilled_at: now };
+          if (bf.stress) me.stress_level = bf.stress;
+          upsertMood(me);
+        }
+        did++;
+      }
+      removeSkip(day, "mood");
+    }
+    if (bf.bowel) {
+      var bws = bowelEntriesOfDay(day);
+      if (bws.length && edit.bowel) {
+        var last = bws[bws.length - 1];
+        if (last.category !== bf.bowel) {
+          var nb = Object.assign({}, last, { category: bf.bowel, backfill: true, backfilled_at: now });
+          if (bf.bowel !== "other") delete nb.other_text;
+          state.data.bowels = state.data.bowels.map(function (e) { return (e === last || (last.id && e.id === last.id)) ? nb : e; });
+          did++;
+        }
+      } else if (!bws.length) {
+        state.data.bowels.push({ id: newId(), category: bf.bowel, other_text: "", notes: "", timestamp: isoAt(day, 9, 0), backfill: true, backfilled_at: now });
+        did++;
+      }
+    }
+    if (!did) { toast("還沒有填寫或修改任何項目"); return false; }
     saveStore();
     closeBackfill();
     renderAll();
-    toast("已補登昨天的紀錄");
+    toast("已儲存昨天的紀錄");
     return true;
   }
 
@@ -4974,7 +5280,31 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     var act = t.getAttribute("data-bf");
     var bf = state.bf;
     if (act === "water-input") return;
-    if (act === "skip") { var it = t.getAttribute("data-item"); bf.skip[it] = !bf.skip[it]; }
+    if (act === "edit") {
+      var ek = t.getAttribute("data-item");
+      bf.edit = bf.edit || {};
+      bf.edit[ek] = true;
+      var stE = backfillStatus(bf.day);
+      if (ek === "lunch" || ek === "dinner") {
+        var lg = stE[ek] || [];
+        bf[ek + "Text"] = lg.length ? String(lg[lg.length - 1].items || "") : "";
+      } else if (ek === "water") {
+        bf.water = stE.water ? waterMl(stE.water) : 0;
+        bf.waterTouched = !!stE.water;
+        bf.waterSaved = false;
+      } else if (ek === "sleep") {
+        bf.sleep = stE.sleep ? stE.sleep.level : "";
+      } else if (ek === "mood") {
+        bf.mood = stE.mood ? stE.mood.mood : "";
+        bf.stress = stE.mood ? (Number(stE.mood.stress_level) || 0) : 0;
+      } else if (ek === "bowel") {
+        var bl = bowelEntriesOfDay(bf.day);
+        bf.bowel = bl.length ? bl[bl.length - 1].category : "";
+      }
+      bf.skip[ek] = false;
+    }
+    else if (act === "bowel") { bf.bowel = t.getAttribute("data-code"); }
+    else if (act === "skip") { var it = t.getAttribute("data-item"); bf.skip[it] = !bf.skip[it]; }
     else if (act === "water-minus") { adjustBackfillWater(-WATER_STEP); }
     else if (act === "water-plus") { adjustBackfillWater(WATER_STEP); }
     else if (act === "sleep") bf.sleep = t.getAttribute("data-code");
@@ -4997,6 +5327,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   function saveBackfillWater() {
     var bf = state.bf;
     if (!bf || bf.skip.water) return;
+    if (bf.edit && bf.edit.water) return;
     saveWaterAmount(bf.day, clampWater(bf.water), { backfill: true, skipRender: true });
     bf.waterSaved = true;
   }
@@ -5167,6 +5498,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       var row = e.target.closest(".today-entry.tap");
       if (row) { startEdit(row.getAttribute("data-edit-kind"), row.getAttribute("data-edit-id")); return; }
       if (e.target.closest("[data-bf-open]")) { openBackfill(); return; }
+      if (e.target.closest("#todayScore")) { showTab("records"); return; }
     });
     document.body.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" && e.key !== " ") return;
@@ -5175,6 +5507,8 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     });
     $("bfSheet").addEventListener("click", onBackfillClick);
     $("bfSheet").addEventListener("input", function (e) {
+      var mi = e.target.closest("[data-bf=\"meal-input\"]");
+      if (mi && state.bf) { state.bf[mi.getAttribute("data-item") + "Text"] = mi.value; return; }
       var t = e.target.closest("[data-bf=\"water-input\"]");
       if (!t || !state.bf) return;
       state.bf.water = clampWater(t.value);
@@ -5185,6 +5519,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     $("bfSheet").addEventListener("focusout", function (e) {
       var t = e.target.closest("[data-bf=\"water-input\"]");
       if (!t || !state.bf || state.bf.skip.water) return;
+      if (state.bf.edit && state.bf.edit.water) { state.bf.water = clampWater(t.value); if (t.value !== "") state.bf.waterTouched = true; return; }
       state.bf.water = clampWater(t.value);
       if (t.value === "" && !state.bf.waterSaved) return;
       state.bf.waterTouched = true;
@@ -5199,15 +5534,9 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     $("rulesMore").addEventListener("click", function () {
       var open = $("rulesMore").getAttribute("aria-expanded") !== "true";
       $("rulesMore").setAttribute("aria-expanded", open ? "true" : "false");
-      $("rulesMore").textContent = open ? "收起" : "更多";
+      $("rulesMore").textContent = open ? "收合" : "更多";
       $("rulesCard").classList.toggle("rules-open", open);
       $("scoreRules").classList.toggle("hidden", !open);
-    });
-    $("exportMore").addEventListener("click", function () {
-      state.exportMore = !state.exportMore;
-      $("panel-history").classList.toggle("export-open", state.exportMore);
-      $("exportMore").textContent = state.exportMore ? "收合" : "更多";
-      $("exportMore").setAttribute("aria-expanded", state.exportMore ? "true" : "false");
     });
     ["cancelFood", "cancelBowel", "cancelMood", "cancelWater", "cancelSleep"].forEach(function (id) {
       $(id).addEventListener("click", cancelEdit);
@@ -5420,28 +5749,134 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     if (h && nav) nav.style.top = h.offsetHeight + "px";
   }
 
-  /* ===== AI 健康評斷 (preview) ===== */
+  /* ===== AI 健康評斷 (preview 1227: custom model, params, rolling memory) ===== */
   var AI_KEY_STORE = "healthTracker.ai.openaiKey";
   var AI_MODEL_STORE = "healthTracker.ai.model";
+  var AI_CHOICE_STORE = "healthTracker.ai.modelChoice";
+  var AI_CUSTOM_STORE = "healthTracker.ai.customModel";
+  var AI_PARAMS_STORE = "healthTracker.ai.params";
   var AI_RULE_STORE = "healthTracker.ai.rule";
   var AI_RESULT_STORE = "healthTracker.ai.lastResult";
+  var AI_MEMORY_STORE = "ai_health_memory_v1";
+  var AI_MEMORY_ON_STORE = "healthTracker.ai.memoryOn";
   var AI_MODELS = { "gpt-6.2-sol-healthcare": "Sol", "gpt-6.2-astra-healthcare": "Astra" };
+  var AI_CHOICE_MODEL = { sol: "gpt-6.2-sol-healthcare", astra: "gpt-6.2-astra-healthcare" };
   var AI_DEFAULT_MODEL = "gpt-6.2-sol-healthcare";
   var AI_ENDPOINT = "https://api.openai.com/v1/responses";
+  var AI_MODELS_ENDPOINT = "https://api.openai.com/v1/models";
+  var AI_MEMORY_TAG = "【追蹤記憶】";
   var AI_DEFAULT_RULE = [
-    "你是協助「功能性消化不良（Functional Dyspepsia）」患者自我追蹤的健康助理。",
-    "以下提供使用者近 30 日的水分、飲食、脹氣、心情、睡眠與排便紀錄（不含任何分數與備註）。請以功能性消化不良患者的角度閱讀這些紀錄：",
-    "1. 找出值得注意的規律或可能的誘發因素，例如：特定食物或飲食內容與脹氣的關係、用餐時間或餐次（過晚、點心、漏餐）、水分攝取、睡眠狀況、心情與壓力、排便型態的變化。",
-    "2. 列出 3–5 點日常可以留意的地方，盡量具體、可執行。",
-    "3. 提出 2–3 個適合在回診時詢問醫師的問題。",
-    "請用繁體中文、簡潔並分段加上小標題回答。內容僅為自我追蹤的觀察整理，不是醫療診斷；若紀錄太少，請直接說明。"
+    "你是協助「功能性消化不良（Functional Dyspepsia）」患者檢視日常紀錄的健康助理。以下提供近期水分、飲食、脹氣、心情、睡眠與排便紀錄（不含分數與備註），若有提供「先前追蹤摘要」，請延續先前的線索比對是否有改善或重複觸發。",
+    "",
+    "【重要推理前提】",
+    "1. 患者背景：長期有腹瀉或「成型破碎」排便情形已持續兩年，目標是從飲食與作息找出可調整方向，改善排便與餐後胃脹氣。除非出現明顯警訊，不需長篇重複提醒就醫。",
+    "2. 排便對應食物推算：患者平時多為一天排便一次，某日無排便紀錄即視為當日沒排便。若前一天有排便，當天排便優先對應「前 1 天」飲食與作息；若前面連續 N 天沒排便，當天排便請往前對應「前 N 至 N+1 天（約 24–72 小時內）」的飲食。",
+    "3. 脹氣紀錄皆為「餐後脹氣」，餐前通常沒有脹氣。",
+    "4. 平常多半不吃早餐，沒有早餐紀錄屬正常習慣，不需提醒補記早餐。",
+    "5. 僅依據紀錄客觀推理，證據不足處直接註明，不做醫療診斷。",
+    "",
+    "【輸出格式要求】",
+    "全篇嚴格控制在 500 字以內，精簡好讀、不要寫前言或重複廢話，只分成以下三個區塊：",
+    "",
+    "一、問題（最多 5 天）",
+    "- 挑出狀況最差的日期（脹氣偏高、腹瀉／成型破碎／偏硬、睡眠不足等），超過 5 天只列最嚴重的 5 天。",
+    "- 每個日期分兩行：",
+    "  日期｜重點異常",
+    "  主因：一句話簡白說明",
+    "",
+    "二、原因（跨天共同規律）",
+    "- 不要重講單日明細，歸納 2～3 個反覆出現的共同誘因或關聯（可對照先前追蹤摘要）。",
+    "",
+    "三、改善（具體做法）",
+    "- 給 3 點簡短、立刻可執行的調整建議（依優先順序）。"
   ].join("\n");
+  var AI_MEMORY_INSTRUCTION = "\n\n【追蹤記憶輸出】\n請在回覆最後另起一段，以「" + AI_MEMORY_TAG + "」開頭，接著寫 2～3 句精簡摘要（120 字以內），記錄這次推測的可能誘因與下次要驗證的觀察重點，供下次評斷延續參考。這段不計入前面 500 字。";
   var aiRunning = false;
+  var aiModelsLoading = false;
 
   function aiLsGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function aiLsSet(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); return true; } catch (e) { return false; } }
   function aiGetKey() { return aiLsGet(AI_KEY_STORE).trim(); }
-  function aiGetModel() { var m = aiLsGet(AI_MODEL_STORE); return AI_MODELS[m] ? m : AI_DEFAULT_MODEL; }
+  function aiGetCustomModel() { return aiLsGet(AI_CUSTOM_STORE).trim(); }
+  function aiGetChoice() {
+    var c = aiLsGet(AI_CHOICE_STORE);
+    if (c === "sol" || c === "astra" || c === "custom") {
+      if (c === "custom" && !aiGetCustomModel()) return "sol";
+      return c;
+    }
+    var m = aiLsGet(AI_MODEL_STORE);
+    if (m === AI_CHOICE_MODEL.astra) return "astra";
+    return "sol";
+  }
+  function aiSetChoice(c) {
+    if (c !== "sol" && c !== "astra" && c !== "custom") return;
+    if (c === "custom" && !aiGetCustomModel()) { toast("請先在設定頁輸入自訂模型 ID"); return; }
+    aiLsSet(AI_CHOICE_STORE, c);
+    aiLsSet(AI_MODEL_STORE, c === "custom" ? "" : AI_CHOICE_MODEL[c]);
+  }
+  function aiGetModel() {
+    var c = aiGetChoice();
+    if (c === "custom") return aiGetCustomModel() || AI_DEFAULT_MODEL;
+    return AI_CHOICE_MODEL[c];
+  }
+  function aiModelLabel(id) {
+    if (AI_MODELS[id]) return AI_MODELS[id];
+    return id || "";
+  }
+  function aiGetParams() {
+    var out = { effort: "", maxTokens: 1200, days: 30 };
+    try {
+      var o = JSON.parse(aiLsGet(AI_PARAMS_STORE) || "null");
+      if (o && typeof o === "object") {
+        if (o.effort === "low" || o.effort === "medium" || o.effort === "high") out.effort = o.effort;
+        var mt = Math.round(Number(o.maxTokens));
+        if (isFinite(mt) && mt >= 200 && mt <= 32000) out.maxTokens = mt;
+        var d = Number(o.days);
+        if (d === 14 || d === 30 || d === 60) out.days = d;
+      }
+    } catch (e) {}
+    return out;
+  }
+  function aiSaveParams(p) { aiLsSet(AI_PARAMS_STORE, JSON.stringify(p)); }
+  function aiMemoryEnabled() { return aiLsGet(AI_MEMORY_ON_STORE) !== "0"; }
+  function aiMemMonth(e) {
+    if (e && typeof e.month === "string" && /^\d{4}-\d{2}$/.test(e.month)) return e.month;
+    if (e && typeof e.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(e.date)) return e.date.slice(0, 7);
+    return "";
+  }
+  /* one entry per month: keep the latest date within each month, sort by month, keep latest 12 months */
+  function aiNormalizeMemory(arr) {
+    var byMonth = {};
+    (arr || []).forEach(function (x, i) {
+      if (!x || typeof x.summary !== "string" || !x.summary.trim()) return;
+      var m = aiMemMonth(x);
+      if (!m) return;
+      var d = typeof x.date === "string" ? x.date : "";
+      var prev = byMonth[m];
+      if (!prev || d > prev.date || (d === prev.date && i >= prev.i)) {
+        byMonth[m] = { i: i, month: m, date: d, model: x.model || "", summary: x.summary };
+      }
+    });
+    return Object.keys(byMonth).sort().map(function (k) {
+      var e = byMonth[k];
+      return { month: e.month, date: e.date, model: e.model, summary: e.summary };
+    }).slice(-12);
+  }
+  function aiGetMemory() {
+    try {
+      var a = JSON.parse(aiLsGet(AI_MEMORY_STORE) || "[]");
+      if (!Array.isArray(a)) return [];
+      return aiNormalizeMemory(a);
+    } catch (e) { return []; }
+  }
+  function aiPushMemory(entry) {
+    var a = aiGetMemory();
+    var m = aiMemMonth(entry);
+    a = a.filter(function (x) { return x.month !== m; });
+    a.push({ month: m, date: entry.date, model: entry.model, summary: entry.summary });
+    a = aiNormalizeMemory(a);
+    aiLsSet(AI_MEMORY_STORE, JSON.stringify(a));
+  }
   function aiGetRule() { var r = aiLsGet(AI_RULE_STORE); return r && r.trim() ? r : AI_DEFAULT_RULE; }
   function aiGetResult() {
     try { var o = JSON.parse(aiLsGet(AI_RESULT_STORE) || "null"); return o && typeof o.text === "string" ? o : null; } catch (e) { return null; }
@@ -5453,11 +5888,13 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
   }
 
-  /* 30-day payload: only 水分/飲食/脹氣/心情/睡眠/排便; never scores, never 備註 */
-  function buildAiHealthSummary30d() {
+  /* N-day payload: only 水分/飲食/脹氣/心情/睡眠/排便; never scores, never 備註 */
+  function buildAiHealthSummary(daysN) {
     var data = state.data;
+    var n = Number(daysN) || aiGetParams().days;
+    if (n !== 14 && n !== 30 && n !== 60) n = 30;
     var to = todayKey();
-    var from = aiDayOffset(to, -29);
+    var from = aiDayOffset(to, -(n - 1));
     var days = {};
     function day(k) {
       if (!days[k]) days[k] = { water: null, foods: [], bloats: [], moods: [], sleeps: [], bowels: [] };
@@ -5482,7 +5919,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     (data.foods || []).slice().sort(byTs).forEach(function (f) {
       var k = localDateKey(f.timestamp);
       if (!inRange(k)) return;
-      day(k).foods.push("飲食 " + fmtTimeHm(f.timestamp) + " " + mealLabel(f.meal) + "：" + String(f.items || "").trim());
+      day(k).foods.push("飲食 " + fmtTimeHm(f.timestamp) + " " + mealLabel(f.meal_type || f.meal) + "：" + String(f.items || "").trim());
     });
     (data.bloats || []).slice().sort(byTs).forEach(function (b) {
       var k = isDateKey(b.date) ? b.date : localDateKey(b.timestamp);
@@ -5507,7 +5944,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     });
 
     var keys = Object.keys(days).sort();
-    var lines = ["紀錄期間：" + from + " ～ " + to + "（共 " + keys.length + " 天有紀錄）"];
+    var lines = ["紀錄期間：" + from + " ～ " + to + "（近 " + n + " 日，共 " + keys.length + " 天有紀錄）"];
     keys.forEach(function (k) {
       var d = days[k];
       lines.push("");
@@ -5519,33 +5956,74 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       d.bloats.forEach(function (x) { lines.push(x); });
       d.bowels.forEach(function (x) { lines.push(x); });
     });
-    if (!keys.length) lines.push("（這 30 天沒有紀錄）");
+    if (!keys.length) lines.push("（這 " + n + " 天沒有紀錄）");
     return lines.join("\n");
+  }
+  function buildAiHealthSummary30d() { return buildAiHealthSummary(); }
+
+  /* full input: previous tracking summaries (old -> new) + records */
+  function buildAiHealthInput() {
+    var records = buildAiHealthSummary();
+    var mem = aiMemoryEnabled() ? aiGetMemory() : [];
+    if (!mem.length) return { input: records, memoryUsed: 0 };
+    var lines = ["【先前追蹤摘要（由舊到新）】"];
+    mem.forEach(function (m, i) {
+      lines.push((i + 1) + ". " + (m.date || "") + (m.model ? "（" + aiModelLabel(m.model) + "）" : "") + "：" + String(m.summary).trim());
+    });
+    lines.push("");
+    lines.push(records);
+    return { input: lines.join("\n"), memoryUsed: mem.length };
+  }
+
+  function aiClip(s, n) {
+    s = String(s || "").replace(/\s+/g, " ").trim();
+    return s.length > n ? s.slice(0, n) : s;
+  }
+  /* split 【追蹤記憶】 block from report; fallback excerpt from 「二、原因」 */
+  function aiSplitMemory(text) {
+    var t = String(text || "").replace(/\r/g, "").trim();
+    var idx = t.indexOf(AI_MEMORY_TAG);
+    var report = t, summary = "";
+    if (idx >= 0) {
+      report = t.slice(0, idx).trim();
+      summary = t.slice(idx + AI_MEMORY_TAG.length).replace(/^[:：\s*]+/, "").trim();
+    } else {
+      var m = t.match(/【\s*追蹤記憶\s*】/);
+      if (m) {
+        report = t.slice(0, m.index).trim();
+        summary = t.slice(m.index + m[0].length).replace(/^[:：\s*]+/, "").trim();
+      }
+    }
+    report = report.replace(/\*\*\s*$/, "").replace(/[-—]{3,}\s*$/, "").trim();
+    if (!summary) {
+      var sec = report.match(/二、\s*原因[^\n]*\n([\s\S]*?)(?=\n\s*(?:三、|$))/);
+      var body = sec ? sec[1] : report;
+      summary = body.replace(/^[\s\-*•]+/gm, "").trim();
+    }
+    summary = aiClip(summary.replace(/\*\*/g, ""), 120);
+    return { report: report, summary: summary };
   }
 
   function aiInline(s) {
     return escapeHtml(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
   }
-  /* safe markdown-lite renderer: everything escaped first */
+  /* safe renderer: everything escaped first; bold section headings */
   function aiRenderText(text) {
     var out = [], list = null;
     function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
     String(text || "").replace(/\r/g, "").split("\n").forEach(function (raw) {
-      var line = raw.trim();
+      var line = raw.trim().replace(/^\*\*(.+)\*\*$/, "$1");
       if (!line) { closeList(); return; }
+      if (/^[一二三]、/.test(line) || /^【.+】$/.test(line)) { closeList(); out.push('<p class="ai-sec">' + aiInline(line) + "</p>"); return; }
       var h = line.match(/^#{1,6}\s*(.+)$/);
+      if (h) { closeList(); out.push('<p class="ai-sec">' + aiInline(h[1].replace(/\*\*/g, "")) + "</p>"); return; }
       var ul = line.match(/^[-*•]\s+(.+)$/);
-      var ol = line.match(/^\d+[.、)]\s*(.+)$/);
-      if (h) { closeList(); out.push("<h3>" + aiInline(h[1].replace(/\*\*/g, "")) + "</h3>"); return; }
-      if (ul || ol) {
-        var kind = ul ? "ul" : "ol";
-        if (list !== kind) { closeList(); out.push("<" + kind + ">"); list = kind; }
-        out.push("<li>" + aiInline((ul || ol)[1]) + "</li>");
-        return;
-      }
+      if (ul) { closeList(); out.push('<p class="ai-li">・' + aiInline(ul[1]) + "</p>"); return; }
+      var ol = line.match(/^(\d+)[.、)]\s*(.+)$/);
+      if (ol) { closeList(); out.push('<p class="ai-num">' + ol[1] + ". " + aiInline(ol[2]) + "</p>"); return; }
       closeList();
-      var boldOnly = line.match(/^\*\*(.+)\*\*[:：]?$/);
-      if (boldOnly) { out.push("<h3>" + aiInline(boldOnly[1]) + "</h3>"); return; }
+      if (/^主因[:：]/.test(line)) { out.push('<p class="ai-cause">' + aiInline(line) + "</p>"); return; }
+      if (/[｜|]/.test(line) && /\d{1,2}\/\d{1,2}|\d{4}-\d{2}-\d{2}/.test(line)) { out.push('<p class="ai-day">' + aiInline(line) + "</p>"); return; }
       out.push("<p>" + aiInline(line) + "</p>");
     });
     closeList();
@@ -5560,10 +6038,18 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
 
   function renderAiHome() {
     if (!$("aiHealthCard")) return;
-    var model = aiGetModel();
+    var choice = aiGetChoice();
+    var custom = aiGetCustomModel();
+    var pill = $("aiCustomPill");
+    if (pill) {
+      pill.classList.toggle("hidden", !custom);
+      pill.innerHTML = "自訂<small>" + escapeHtml(custom.length > 10 ? custom.slice(0, 9) + "…" : (custom || "模型")) + "</small>";
+    }
     document.querySelectorAll("#aiHealthCard .ai-model").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-ai-model") === model ? "true" : "false");
+      b.setAttribute("aria-pressed", b.getAttribute("data-ai-choice") === choice ? "true" : "false");
     });
+    var cap = $("aiCaption");
+    if (cap) cap.textContent = "依近 " + aiGetParams().days + " 日水分、飲食、脹氣、心情、睡眠、排便分析（不含分數與備註）。";
     $("aiNoKey").classList.toggle("hidden", !!aiGetKey());
     var res = aiGetResult();
     var btn = $("aiRunBtn");
@@ -5571,7 +6057,11 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     btn.textContent = aiRunning ? "評斷中…" : (res ? "重新評斷" : "開始健康評斷");
     var box = $("aiResult");
     if (res) {
-      box.innerHTML = '<p class="ai-result-meta">' + escapeHtml(aiFmtStamp(res.at)) + "　模型：" + escapeHtml(AI_MODELS[res.model] || res.model || "") + "</p>" +
+      var pills = "";
+      if (res.demo) pills += '<span class="ai-demo-pill">示意結果</span>';
+      if (res.memoryUsed) pills += '<span class="ai-mem-pill">已延續前次記憶（' + Number(res.memoryUsed) + ' 筆）</span>';
+      box.innerHTML = (pills ? "<div>" + pills + "</div>" : "") +
+        '<p class="ai-result-meta">' + escapeHtml(aiFmtStamp(res.at)) + "　模型：" + escapeHtml(aiModelLabel(res.model)) + (res.days ? "　近 " + Number(res.days) + " 日" : "") + "</p>" +
         aiRenderText(res.text) +
         '<p class="ai-disclaimer">僅供日常追蹤與回診參考，非醫療診斷。</p>';
       box.classList.remove("hidden");
@@ -5579,6 +6069,19 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       box.innerHTML = "";
       box.classList.add("hidden");
     }
+  }
+
+  function renderAiMemory() {
+    var mem = aiGetMemory();
+    var on = aiMemoryEnabled();
+    $("aiMemToggle").checked = on;
+    $("aiMemCount").textContent = "目前已存 " + mem.length + " 個月的記憶" + (on ? "" : "（目前關閉，不會參考）");
+    var list = $("aiMemList");
+    list.innerHTML = mem.length ? mem.map(function (m) {
+      var md = /^\d{4}-\d{2}-\d{2}$/.test(m.date || "") ? Number(m.date.slice(5, 7)) + "/" + Number(m.date.slice(8, 10)) : (m.date || "");
+      return '<div class="ai-mem-item"><small>' + escapeHtml(m.month || "") + "（最新：" + escapeHtml(md) + (m.model ? " · " + escapeHtml(aiModelLabel(m.model)) : "") + "）</small>" + escapeHtml(m.summary) + "</div>";
+    }).join("") : '<p class="ai-mem-empty">尚無記憶。完成一次健康評斷後會自動留下追蹤摘要。</p>';
+    $("aiMemClear").disabled = !mem.length;
   }
 
   function renderAiSettings() {
@@ -5591,6 +6094,22 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     if (document.activeElement !== inp) inp.value = aiGetKey();
     var rule = $("aiRuleInput");
     if (document.activeElement !== rule) rule.value = aiGetRule();
+    var choice = aiGetChoice();
+    document.querySelectorAll("#aiModelSeg [data-ai-pick]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-ai-pick") === choice ? "true" : "false");
+    });
+    $("aiCustomWrap").classList.toggle("hidden", choice !== "custom");
+    var cm = $("aiCustomModel");
+    if (document.activeElement !== cm) cm.value = aiGetCustomModel();
+    var p = aiGetParams();
+    $("aiModelNow").innerHTML = ["目前使用：" + aiGetModel(), "推理深度：" + (p.effort || "預設"), "回覆上限：" + p.maxTokens, "分析天數：" + p.days + " 天"].map(function (x) { return '<span class="ai-nowrap">' + escapeHtml(x) + "</span>"; }).join("");
+    if (document.activeElement !== $("aiEffort")) $("aiEffort").value = p.effort;
+    if (document.activeElement !== $("aiMaxTokens")) $("aiMaxTokens").value = p.maxTokens;
+    document.querySelectorAll("#aiDaysSeg [data-ai-days]").forEach(function (b) {
+      b.setAttribute("aria-pressed", Number(b.getAttribute("data-ai-days")) === p.days ? "true" : "false");
+    });
+    $("aiAdvSummary").textContent = "推理深度 " + (p.effort || "預設") + "・回覆上限 " + p.maxTokens + "・分析 " + p.days + " 天";
+    renderAiMemory();
   }
 
   function aiSetStatus(msg) {
@@ -5612,14 +6131,14 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
   }
 
   function aiErrorMessage(status) {
-    if (status === 401) return "API Key 無效，請到紀錄頁重新設定。";
+    if (status === 401) return "API Key 無效，請到設定頁重新設定。";
     if (status === 403 || status === 404) return "此帳號尚未開通該模型權限，可改選另一款模型或至 OpenAI 後台確認。";
     if (status === 429) return "超過額度或頻率限制，請稍後再試。";
     return "評斷失敗（錯誤碼 " + status + "），請稍後再試。";
   }
 
   function aiGoToKeySettings() {
-    showTab("history");
+    showTab("settings");
     setTimeout(function () {
       var card = $("aiSettingsCard");
       if (!card) return;
@@ -5631,6 +6150,20 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     }, 80);
   }
 
+  function aiBuildRequestBody() {
+    var p = aiGetParams();
+    var memOn = aiMemoryEnabled();
+    var built = buildAiHealthInput();
+    var body = {
+      model: aiGetModel(),
+      instructions: aiGetRule() + (memOn ? AI_MEMORY_INSTRUCTION : ""),
+      input: built.input,
+      max_output_tokens: p.maxTokens
+    };
+    if (p.effort) body.reasoning = { effort: p.effort };
+    return { body: body, memoryUsed: built.memoryUsed, days: p.days };
+  }
+
   function runAiHealth() {
     if (aiRunning) return;
     var key = aiGetKey();
@@ -5640,19 +6173,25 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       return;
     }
     var model = aiGetModel();
+    var req = aiBuildRequestBody();
     aiRunning = true;
     aiSetStatus("");
     renderAiHome();
     fetch(AI_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-      body: JSON.stringify({ model: model, instructions: aiGetRule(), input: buildAiHealthSummary30d() })
+      body: JSON.stringify(req.body)
     }).then(function (r) {
       return r.json().catch(function () { return null; }).then(function (data) {
         if (!r.ok) throw { status: r.status };
         var text = aiExtractText(data);
         if (!text) throw { status: "empty" };
-        aiLsSet(AI_RESULT_STORE, JSON.stringify({ text: text, at: nowIso(), model: model }));
+        var split = aiSplitMemory(text);
+        if (aiMemoryEnabled() && split.summary) {
+          aiPushMemory({ date: todayKey(), model: model, summary: split.summary });
+        }
+        aiLsSet(AI_RESULT_STORE, JSON.stringify({ text: split.report, at: nowIso(), model: model, memoryUsed: req.memoryUsed, days: req.days }));
+        renderAiSettings();
       });
     }).catch(function (err) {
       if (err && err.status === "empty") aiSetStatus("OpenAI 沒有回傳內容，請再試一次。");
@@ -5664,12 +6203,56 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     });
   }
 
+  function aiListModels() {
+    if (aiModelsLoading) return;
+    var key = aiGetKey();
+    var box = $("aiModelList");
+    if (!key) { toast("請先儲存 OpenAI API Key"); return; }
+    aiModelsLoading = true;
+    $("aiListModels").disabled = true;
+    box.classList.remove("hidden");
+    box.innerHTML = "<p>讀取中…</p>";
+    fetch(AI_MODELS_ENDPOINT, { method: "GET", headers: { "Authorization": "Bearer " + key } })
+      .then(function (r) {
+        return r.json().catch(function () { return null; }).then(function (data) {
+          if (!r.ok) throw { status: r.status };
+          var ids = (data && Array.isArray(data.data) ? data.data : []).map(function (m) { return m && m.id; }).filter(Boolean).sort();
+          var cur = aiGetModel();
+          if (!ids.length) { box.innerHTML = "<p>沒有讀到可用模型。</p>"; return; }
+          var health = ids.filter(function (id) { return /health/i.test(id); });
+          box.innerHTML = "<p>共 " + ids.length + " 個可用模型" + (health.length ? "，其中 " + health.length + " 個 Healthcare 模型排在前面" : "") + "。點一下可帶入自訂模型。</p>" +
+            health.concat(ids.filter(function (id) { return health.indexOf(id) < 0; })).map(function (id) {
+              return '<button type="button" data-ai-model-id="' + escapeHtml(id) + '"' + (id === cur ? ' class="is-cur"' : "") + ">" + escapeHtml(id) + (id === cur ? "（目前使用）" : "") + "</button>";
+            }).join("");
+        });
+      })
+      .catch(function (err) {
+        box.innerHTML = "<p>" + escapeHtml(err && err.status ? aiErrorMessage(err.status) : "網路連線失敗，請確認網路後再試。") + "</p>";
+      })
+      .then(function () {
+        aiModelsLoading = false;
+        $("aiListModels").disabled = false;
+      });
+  }
+
+  function bindMoreToggle(btnId, bodyId) {
+    var btn = $(btnId), body = $(bodyId);
+    if (!btn || !body) return;
+    btn.addEventListener("click", function () {
+      var open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "收合" : "更多";
+      body.classList.toggle("hidden", !open);
+    });
+  }
+
   function bindAiHealth() {
     if (!$("aiHealthCard")) return;
     document.querySelectorAll("#aiHealthCard .ai-model").forEach(function (b) {
       b.addEventListener("click", function () {
-        aiLsSet(AI_MODEL_STORE, b.getAttribute("data-ai-model"));
+        aiSetChoice(b.getAttribute("data-ai-choice"));
         renderAiHome();
+        renderAiSettings();
       });
     });
     $("aiRunBtn").addEventListener("click", runAiHealth);
@@ -5694,6 +6277,72 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       renderAiSettings(); renderAiHome();
       toast("已清除 API Key");
     });
+    document.querySelectorAll("#aiModelSeg [data-ai-pick]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var c = b.getAttribute("data-ai-pick");
+        if (c === "custom") {
+          aiLsSet(AI_CHOICE_STORE, "custom");
+          $("aiCustomWrap").classList.remove("hidden");
+          if (aiGetCustomModel()) aiSetChoice("custom");
+          document.querySelectorAll("#aiModelSeg [data-ai-pick]").forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          renderAiHome();
+          try { $("aiCustomModel").focus({ preventScroll: true }); } catch (e) {}
+          return;
+        }
+        aiSetChoice(c);
+        renderAiSettings(); renderAiHome();
+      });
+    });
+    $("aiCustomSave").addEventListener("click", function () {
+      var v = ($("aiCustomModel").value || "").trim();
+      if (!v) { toast("請先輸入自訂模型 ID"); return; }
+      aiLsSet(AI_CUSTOM_STORE, v);
+      aiSetChoice("custom");
+      renderAiSettings(); renderAiHome();
+      toast("已儲存自訂模型：" + v);
+    });
+    $("aiListModels").addEventListener("click", aiListModels);
+    $("aiModelList").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-ai-model-id]");
+      if (!b) return;
+      var id = b.getAttribute("data-ai-model-id");
+      if (id === AI_CHOICE_MODEL.sol) aiSetChoice("sol");
+      else if (id === AI_CHOICE_MODEL.astra) aiSetChoice("astra");
+      else {
+        aiLsSet(AI_CUSTOM_STORE, id);
+        aiLsSet(AI_CHOICE_STORE, "custom");
+      }
+      renderAiSettings(); renderAiHome();
+      toast("已選擇模型：" + id);
+    });
+    bindMoreToggle("aiAdvMore", "aiAdvBody");
+    bindMoreToggle("aiMemMore", "aiMemBody");
+    $("aiEffort").addEventListener("change", function () {
+      var p = aiGetParams();
+      p.effort = $("aiEffort").value;
+      aiSaveParams(p);
+      renderAiSettings();
+    });
+    $("aiMaxTokens").addEventListener("change", function () {
+      var p = aiGetParams();
+      var v = Math.round(Number($("aiMaxTokens").value));
+      if (!isFinite(v) || v < 200) v = 200;
+      if (v > 32000) v = 32000;
+      p.maxTokens = v;
+      $("aiMaxTokens").value = v;
+      aiSaveParams(p);
+      renderAiSettings();
+    });
+    document.querySelectorAll("#aiDaysSeg [data-ai-days]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = aiGetParams();
+        p.days = Number(b.getAttribute("data-ai-days"));
+        aiSaveParams(p);
+        renderAiSettings(); renderAiHome();
+      });
+    });
     $("aiRuleSave").addEventListener("click", function () {
       var v = ($("aiRuleInput").value || "").trim();
       aiLsSet(AI_RULE_STORE, v && v !== AI_DEFAULT_RULE.trim() ? v : "");
@@ -5704,6 +6353,18 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       aiLsSet(AI_RULE_STORE, "");
       $("aiRuleInput").value = AI_DEFAULT_RULE;
       toast("已恢復預設規則");
+    });
+    $("aiMemToggle").addEventListener("change", function () {
+      aiLsSet(AI_MEMORY_ON_STORE, $("aiMemToggle").checked ? "" : "0");
+      if ($("aiMemToggle").checked) { try { localStorage.removeItem(AI_MEMORY_ON_STORE); } catch (e) {} }
+      renderAiMemory();
+    });
+    $("aiMemClear").addEventListener("click", function () {
+      if (!aiGetMemory().length) return;
+      if (!confirm("確定清除 AI 追蹤記憶？")) return;
+      aiLsSet(AI_MEMORY_STORE, "");
+      renderAiMemory();
+      toast("已清除 AI 追蹤記憶");
     });
     renderAiSettings();
     renderAiHome();
@@ -5723,6 +6384,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     setupStaticUI();
     bindEvents();
     bindAiHealth();
+    bindBfSettings();
     $("foodWhen").value = nowLocalValue();
     $("bowelWhen").value = nowLocalValue();
     $("moodWhen").value = nowLocalValue();
@@ -5732,7 +6394,7 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
     if ($("appVer")) $("appVer").textContent = "VER: " + APP_VERSION;
     renderAll();
     var hash = (location.hash || "").replace("#", "");
-    if (hash === "export") hash = "history";
+    hash = TAB_ALIAS[hash] || hash;
     positionTabs();
     if (hash && ($("panel-" + (hash === "sleep" ? "mood" : hash)))) showTab(hash);
     window.addEventListener("resize", positionTabs);
@@ -5799,6 +6461,11 @@ button.home-half.c-green .hb-wbar i { background: #2f8a4a; }
       bloatPlan: bloatPlan,
       exportNotice: function () { return EXPORT_NOTICE.slice(); },
       buildAiHealthSummary30d: buildAiHealthSummary30d,
+      buildAiHealthSummary: buildAiHealthSummary,
+      buildAiHealthInput: buildAiHealthInput,
+      aiSplitMemory: aiSplitMemory,
+      aiBuildRequestBody: aiBuildRequestBody,
+      aiGetMemory: aiGetMemory,
       aiDefaultRule: function () { return AI_DEFAULT_RULE; },
       closeBloatSheet: closeBloatSheet,
       setQuickBloat: saveQuickBloat,
