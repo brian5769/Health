@@ -1,0 +1,36 @@
+# 每月更新 directors.json（上市＋上櫃全體董監持股與設質股數）
+# 股票健檢 App 位於 stock/，directors.json 放在 stock/index.html 旁邊。
+# directors.json 內含每次執行的更新時間，所以每月都會產生 commit，避免排程因 60 天無活動被停用。
+
+name: 更新董監資料
+
+on:
+  schedule:
+    # 每月 18 日 01:00 UTC（台北時間 09:00），在每月 15 日申報之後
+    - cron: "0 1 18 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取出程式
+        uses: actions/checkout@v4
+
+      - name: 產生 directors.json
+        run: python3 stock/update_directors.py
+
+      - name: 提交 directors.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock/directors.json
+          if git diff --cached --quiet; then
+            echo "stock/directors.json 沒有變更"
+            exit 0
+          fi
+          git commit -m "更新董監持股與設質資料"
+          git push
